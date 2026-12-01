@@ -1,11 +1,11 @@
 projects:
   - id: army
     title:
-      ru: Музыка в армии
-      en: Music in the Army
-    dek:
       ru: Саундтрек срочной службы
-      en: The soundtrack of a conscript's service
+      en: A Conscript's Soundtrack
+    dek:
+      ru: «Бутырка», драм-н-бейс, гимн и МакSим
+      en: Prison songs, drum'n'bass, the anthem and MakSim
     tags:
       - music
     tile:

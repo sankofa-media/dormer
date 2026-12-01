@@ -2,11 +2,11 @@ id: army
 layout: longread
 theme: notebook
 title:
-  ru: Музыка в армии
-  en: Music in the Army
+  ru: Саундтрек срочной службы
+  en: A Conscript's Soundtrack
 dek:
-  ru: Саундтрек срочной службы. «Бутырка» на КМБ, драм-н-бейс на ночном дежурстве, гимн четыре часа подряд и «Знаешь ли ты» в карауле
-  en: "The soundtrack of a conscript's service: prison songs in basic training, drum'n'bass on night duty, the national anthem for four hours straight, and one pop song in the guardroom"
+  ru: «Бутырка» на КМБ, драм-н-бейс на ночном дежурстве, гимн четыре часа подряд и «Знаешь ли ты» в карауле
+  en: "Prison songs in basic training, drum'n'bass on night duty, the national anthem for four hours straight, and one pop song in the guardroom"
 date: 2026-11-30
 cover:
   kind: art
