@@ -266,3 +266,37 @@ body:has(.theme-void) header{display:none}
 .wall .tile:is(.tile-id-sea-lion-girls,.tile-id-forever-changes,.tile-id-angel) .tile-foot{margin-top:0;padding-top:16px;color:inherit;text-shadow:none;background:none}
 .wall .tile:is(.tile-id-sea-lion-girls,.tile-id-forever-changes,.tile-id-angel) p{margin:0!important}
 @media(max-width:700px){.wall .tile:is(.tile-id-sea-lion-girls,.tile-id-forever-changes,.tile-id-angel){min-height:0}.wall .tile:is(.tile-id-sea-lion-girls,.tile-id-forever-changes,.tile-id-angel) .tile-inner{min-height:460px}:is(.tile-id-sea-lion-girls,.tile-id-forever-changes,.tile-id-angel) .collage{inset:0 0 auto 0;height:250px}}
+
+/* notebook: a school exercise book, squared paper, ballpoint and pencil */
+.theme-notebook{--accent:#c8333c;--note:#6a7183;--ink:#26408b;--grid:#bfd0e4;background-color:#fbfaf4;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:#262b36;font:19px/1.8 'Literata',Georgia,serif}
+.theme-notebook::before{content:'';position:absolute;top:0;bottom:0;left:max(18px,calc(50% - 600px));width:2px;background:#e0767b;opacity:.75;z-index:-1}
+.theme-notebook h1,.theme-notebook h2{font-family:'Caveat',cursive;font-weight:600;color:var(--ink);letter-spacing:0}
+.theme-notebook .cover h1{font-size:clamp(60px,11vw,150px);line-height:.95;transform:rotate(-2deg)}
+.theme-notebook .cover-dek{font-family:'Caveat',cursive;font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:#3b4256}
+.theme-notebook .chapter h2{font-size:clamp(40px,5vw,64px);line-height:1.05}
+.theme-notebook .chapter-number{font:600 22px/1 'Caveat',cursive;color:var(--accent);letter-spacing:0}
+.theme-notebook .chapter-number::after{content:')'}
+.theme-notebook .eyebrow{color:var(--note)}
+.theme-notebook .text-block{max-width:40rem;margin-inline:auto}
+.theme-notebook .art img{background:transparent}
+.theme-notebook .size-bleed.art{max-width:1300px}
+.theme-notebook .chapter-heading{max-width:40rem;margin-inline:auto}
+.tracks{max-width:58rem;margin:8px auto 56px}
+.tracks-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.track{flex:0 1 264px}
+.track-play{position:relative;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:12px;min-height:100%;padding:14px 16px 12px 12px;background:#fffdf3;border:2px solid #3b4256;border-radius:14px 10px 16px 9px/10px 15px 9px 14px;color:#262b36;text-decoration:none;box-shadow:3px 4px 0 #3b425622;transition:transform .15s}
+.track:nth-child(3n+1) .track-play{transform:rotate(-.6deg)}.track:nth-child(3n+2) .track-play{transform:rotate(.5deg)}
+.track-play:hover,.track-play:focus-visible{transform:rotate(0) translateY(-2px);box-shadow:4px 6px 0 #3b425633}
+.track-icon{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--accent);border-radius:50% 46% 52% 48%;color:var(--accent);font-size:16px;padding-left:3px}
+.track-text{display:flex;flex-direction:column;line-height:1.25;font:22px/1.15 'Caveat',cursive;color:var(--ink);overflow-wrap:anywhere}
+.track-text b{font:600 12px/1.3 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#3b4256;margin-bottom:3px}
+.track-play .song-play-label{grid-column:2;font:11px/1.4 'IBM Plex Mono',monospace;color:var(--note);margin-top:4px}
+.track.is-playing .track-play{background:#fff1c9;border-color:var(--accent)}
+.track.is-playing .track-icon{background:var(--accent);color:#fff}
+.gloss{position:relative;max-width:40rem;margin:28px auto 0;padding:20px 22px 16px;background:#fdf1a8;box-shadow:2px 3px 10px #0001;font:15px/1.65 'Courier Prime',monospace;color:#3a3523;transform:rotate(-.4deg)}
+.gloss::before{content:'';position:absolute;top:-10px;left:50%;width:90px;height:22px;translate:-50% 0;background:#ffffffaa;rotate:2deg}
+.gloss-label{margin:0 0 8px;font:600 12px/1.3 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a7a2c}
+.gloss p{margin:0 0 .7em}
+.theme-notebook~.dock,.has-dock:has(.theme-notebook) .dock{background:#26408b}
+.has-dock:has(.theme-notebook) .dock-toggle{background:#c8333c!important;border-color:#c8333c!important}
+@media(max-width:700px){.track{flex-basis:100%}.track-play{padding:8px 12px 8px 8px;grid-template-columns:36px 1fr;column-gap:10px}.track-icon{width:36px;height:36px;font-size:13px}.tracks-list{gap:10px}.theme-notebook{font-size:17px}.theme-notebook::before{left:10px}}

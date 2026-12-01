@@ -1,0 +1,460 @@
+id: army
+layout: longread
+theme: notebook
+title:
+  ru: Музыка в армии
+  en: Music in the Army
+dek:
+  ru: Саундтрек срочной службы. «Бутырка» на КМБ, драм-н-бейс на ночном дежурстве, гимн четыре часа подряд и «Знаешь ли ты» в карауле
+  en: "The soundtrack of a conscript's service: prison songs in basic training, drum'n'bass on night duty, the national anthem for four hours straight, and one pop song in the guardroom"
+date: 2026-11-30
+cover:
+  kind: art
+  src: cover.png
+  alt:
+    ru: Строй солдатиков в пилотках, за ними ракета на тягаче, сверху снег и звёзды
+    en: A row of little soldiers in side caps, a missile on a launcher truck behind them, snow and stars above
+  size: bleed
+chapters:
+
+  - id: send-off
+    name:
+      ru: Проводы
+      en: The Send-off
+    blocks:
+      - type: text
+        text:
+          ru: |
+            В декабре 2005 года я ушёл на срочную службу. Друзья, проводы (я не пил, другие немного выпили), «Свой среди чужих» в ночь перед отъездом. Всё как обычно. И музыка в армии была обычная, как у всех тогда, как будто лоскутное одеяло: то одно, то другое, но в основном разный, сильно неизвестный и плохого качества поп. Основную часть даже не помню. Но было и то, что врезалось в память по тем или иным причинам.
+
+            Сначала нас отвезли на распределительный пункт, туда приезжали покупатели из разных войсковых частей и по анкетам набирали себе солдат. Нас отправили в Ракетные войска стратегического назначения. Прям как в «ДМБ».
+
+            Сначала на КМБ. Там было 300 нас, духов, и с десяток сержантов со всей дивизии плюс человек пять из тех, кто на постоянку проходил службу прям там, на КМБ.
+          en: |
+            In December 2005 I left for my military service. Friends, a send-off party (I didn't drink, the others drank a little), *At Home Among Strangers* on TV the night before I left. All the usual. And the music in the army was the usual too, the same as everybody had back then, a sort of patchwork quilt: a bit of this, a bit of that, but mostly assorted, deeply obscure, badly made pop. I don't even remember most of it. But some of it got burned into my memory, for one reason or another.
+
+            First they took us to an assignment centre, where "buyers" came from different military units and picked soldiers from our files. We were sent to the Strategic Rocket Forces. Just like in *DMB*.
+
+            First came basic training. There were 300 of us, the new recruits, the *dukhi*, "spirits", plus a dozen sergeants from all over the division and about five men who served there permanently.
+      - type: art
+        src: send-off.png
+        alt:
+          ru: Зимняя ночь, панельный дом, у подъезда ребята машут вслед автобусу
+          en: A winter night, a block of flats, young people at the entrance waving after a bus
+        size: wide
+      - type: gloss
+        text: |
+          *At Home Among Strangers, a Stranger at Home* (1974) is Nikita Mikhalkov's debut, a Soviet "eastern" set during the Civil War that television has been showing for decades. *DMB* (2000) is a cult comedy about conscripts that almost everyone who served in the Russian army in those years knows by heart. Basic training, *KMB* in Russian, is the first weeks of service, before recruits are sent on to their units. *Dukh*, "spirit", is barracks slang for a fresh recruit; the old-timers in their last months are *dedushki*, "grandads".
+
+  - id: butyrka
+    name:
+      ru: Бутырка
+      en: Butyrka
+    blocks:
+      - type: text
+        text:
+          ru: |
+            Один из тамошних сержантов, его звали Серёга, был достаточно заносчивый, любил ковыряться в гражданских вещах всех трёхсот новобранцев (с нас всё это сняли в первый же вечер и выдали форму). Он был высокий, спортивный, ловко исполнял фляк в располаге, но в целом так себе тип. Как-то поехал в отпуск в моей гражданской шапке, собака :) Больше всех она ему понравилась. Я бы её так и так никогда не увидел, но всё равно :)
+          en: |
+            One of the sergeants there, called Seryoga, was a rather cocky guy. He liked rummaging through the civilian clothes of all three hundred recruits (they took everything off us the very first evening and handed out uniforms). He was tall and athletic and could do a neat back handspring right in the barracks, but on the whole he was not much of a guy. Once he went home on leave wearing my civilian hat, the dog :) He liked it best of all. I would never have seen it again anyway, but still :)
+      - type: tracks
+        items:
+          - {artist: {ru: Бутырка, en: Butyrka}, title: {ru: Грев, en: "Grev"}, video_id: Xd_mTffhy84}
+        gloss: |
+          Butyrka is a Russian chanson band named after the old Moscow prison of the same name. *Blatnyak*, songs written as if from behind bars, was everywhere in the Russia of the 2000s, from taxis to barracks. *Grev* is prison slang for the parcels of tea, tobacco and food that are smuggled or sent to inmates; *Attestat* and *Osen* ("Autumn"), mentioned below, are songs from the same repertoire.
+      - type: text
+        text:
+          ru: |
+            Так вот, этот Серёга всё время крутил на телевизоре с DVD песни «Бутырки». Я слушал их полтора месяца и до сих пор, уже через 21 год, многое помню наизусть: «Аттестат», «Грев», «Осень», да кучу всего. Это из того разряда музыкальных композиций, которые ты и хотел бы не знать, да кто б поинтересовался твоими желаниями. «Бутырка» была со мной первые полтора месяца в армии почти беспрерывно. Серёгу этого уважали и побаивались почти все. Был он такой немного злой, как-то раз чуть не отоварил меня за дерзкие интонации, хорошо, что вмешался Женя Парицкий, старший сержант. Мол, он нормальный чувак, оставь его.
+          en: |
+            So this Seryoga kept playing Butyrka songs on the TV with a DVD player. I listened to them for a month and a half, and even now, twenty-one years later, I know a lot of them by heart: *Attestat*, *Grev*, *Osen*, a whole pile of them. They belong to the kind of music you would rather not know, but who ever asked what you wanted. Butyrka was with me almost non-stop for my first six weeks in the army. Nearly everyone respected Seryoga and was a little afraid of him. He was a bit mean, and once he nearly beat me up for a cheeky tone of voice. Luckily Zhenya Paritsky, a senior sergeant, stepped in: he's an all right guy, leave him alone.
+      - type: art
+        src: butyrka.png
+        alt:
+          ru: Телевизор на тумбочке, на экране решётка; рядом высокий сержант делает сальто, на полу ряд шапок
+          en: A TV on a bedside table with prison bars on the screen; a tall sergeant doing a flip next to it, a row of hats on the floor
+        size: wide
+
+  - id: drum-n-bass
+    name:
+      ru: Драмчик
+      en: Drum'n'bass
+    blocks:
+      - type: tracks
+        items:
+          - {artist: Goldie, title: "Live @ Metalheadz, Herbal, London, 29.10.2004", video_id: lTFYvvuLPxo}
+        gloss: |
+          Drum'n'bass grew out of the London rave scene of the early 1990s: fast broken breakbeats and heavy sub-bass. Goldie is one of its founders, and Metalheadz, his label and club night, is one of the genre's best-known names. In the provincial Russia of the 2000s DnB lived in small back rooms of big clubs, like the one described below.
+      - type: text
+        text:
+          ru: |
+            Женя был пермяк и до армии любил тусоваться по клубам и слушать DnB. Перед уходом в армию я тоже около года тусовался в одном из модных тогда в Челябинске клубов, Garage Underground. Приходил к полуночи, час проводил на танцполе с техно, а потом до первых троллейбусов отрывался в маленьком DnB-зале с парой-тройкой каких-нибудь наркоманов. Денег у меня не было, только на вход. Поэтому всю ночь пил воду из-под крана и приезжал на последнем автобусе, а уезжал на первом троллейбусе.
+
+            В общем, с Женькой мы друг друга нашли и стали частенько слушать драмчик во время ночных дежурств. Он брал меня и ещё одного моего друга, Пашу, когда сам заступал дежурным по роте. Общался в эти моменты он с нами как с равными, а не как обычно старослужащие, давал попить кофе «3 в 1», не напрягал всякой фигнёй, и мы всё время слушали драм. Это было прикольно.
+          en: |
+            Zhenya was from Perm, and before the army he liked going to clubs and listening to DnB. For about a year before I was drafted I had been going to one of the trendy clubs in Chelyabinsk at the time, Garage Underground. I would arrive by midnight, spend an hour on the techno dance floor, and then dance in the little DnB room until the first trolleybuses, with two or three random junkies for company. I had no money, only enough to get in. So all night I drank tap water, and I came on the last bus and left on the first trolleybus.
+
+            Anyway, Zhenya and I found each other, and we often listened to drum'n'bass on night duty. When he was duty sergeant for the company, he took me and another friend of mine, Pasha, along. At those times he talked to us as equals, not the way old-timers usually did: he let us drink three-in-one instant coffee, didn't hassle us with all kinds of nonsense, and we listened to drum'n'bass the whole time. That was cool.
+      - type: art
+        src: drum-n-bass.png
+        alt:
+          ru: Ночь, стол дежурного с лампой и кружками, три солдата, из маленькой колонки разлетаются цветные зигзаги
+          en: Night, the duty desk with a lamp and mugs, three soldiers, coloured zigzags flying out of a small speaker
+        size: wide
+
+  - id: ural
+    name:
+      ru: Песня про Урал на Новый год
+      en: A Song About the Urals for New Year
+    blocks:
+      - type: tracks
+        items:
+          - {title: {ru: "Урал, Урал, твои просторы", en: "Urals, Urals, Your Wide Spaces"}, video_id: 3_A2BVX_sTk}
+        gloss: |
+          Every Soviet and Russian region has its own sentimental songs about its land, and the Urals, where the author grew up, have more than most. Children learn them at school in music lessons, usually to the *bayan*, a button accordion. This is one of them, sung at a public concert.
+      - type: text
+        text:
+          ru: |
+            Через неделю после приезда на КМБ прошёл Новый год. Новый год в армии на КМБ — это когда 300 трезвых нищих новобранцев скинулись на газировку и печеньки, сержанты половину денег и вкусностей прикарманили себе, включили плохую музыку, и все просто скакали и танцевали вот так вот, в кирзачах и форме, потому что а что ещё делать. Но прежде чем удалось попрыгать, пьяный полковник, командир части, начал толкать какие-то невменяемые речи.
+
+            Потом начал кричать, чтобы мы ему спели песню про Урал. Никто песен про Урал не знал. Он завёлся, стал крыть всех матом и требовать, чтобы кто-нибудь вышел и спел. Мы в шестом классе учили с каким-то пройдохой-баянистом какую-то песню — «Урал, Урал, мои просторы». Я знал только первое четверостишие, да и музыку толком не помнил. Но надо было как-то избавиться от этого пьяного чёрта. Пришлось выйти и сказать, что я знаю песню про Урал.
+
+            Вышел перед всей толпой, залажал каждую ноту, конечно, спел дурным голосом четыре первых строчки, и этот демон успокоился и куда-то уехал наконец. А мы остались попрыгать час-полтора и потом спать.
+          en: |
+            A week after we arrived at basic training it was New Year. New Year in basic training is when 300 sober, broke recruits chip in for fizzy drinks and biscuits, the sergeants pocket half the money and half the treats, put on bad music, and everybody just jumps and dances like that, in army boots and uniform, because what else is there to do. But before we got to jump around, a drunk colonel, the unit commander, started making some deranged speeches.
+
+            Then he started shouting for us to sing him a song about the Urals. Nobody knew any songs about the Urals. He got worked up, started swearing at everyone and demanding that somebody come out and sing. In sixth grade we had learned some song with some shifty accordion player, "Urals, Urals, my wide spaces". I knew only the first four lines, and I couldn't really remember the tune. But we had to get rid of this drunk devil somehow. I had to step forward and say I knew a song about the Urals.
+
+            I came out in front of the whole crowd, botched every note, of course, sang the first four lines in a terrible voice, and the demon calmed down and finally drove off somewhere. And we stayed and jumped around for an hour or so and then went to bed.
+      - type: art
+        src: ural.png
+        alt:
+          ru: Ёлка с гирляндой, толпа солдат прыгает, впереди маленький солдат поёт кривыми нотами, рядом огромный красный полковник
+          en: A New Year tree with garlands, a crowd of soldiers jumping, a small soldier in front singing crooked notes, a huge red-faced colonel beside him
+        size: wide
+
+  - id: zholzhanov
+    name:
+      ru: Сержант Жолжанов
+      en: Sergeant Zholzhanov
+    blocks:
+      - type: tracks
+        items:
+          - {artist: Frequenz, title: {ru: Синие розы, en: "Sinie rozy (Blue Roses)"}, video_id: HUbShtaQjMM}
+        gloss: |
+          *Sinie rozy*, "Blue Roses", is a pop song of the kind that travelled from phone to phone in the mid-2000s: passed on by Bluetooth or infrared and played through a tiny, rattling speaker. Nobody in the smoking area knew where it came from or what it was about.
+      - type: text
+        text:
+          ru: |
+            По окончании КМБ нас отправили по частям, я попал на 12-ю площадку в роту охраны и обороны. Потом оказалось, что это была чуть ли не самая жёсткая рота во всей дивизии. К нам ссылали старослужащих, которые занимались неуставняком, и эти борзые ребята за неделю-полторы начинали вести себя тише нас, молодняка. Такая была рота.
+
+            Руководил, так сказать, ротой сержант Армат Сатыбалиевич Жолжанов. Здоровенный казах, легко заводился и мог накостылять. Не боялся даже некоторых прапорщиков и офицеров. Он постоянно в курилке во время перекуров включал на телефоне песню «Синие розы». В 2005 году что телефоны, что качество песен на них были так себе. Но даже такая песня на таком телефоне была хоть каким-то развлечением. До сих пор не могу понять, почему розы именно синие и что всё это значило.
+
+            Армат был, скажем так, сложной личностью. С одной стороны, он вроде как был справедливым, с другой — легко впадал в гнев, с третьей — мог и без гнева, просто так, навтыкать кому-нибудь или поиздеваться над всей ротой (ну как над всей: все понимали, кому надо после отбоя по команде вставать и отжиматься, а кому можно спать дальше).
+          en: |
+            When basic training was over we were sent to our units. I ended up at Site 12, in the guard and defence company. Later it turned out to be just about the toughest company in the whole division. Old-timers who had been caught hazing were sent to us as punishment, and within a week or so these cocky guys were behaving more quietly than us rookies. That was the kind of company it was.
+
+            The company was run, so to speak, by Sergeant Armat Satybalievich Zholzhanov. A huge Kazakh, quick to anger and ready to give you a beating. He wasn't afraid even of some of the warrant officers and officers. In the smoking area, on every break, he played the song *Blue Roses* on his phone. In 2005 both the phones and the sound quality of the songs on them were so-so. But even a song like that on a phone like that was some kind of entertainment. To this day I can't understand why the roses were blue or what any of it meant.
+
+            Armat was, let's say, a complicated person. On the one hand he seemed fair, on the other he flew into a rage easily, and on the third hand he could, with no rage at all, just beat somebody up or torment the whole company (well, not the whole company: everyone knew who had to get up after lights-out and do push-ups on command, and who could go on sleeping).
+      - type: art
+        src: zholzhanov.png
+        alt:
+          ru: Курилка с лавочкой и урной, огромный сержант держит телефон, из телефона растут синие розы
+          en: A smoking area with a bench and a bin, a huge sergeant holding a phone, blue roses growing out of the phone
+        size: wide
+
+  - id: solod
+    name:
+      ru: Рядовой Солод
+      en: Private Solod
+    blocks:
+      - type: tracks
+        items:
+          - {artist: Jem, title: They, video_id: k53NGe64RBU}
+        gloss: |
+          Jem is a Welsh singer whose song *They* was all over the radio in the mid-2000s, Russian stations included. She is often compared to Dido, the English singer who was even more famous at the time, and Solod's line plays on exactly that: he deliberately gets the name wrong. *Zvuki Mu*, which Solod also loved, is a Moscow band of the late Soviet underground led by Pyotr Mamonov, about as far from radio pop as you can get.
+      - type: text
+        text:
+          ru: |
+            На третий или четвёртый день в новой части со смены пришёл караул. Один из караульных, дедушка для нас, спросил, кто тут с собой привёз Кафку в часть. Я отозвался, и мы стали друзьями. Оказалось, он любил читать всякое такое, слушал «Звуки Му» и не чурался прочих артхаусных развлечений. Он слышал по радио песню певицы Jem и философски приговаривал: «Эх, далёкая певица Dido поёт на непонятном языке понятную мне песенку». Паша Солодянкин, из Ижевска. Всё время что-нибудь весёлое выдумывал. Жаль, что мы с ним ходили в караул в разные смены, было бы гораздо веселее.
+
+            Однажды он набрал мухоморов, наварил их и напился этого отвара: в армии настолько скучно, что тянет убиться какой-нибудь дурью. В итоге приходов у него не было, но его стало знобить, и он выглядел как простуженный. Командир роты заметил это дело и спросил на построении: «Слышь, Солод, чего с тобой? У тебя грипп?» А тот ржанул и сказал: «Ага, гриб». Кто знал, в чём дело, покатились со смеху.
+          en: |
+            On my third or fourth day in the new unit, the guard detail came back from its shift. One of the guards, a *dedushka*, a "grandad", as the old-timers were called, asked who had brought Kafka to the unit. I spoke up, and we became friends. It turned out he liked reading that sort of thing, listened to Zvuki Mu and didn't shy away from other art-house amusements. He heard a song by the singer Jem on the radio and philosophically remarked: "Ah, the faraway singer Dido sings, in a language I don't understand, a little song I understand." Pasha Solodyankin, from Izhevsk. He was always inventing something funny. A pity we were on different guard shifts, it would have been much more fun.
+
+            Once he picked fly agarics, boiled them and drank the brew: the army is so boring that you are tempted to get wasted on any old junk. He never tripped, but he started shivering and looked like he had a cold. The company commander noticed it and asked him at roll call: "Hey, Solod, what's wrong with you? Got the flu?" He snorted and said: "Yeah. The fungus flu." Those who knew what was going on fell about laughing.
+      - type: art
+        src: solod.png
+        alt:
+          ru: Солдат с книгой, на обложке жук; рядом кастрюля с мухоморами на плитке
+          en: A soldier with a book that has a beetle on its cover; next to him a pot of fly agarics on a hotplate
+        size: wide
+      - type: text
+        text:
+          ru: |
+            До нашей роты Солод служил под Карталами, там тоже была рота охраны, и тоже очень жёсткая. Он рассказывал историю о том, что как-то раз дедушки несколько часов прокачивали всю роту и кто-то громко пукнул. На вопрос «Кто серанул?!» никто не отозвался. Стали всех качать ещё яростнее. Но и тогда никто не признался. Тогда стали подходить к каждому и говорить: «Мамой клянись, что это не ты!»
+
+            Все поклялись, кроме одного. Его и стали делать виноватым и выбивать из него признание (в прямом смысле в том числе). Прокачивали в жаркой сушилке между батареями с развешанными кирзачами и портянками, лупили и т. п. Но он не сознавался. Клясться отказывался, но утверждал, что это не он. После полутора часов обработки дедушки наконец поверили ему и спросили: «Ну мы ведь видим, что ты не врёшь, так почему не клянёшься?» Он ответил: «Где говно, а где мама».
+
+            Солод знал, что я окончил филфак, и просил: мол, напиши об этом рассказ. Но я ж не писатель. Но вот, получается, хоть как-то использовал историю.
+          en: |
+            Before our company, Solod had served near Kartaly, also in a guard company, and also a very tough one. He told a story about how once the grandads had been drilling the whole company for hours and somebody farted loudly. When they asked "Who shat?!", nobody answered. They drilled everyone even harder. Still nobody owned up. Then they started going up to each man and saying: "Swear on your mother it wasn't you!"
+
+            Everyone swore, except one. So they decided he was the culprit and set about beating a confession out of him (literally, among other ways). They drilled him in the hot drying room between radiators hung with army boots and foot wraps, hit him, and so on. But he wouldn't confess. He refused to swear, but insisted it wasn't him. After an hour and a half of this treatment the grandads finally believed him and asked: "Look, we can see you're not lying, so why won't you swear?" He answered: "Where's the shit, and where's my mother."
+
+            Solod knew I had graduated in philology and kept asking me to write a story about it. But I'm no writer. And yet, it turns out, I have used the story at last.
+
+  - id: first-darkness
+    name:
+      ru: Первый мрак
+      en: The First Darkness
+    blocks:
+      - type: tracks
+        items:
+          - {artist: Moby, title: Lift Me Up, video_id: pT_Y-eodTv4}
+          - {artist: Linkin Park, title: Numb, video_id: kXYiU_JCYtU}
+        gloss: |
+          *Lift Me Up* is a single from Moby's album *Hotel* (2005), a bright, euphoric, almost stadium-sized song, and it was on every music channel that winter. *Numb* (2003), from Linkin Park's *Meteora*, is a song about suffocating under other people's expectations. Chester Bennington, the band's singer, spoke openly about being abused as a child and about the addiction and depression that followed him all his life; he died in 2017. The lieutenant in the storeroom heard none of this, because he didn't understand English.
+      - type: text
+        text:
+          ru: |
+            Примерно неделю нас никто не трогал. Мы сидели в казарме, учили общевойсковой устав и устав караульной службы (рота охраны всё же). А потом у нас началась обычная служба, и мы стали душарами.
+
+            В одну из ночей всю роту подняли и построили дедушки (тот самый Армат и ещё один старослужащий, Захар). Захар просто лениво лежал и пытался спать, а вот Армат разошёлся не на шутку и стал всех качать: отжимания на раз-полтора-два и подобные прелести. В какой-то момент по какой-то надуманной причине он решил обидеться на всех ещё сильнее и заставил всех надеть противогазы. После этого он скомандовал принять упор лёжа и начать отжиматься. Всё это проходило под игравшую с телевизора популярную на тот момент песню Moby «Lift Me Up». Я любил Moby ещё до армии. Так что она как-то даже согревала душу во всей этой обстановке, плюс как-то создавала ощущение сильного контраста между музыкой и той средой, в которой я оказался. Как будто бы: ну что я тут вообще делаю?
+          en: |
+            For about a week nobody touched us. We sat in the barracks learning the general regulations and the guard duty regulations (it was a guard company, after all). And then ordinary service began, and we became *dushary*, the lowest of the low.
+
+            One night the grandads got the whole company up and lined us up (that same Armat and another old-timer, Zakhar). Zakhar just lay there lazily trying to sleep, but Armat got really carried away and started drilling everyone: push-ups on the count of "one, one and a half, two" and similar delights. At some point, for some made-up reason, he decided to be even more offended with everyone and made us all put on gas masks. Then he ordered us to get down and start doing push-ups. All this happened to a song that was popular at the time, playing on the TV: Moby's *Lift Me Up*. I had loved Moby since before the army. So somehow it even warmed my heart in all that, and it also created a feeling of sharp contrast between the music and the place I had landed in. As if to say: what am I even doing here?
+      - type: art
+        src: first-darkness.png
+        alt:
+          ru: Ночная казарма, ряд солдат в противогазах в упоре лёжа, один стоит; в углу телевизор с голубыми лучами
+          en: Barracks at night, a row of soldiers in gas masks doing push-ups, one standing; a TV in the corner sending out blue rays
+        size: bleed
+      - type: text
+        text:
+          ru: |
+            Я не лёг: мне показалось, что просто отжиматься — ещё куда ни шло, а в противогазах — как-то уж совсем за гранью. Так как лица видно не было, Армат крикнул: «Ты кто такой?!» Я ответил. Он подскочил и ударом руки толкнул в грудь. Мол, ну-ка быстро лёг. Я не лёг. Он понял, что его репутация страдает, и отправил всех спать, а меня повели в противогазе в каптёрку. Там сидел и дежурный лейтенант Наумов (пиджак, после военной кафедры в университете).
+
+            В пять злых наглых рож вместе с лейтенантом меня стали убеждать поотжиматься в противогазе прям там, в каптёрке: мол, тут тебя другие не видят, давай. Увещевали, грозились, поколачивали и т. п. Но уже назад вроде как дороги не было. В итоге привели обратно в располагу, подняли снова всю роту, что-то рассказали про то, какой я негодяй, сказали снять противогаз и поотжиматься уже без него на глазах у всей роты несколько минут. На этом все заинтересованные стороны получили сатисфакцию и разошлись, нас всех тоже отправили спать.
+
+            А лейтенант Наумов продолжил слушать у себя в каптёрке Linkin Park и не замечать, что происходит в казарме. Очень иронично, учитывая трагические события в жизни Честера, от которых у него потом всю жизнь съезжала крыша. Очень сильный контраст на фоне содержания песен Linkin Park. Блаженство неведения и непонимания английского языка.
+          en: |
+            I didn't get down. Push-ups on their own were one thing, I thought, but push-ups in gas masks were somehow beyond the pale. Since he couldn't see my face, Armat shouted: "Who are you?!" I told him. He jumped up and shoved me in the chest. Get down, quick. I didn't. He realised his reputation was suffering, sent everyone to bed, and I was taken, still in my gas mask, to the storeroom. The duty lieutenant, Naumov, was sitting there too (a "jacket", one of those who got their commission from a university military department).
+
+            Five mean, smug faces, the lieutenant among them, set about persuading me to do push-ups in the gas mask right there in the storeroom: the others can't see you here, come on. They coaxed, threatened, roughed me up a bit and so on. But there seemed to be no way back by then. In the end they took me back to the sleeping quarters, got the whole company up again, said something about what a scoundrel I was, told me to take off the gas mask and do push-ups without it in front of the whole company for a few minutes. With that, all interested parties got their satisfaction and went their separate ways, and we were all sent to bed too.
+
+            And Lieutenant Naumov went on listening to Linkin Park in his storeroom and not noticing what was going on in the barracks. Very ironic, considering the tragic events in Chester's life, which made him lose his grip for the rest of his life. A very sharp contrast with what Linkin Park's songs are about. The bliss of ignorance and of not understanding English.
+
+  - id: anthem
+    name:
+      ru: Патриотическое воспитание
+      en: Patriotic Education
+    blocks:
+      - type: tracks
+        items:
+          - {artist: {ru: Государственный гимн, en: National anthem}, title: {ru: Гимн Российской Федерации, en: State Anthem of the Russian Federation}, video_id: SijylImXgCg}
+          - {artist: Mustafa Sandal, title: İsyankar, video_id: 7TDs7KFoh1E}
+        gloss: |
+          The Russian anthem uses the music of the Soviet anthem by Alexander Alexandrov; the new words, by Sergei Mikhalkov, who had also written the Soviet text, were adopted at the turn of 2001. It runs to three verses with a chorus, which is a lot to memorise under pressure. Mustafa Sandal is a Turkish pop star who was hugely popular in Russia in the 2000s; *İsyankar*, "Rebel", was one of his hits, here in a version with the German reggae singer Gentleman.
+      - type: text
+        text:
+          ru: |
+            Очередной ночью прапорщик Текучев сказал Армату построить роту, и чтобы все пели гимн России. Оказалось, что один из солдат гимна не знает. Прапорщик и Армат завелись и заставили его гимн учить, а нас всех, как водится, отжиматься и приседать. Конечно, от такого груза ответственности рядовой Вишня забыл даже то, что знал. И за два с лишним часа так ничего и не выучил.
+
+            В сумме мы пели и слушали гимн той ночью порядка четырёх часов. И самое забавное, что от недосыпа, четырёх часов повторения и пения, отжиманий и т. п. под конец всего этого действа каждый (я специально всех потом опросил по отдельности) испытал какой-то экзистенциальный беспричинный всплеск любви к гимну. То есть через четыре часа гимн все уже пели с полным погружением в текст и эмоции. Такие вот необычные сайд-эффекты.
+
+            А Армат обиженно приговаривал: мол, я вот хотел сейчас попить чай, послушать Мустафу Сандала, а вместо этого вынужден тут с вами заниматься гимном. Бедняжка.
+          en: |
+            Another night, Warrant Officer Tekuchev told Armat to line up the company and have everyone sing the Russian national anthem. It turned out one of the soldiers didn't know it. The warrant officer and Armat got worked up and made him learn the anthem, and the rest of us, as usual, do push-ups and squats. Naturally, under the weight of such responsibility, Private Vishnya forgot even what he had known. And in two hours and more he learned nothing at all.
+
+            All in all, we sang and listened to the anthem for about four hours that night. And the funniest thing is that from lack of sleep, four hours of repetition and singing, push-ups and so on, by the end of the whole performance every one of us (I made a point of asking everyone separately afterwards) felt some existential, causeless surge of love for the anthem. After four hours everyone was singing it with complete immersion in the words and the emotions. Such were the unusual side effects.
+
+            And Armat kept grumbling, offended: here I was, wanting to drink some tea and listen to Mustafa Sandal, and instead I have to do the anthem with you lot. Poor thing.
+      - type: art
+        src: anthem.png
+        alt:
+          ru: Ночь, луна, флаг, строй солдат с раскрытыми ртами, часы показывают четыре часа; в стороне сержант с чашкой чая
+          en: Night, the moon, a flag, a row of soldiers with open mouths, a clock showing four hours gone; a sergeant to one side with a cup of tea
+        size: wide
+
+  - id: demob
+    name:
+      ru: Демобилизация
+      en: Demob
+    blocks:
+      - type: tracks
+        items:
+          - {artist: {ru: Подъём! и Карина М., en: "Podyom! & Karina M."}, title: {ru: Кораблики, en: "Korabliki (Little Boats)"}, video_id: t6b_h-Zxfsc}
+          - {artist: {ru: НеИгрушки, en: NeIgrushki}, title: {ru: 100 дней до приказа, en: "100 Days Till the Order"}, video_id: mqgJ0BDHBCY}
+          - {artist: {ru: Сектор Газа, en: Sektor Gaza}, title: {ru: Демобилизация, en: "Demobilizatsiya"}, video_id: pQVl8IAJpiY}
+          - {artist: {ru: Сектор Газа, en: Sektor Gaza}, title: {ru: Пора домой, en: "Pora domoy (Time to Go Home)"}, video_id: kgArVL9p6-M}
+        gloss: |
+          These four are the canon of the *dembel*, the moment a conscript is demobilised and goes home. *100 Days Till the Order* refers to the army tradition of counting down the last hundred days before the defence minister signs the twice-yearly order releasing a call-up. Sektor Gaza, a band from Voronezh led by Yuri Klinskikh, known as Khoy, played crude, cheerful punk about village life, drink and the army; Khoy died in 2000, but at the turn of the century his songs could be heard in every barracks.
+      - type: text
+        text:
+          ru: |
+            Примерно через 3–4 месяца после прибытия в часть начался дембель для тех, кто был старше нас на три призыва. Конечно, отовсюду играли эти четыре песни. Мне они и тогда не особо нравились, и сейчас не то чтобы фанат. Того же Хоя как не ценил особо, так и не научился ценить, хоть и понимаю, за что его почти все любят. В общем, такой период. Не захочешь, а услышишь. То на гитаре кто-то сыграет, то на телефоне или в колонках включат.
+          en: |
+            About three or four months after we arrived in the unit, demob began for those three call-ups ahead of us. Naturally, these four songs were playing from every corner. I didn't much like them then, and I'm not exactly a fan now. Khoy, for one, I never really appreciated and never learned to, though I understand why almost everyone loves him. Anyway, that was the period. You'd hear them whether you wanted to or not. Somebody would play one on the guitar, or put it on a phone or the speakers.
+      - type: art
+        src: demob.png
+        alt:
+          ru: Бумажные кораблики плывут по ручью к поезду, на календаре зачёркнуты дни, на траве гитара
+          en: Paper boats sailing down a stream towards a train, crossed-out days on a calendar, a guitar on the grass
+        size: wide
+
+  - id: guard
+    name:
+      ru: Караул
+      en: Guard Duty
+    blocks:
+      - type: tracks
+        items:
+          - {artist: Brainstorm, title: {ru: Выходные, en: "Vykhodnye (Weekend)"}, video_id: TU27ZOGpNuQ}
+          - {artist: Oasis, title: Stop Crying Your Heart Out, video_id: dhZUsNJ-LQU}
+          - {artist: {ru: Катя Чехова, en: Katya Chekhova}, title: {ru: Ветром (Vortex Involute D&B Remix), en: "Vetrom (Vortex Involute D&B Remix)"}, video_id: SwaKNxgx-T8}
+        gloss: |
+          Brainstorm (Prāta Vētra) is a Latvian band that sings in Latvian, English and Russian and was hugely popular in Russia; *Vykhodnye*, "Weekend", is one of its Russian-language hits. Katya Chekhova was a Russian electronic pop singer of the mid-2000s, and this drum'n'bass remix of *Vetrom*, "Like the Wind", is the sound of the club the author missed. *Stop Crying Your Heart Out* (2002) is a slow ballad from Oasis's *Heathen Chemistry*; in the video Liam Gallagher sings it hands clasped behind his back, standing stock-still, the way he always did.
+      - type: text
+        text:
+          ru: |
+            В карауле было хорошо. Там почти не было старослужащих, а офицеры и прапорщики вели себя достаточно расслабленно (хотя тоже издевались над солдатами, как могли). А вот сна лично у меня было маловато: я ходил оператором сигнализаций, то есть у меня было две смены по шесть часов за пультом и два окна по шесть часов на отдых.
+
+            Но так как я немного разбирался в радиотехнике, то в первое окно ходил на периметр обслуживать и чинить системы сигнализации, а второе окно выпадало на вечер перед отбоем, и я не мог пойти спать, пока офицер и прапорщик не примут у остальных солдат порядок в караульном помещении. А не принимать порядок всякими приколами типа протирания в какой-нибудь щели белой тряпочкой и т. п. было любимым делом этих людоедов. Ведь есть повод поизмываться над голодными нищими пацанами и показать им свою крутость и власть через разнообразные унижения.
+          en: |
+            Guard duty was good. There were almost no old-timers, and the officers and warrant officers were fairly relaxed (though they too tormented the soldiers as best they could). But I personally got too little sleep: I was the alarm system operator, which meant two six-hour shifts at the console and two six-hour breaks for rest.
+
+            But since I knew a bit about electronics, I spent the first break out on the perimeter servicing and repairing the alarm systems, and the second break fell in the evening before lights-out, and I couldn't go to sleep until the officer and the warrant officer had inspected the guardhouse after the other soldiers cleaned it. And refusing to pass the cleaning with tricks like wiping some crack with a white rag was the favourite pastime of these man-eaters. After all, it was a chance to torment hungry, broke kids and show them how tough and powerful you were through all sorts of humiliations.
+      - type: art
+        src: guard.png
+        alt:
+          ru: Вышка, забор с колючей проволокой, пульт с лампочками; над пультом облачко-мечта с дискотечным шаром и певцом в шарфе
+          en: A watchtower, a barbed-wire fence, a console with lights; above the console a dream bubble with a disco ball and a singer in a scarf
+        size: wide
+      - type: text
+        text:
+          ru: |
+            Но в карауле был DVD, и на одном из дисков было три песни, которые напоминали о той жизни, которой я жил до армии. Это Brainstorm «Выходные» и «Ветром» Кати Чеховой. Первая напоминала о почти ежедневных рок-н-ролльных тусовках в общаге и за её пределами с многочисленными товарищами, а вторая — о том же клубе Garage.
+
+            А вот Лиам Галлахер занимал во всём этом особое место: наглый, поющий сквозь жевание жвачки, охамевший вконец, с заложенными за спину руками, в модненьком пиджачке, с ярким невозможным шарфом, со своей брит-поповской причёской, с грустной неторопливой песней. До этого я Oasis даже не слышал. Сидел на «Гражданской обороне», Янке Дягилевой, «Дельфине» и Radiohead с Nirvana и Doors.
+
+            Вся эта музыка одновременно и поддерживала, и вызывала щемящую, почти невыносимую тоску по гражданке.
+          en: |
+            But the guardhouse had a DVD player, and on one of the discs there were three songs that reminded me of the life I had lived before the army. Brainstorm's *Vykhodnye* and Katya Chekhova's *Vetrom*. The first reminded me of the almost daily rock'n'roll parties in the student hostel and beyond it with countless friends, the second of that same club, Garage.
+
+            But Liam Gallagher held a special place in all this: insolent, singing through a mouthful of chewing gum, cheeky beyond words, hands clasped behind his back, in a fashionable little jacket, with a bright impossible scarf and his Britpop haircut, with a sad, unhurried song. I had never even heard Oasis before. I had been living on Grazhdanskaya Oborona, Yanka Dyagileva, Delfin, and Radiohead, Nirvana and the Doors.
+
+            All this music both held me up and brought on an aching, almost unbearable longing for civilian life.
+
+  - id: namesake
+    name:
+      ru: Тёзка
+      en: Namesake
+    blocks:
+      - type: tracks
+        items:
+          - {artist: {ru: Чиж & Co, en: Chizh & Co}, title: {ru: Солдат на привале, en: "Soldat na privale (A Soldier at Rest)"}, video_id: 8R3Qc5wkNf0}
+        gloss: |
+          Chizh & Co is the band of Sergei Chigrakov, one of the gentlest voices of Russian rock of the 1990s, with a lot of blues, folk and old soldiers' songs in its repertoire. *A Soldier at Rest* is quiet and almost tender; that is what makes its ending so hard to hear.
+      - type: text
+        text:
+          ru: |
+            В нашей роте кроме меня был ещё один Тимур. Из Татарстана. Мы быстро сдружились на почве музыки и какого-то общего отношения к некоторым жизненным вопросам. Тимур был сильнее и смелее меня, да ещё и на один призыв старше, так что он довольно быстро выбил себе независимость, и его перестал трогать даже Жолжанов.
+
+            Как-то раз нас отправили в штаб на какие-то работы и оставили одних в чьём-то кабинете то ли побелкой заниматься, то ли ещё чем. И на компьютере мы обнаружили mp3-диск с песнями группы «Чиж & Co». Болтались там часа два, хотя могли и за полчаса справиться. Особенно врезалась в память песня «Солдат на привале». Потому что она была про нас и про то, что мы все чувствовали. Особенно последние строки про то, что солдатика замучила тоска, он стрельнул в себя и больше ни при чём.
+          en: |
+            Besides me, there was one more Timur in our company. From Tatarstan. We quickly became friends over music and a certain shared attitude to some of life's questions. Timur was stronger and braver than me, and one call-up older as well, so he soon won his independence, and even Zholzhanov stopped bothering him.
+
+            Once we were sent to headquarters for some chores and left alone in somebody's office, whitewashing or something. And on the computer we found an mp3 disc with songs by Chizh & Co. We hung around there for two hours, though we could have finished in half an hour. The song that stuck in my memory most was *A Soldier at Rest*. Because it was about us and about what we all felt. Especially the last lines, about how the little soldier was worn down by longing, shot himself and has nothing more to do with anything.
+      - type: art
+        src: namesake.png
+        alt:
+          ru: Два солдата у старого компьютера в кабинете, рядом ведро с побелкой; на экране маленький солдат сидит один у костра
+          en: Two soldiers at an old computer in an office, a bucket of whitewash beside them; on the screen a little soldier sits alone by a campfire
+        size: wide
+
+  - id: song-leader
+    name:
+      ru: Запевала
+      en: The Song Leader
+    blocks:
+      - type: tracks
+        items:
+          - {artist: {ru: "М. Табачников, З. Кац, А. Талалаевский", en: "M. Tabachnikov, Z. Kats, A. Talalaevsky"}, title: {ru: Над синим Доном, en: "Over the Blue Don"}, video_id: P30ygHv7Fv4}
+          - {artist: {ru: В. Агапкин, en: V. Agapkin}, title: {ru: Прощание славянки, en: "Farewell of Slavianka"}, video_id: ckXVbH2YlMM}
+          - {artist: {ru: Гражданская оборона, en: Grazhdanskaya Oborona}, title: {ru: Всё идёт по плану, en: "Vsyo idyot po planu (Everything Goes According to Plan)"}, video_id: 2ift8T7eVEo}
+          - {artist: {ru: Чиж & Co, en: Chizh & Co}, title: {ru: Вот пуля просвистела, en: "Vot pulya prosvistela (A Bullet Whistled By)"}, video_id: 8nTJxFUM-jI}
+          - {artist: {ru: Народная, en: Folk song}, title: {ru: Течёт речка по песочку, en: "Techyot rechka po pesochku (The Stream Runs over the Sand)"}, video_id: 5ioGO3l2uWQ}
+        gloss: |
+          Every Russian army unit marches to songs, and the *zapevala*, the song leader, sings the first line alone before the whole column joins in. *Farewell of Slavianka* (1912), a march by Vasily Agapkin, has seen off Russian soldiers to every war since the Balkan ones. *Over the Blue Don* is a lyrical wartime song from 1943. The author's additions are of another kind: Yegor Letov's *Everything Goes According to Plan* (1988), the bitter anthem of Siberian punk, a soldiers' song in Chizh's version, and an old song from the prison and folk repertoire.
+      - type: text
+        text:
+          ru: |
+            Нашего запевалу звали Ерик (кличка такая, так-то он был Ярослав). Когда мы шли в столовую или маршировали по плацу вечерами, он обычно запевал, а мы подхватывали «Прощание славянки» или «Над синим Доном». Первая звучала монументально, но её всё равно хотелось петь, да и как не хотеть петь, когда это фактически единственное развлечение в армии. А вот вторая была про любовь и грустная, её петь хотелось бы даже без армии.
+
+            Я завидовал Ерику, потому что любил петь до армии и мне тоже хотелось быть запевалой, и как-то раз, когда Ерик был непонятно где, надо было кому-то запевать, и мне разрешили. С тех пор мы с ним пели примерно поровну. Наверное, его это задевало. Ведь до этого он был единственный и неповторимый.
+
+            Я добавил в репертуар «Гражданскую оборону», «Чижа» и ещё разное из русского рока и фольклора. Но и его песни не забывал. Когда Ерика направили в другую часть, куда-то под Оренбург, я и его песни запевал, особенно «Над синим Доном». Красивая была песня.
+          en: |
+            Our song leader was called Yerik (a nickname, his real name was Yaroslav). When we marched to the mess hall or drilled on the parade ground in the evenings, he would usually strike up a song and we would join in: *Farewell of Slavianka* or *Over the Blue Don*. The first sounded monumental, but you still wanted to sing it, and how could you not want to sing when it was practically the only entertainment in the army. The second, though, was about love and sad, and you would want to sing it even outside the army.
+
+            I envied Yerik, because I had loved singing before the army and I wanted to be the song leader too. And once, when Yerik was off who knows where and somebody had to lead the singing, they let me. From then on we sang roughly half and half. It probably hurt him. After all, until then he had been the one and only.
+
+            I added Grazhdanskaya Oborona, Chizh and various other Russian rock and folk songs to the repertoire. But I didn't forget his songs either. When Yerik was transferred to another unit, somewhere near Orenburg, I led his songs too, especially *Over the Blue Don*. It was a beautiful song.
+      - type: art
+        src: song-leader.png
+        alt:
+          ru: Колонна солдат марширует по плацу, впереди запевала с раскрытым ртом, ноты летят над синей рекой
+          en: A column of soldiers marching on the parade ground, the song leader in front with his mouth open, notes flying over a blue river
+        size: wide
+
+  - id: maksim
+    name:
+      ru: Первое знакомство с творчеством МакSим
+      en: My First Encounter with the Work of MakSim
+    blocks:
+      - type: tracks
+        items:
+          - {artist: {ru: МакSим, en: MakSim}, title: {ru: Знаешь ли ты, en: "Znaesh li ty (Do You Know)"}, video_id: Q8WJz-DmPVg}
+        gloss: |
+          MakSim, the stage name of the Kazan singer Marina Abrosimova, was the biggest new voice of Russian pop in 2006, and *Do You Know* was the song that made her. It is a song of longing for someone far away, and in its last chorus the melody climbs higher and higher, until it sounds almost like a cry.
+      - type: text
+        text:
+          ru: |
+            Как-то раз в карауле офицер и прапорщик начали спорить между собой. Офицер был из пиджаков, лейтенант Титов. Слабый, тщедушный, но при погонах. Почему он решил попереть против здоровенного прапорщика, я до сих пор удивляюсь. Наверняка понимал, что при случае на него сможет жалобу подать и тот просто не станет на него прыгать. В общем, они всерьёз зацепились и позвали меня. Первый отдавал один приказ, второй требовал что-то противоположное. Я стоял, и слушал, и не знал, что делать.
+
+            Потом рассудил, что пойти поперёк злого прапорщика будет приятнее, чем против глупого пиджака, и выполнил приказ лейтенанта. Вася Текучев был не дурак и сразу понял, почему я не исполнил его приказ. Он в ярости прошипел что-то типа: «Что, сука, уставной сильно?!» — но с кровати слезть ему было лень. И я пошёл за свой пульт, зная, что скоро меня знатно отоварят. И что это скоро наступит неизбежно, но в какой именно момент оно неотвратимо приблизится, непонятно.
+
+            Через полчаса в караул пришли весёлые лейтенант Захаров, наш замполит, и прапорщик Кадаев, та ещё гнида. Они пребывали в приподнятом настроении и слушали «Знаешь ли ты», это был первый раз, когда я услышал эту песню. И на фоне эмоционального напряжения и ожидания расправы её тоска и отчаяние как-то прям под кожу забрались.
+          en: |
+            Once, on guard duty, the officer and the warrant officer started arguing. The officer was one of the "jackets", Lieutenant Titov. Weak, puny, but with shoulder straps. Why he decided to take on a hulking warrant officer still amazes me. He must have known that, if it came to it, he could file a complaint, and the other man simply wouldn't jump on him. Anyway, they got seriously into it and called me in. The first gave one order, the second demanded the opposite. I stood there, listening, not knowing what to do.
+
+            Then I reasoned that going against the angry warrant officer would feel better than going against the stupid jacket, and I carried out the lieutenant's order. Vasya Tekuchev was no fool and understood at once why I hadn't obeyed him. He hissed furiously something like: "What, bitch, feeling all by-the-book?!" But he was too lazy to get off his bed. And I went back to my console, knowing that soon I would get a proper beating. And that this "soon" would come inevitably, but at what moment exactly it would close in, there was no telling.
+
+            Half an hour later two cheerful men came into the guardhouse: Lieutenant Zakharov, our deputy commander for political affairs, and Warrant Officer Kadaev, a real piece of work. They were in high spirits and were listening to *Do You Know*. It was the first time I heard that song. And against all that tension and the wait for retribution, its longing and despair somehow got right under my skin.
+      - type: art
+        src: maksim.png
+        alt:
+          ru: Солдат сидит прямо перед пультом с лампочками, сзади огромный кулак и звёздочки, над всем этим ноты взлетают всё выше
+          en: A soldier sitting upright at a console with lights, a huge fist and little stars behind him, notes climbing higher and higher above it all
+        size: bleed
+      - type: text
+        text:
+          ru: |
+            В общем, как только МакSим поднялась на пару октав или чего-то там выше, в самом конце песни, в помещение ворвался озверевший Вася Текучев. Надо сказать, что кулаки у него были размером с половину моей головы. Он подскочил ко мне сзади, встал между мной и стеной (я сидел на стуле перед приборами) и просто начал в ярости бить меня сзади в голову кулаками, просто как попадётся: то сбоку головы, то в затылок, то ещё куда.
+
+            Броситься на него в ответ я тогда ещё побоялся. Поэтому просто молча сидел и всю свою отсутствующую волю направил на то, чтобы не начать закрывать голову руками, не начать прятаться от ударов и просто держать голову прямо и ровно. Через полминуты он остановился и так же быстро ушёл, а я отправился мыть голову: в какой-то момент он, видимо, рассёк мне кожу костяшками пальцев.
+
+            В это время, судя по всему, замполит объяснил ему, что он был неправ и это чревато последствиями, да и сам прапорщик удивился, что от него не прятались и не пытались просить пощады. В общем, он виновато пришёл в санузел с какими-то тряпочками и ватой, что-то там сказал уважительно и ретировался окончательно.
+
+            Такой вот саундтрек к армии получился. Морали и итогов не будет.
+          en: |
+            Anyway, the moment MakSim went up a couple of octaves or whatever it was, at the very end of the song, an enraged Vasya Tekuchev burst into the room. I should say his fists were the size of half my head. He leapt up behind me, got between me and the wall (I was sitting on a chair in front of the instruments) and in his fury simply started punching me from behind in the head, wherever his fists landed: the side of my head, the back of it, anywhere.
+
+            I was still too scared to go for him back then. So I just sat in silence and directed all the willpower I didn't have at not covering my head with my hands, not ducking the blows, and simply holding my head up straight and level. After half a minute he stopped and left as quickly as he had come, and I went to wash my head: at some point, it seems, he had split my skin with his knuckles.
+
+            Meanwhile, apparently, the political officer explained to him that he had been in the wrong and that this could have consequences, and the warrant officer himself was surprised that I hadn't hidden from him or begged for mercy. In the end he came into the washroom, guiltily, with some rags and cotton wool, said something respectful and retreated for good.
+
+            So that's the soundtrack to the army I ended up with. There will be no moral and no conclusions.

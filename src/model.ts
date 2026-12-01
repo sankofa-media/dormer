@@ -18,6 +18,8 @@ export type Block = Art | Photo | Collage
  | {type:'timeline';items:{date:string;text:Bi}[]}
  | {type:'poster';lines:{text:Copy;size:'xl'|'l'|'m'|'s';font:'display'|'grotesk'|'script';color:string}[];paper:string;photo?:Photo}
  | {type:'aside';title?:Bi;text:Bi;sources?:Source[]}
+ | {type:'tracks';items:{title:Copy;artist?:Copy;video_id:string}[];gloss?:string}
+ | {type:'gloss';text:string}
  | {type:'tour';src:string;alt:Bi;credit:Copy;source_url:string;stops:{x:number;y:number;w:number;h:number;title:Bi;text:Bi}[]}
  | {type:'ladder';title:Bi;left:Bi;right:Bi;items:{step:number;anchor:string;name:string;brand:string;year:string;image?:string;popsa:number;zhest:number;teaser:Bi}[]}
  | {type:'scorecard';popsa:number;zhest:number;facts:{label:Bi;value:Bi}[]}
@@ -26,7 +28,7 @@ export type Block = Art | Photo | Collage
  | {type:'scentmap';title:Bi;lede:Bi;x:Bi;y:Bi;families:{id:string;label:Bi;color:string}[];items:{id:string;name:string;brand:string;year:string;family:string;step:number;anchor?:string;image?:string;popsa:number;zhest:number;px:number;py:number;flip?:boolean;who?:Bi;notes:Bi;text:Bi;teaser:Bi;invented?:boolean}[]};
 export type Cover = (Omit<Art,'type'> & {kind:'art'}) | (Omit<Collage,'type'> & {kind:'collage'});
 export interface Chapter {id:string;name:Bi;kicker?:Bi;heat?:number;blocks:Block[]}
-export interface Project {id:string;layout:'longread';theme:'watercolor'|'yeye'|'rose'|'scent'|'void';title:Bi;dek:Bi;date:string;cover:Cover;paper?:string;chapters:Chapter[]}
+export interface Project {id:string;layout:'longread';theme:'watercolor'|'yeye'|'rose'|'scent'|'void'|'notebook';title:Bi;dek:Bi;date:string;cover:Cover;paper?:string;chapters:Chapter[]}
 export interface Entry {id:string;title:Bi;dek?:Bi;tags:string[];upcoming?:boolean;href?:Bi;tile:{type:'art'|'collage'|'empty'|'type'|'image'|'video';src?:string;quote?:Bi}}
 export interface Media {src:string;widths:Record<string,string>;width:number;height:number}
 export interface Data {entries:Entry[];projects:Record<string,Project>;links:Record<string,Project>;media:Record<string,Media>}
@@ -56,6 +58,8 @@ export function validateBlock(b:any):asserts b is Block {
  if(b.sources!==undefined){if(!Array.isArray(b.sources))fail('Invalid sources');b.sources.forEach(source)}
  switch(b.type){
  case 'text':case 'aside':bi(b.text);if(b.title)bi(b.title);break;
+ case 'tracks':list(b.items);for(const item of b.items){copy(item?.title);if(item.artist!==undefined)copy(item.artist);video(item.video_id)}if(b.gloss!==undefined&&!str(b.gloss))fail('Invalid gloss');break;
+ case 'gloss':if(!str(b.text))fail('Invalid gloss');break;
  case 'art':case 'photo':
   asset(b.src,b.type==='photo'?'photos':'art');bi(b.alt);if(b.caption)bi(b.caption);
   if(b.type==='photo'){copy(b.credit);if(!http(b.source_url))fail('Photo source_url required');bi(b.caption);if(b.treatment)choice(b.treatment,['print','plain','halftone','cutout'])}
@@ -93,7 +97,7 @@ export function validateLink(e:any,c:any):Project {
 }
 export function validateProject(p:any):Project {
  if(!p||! /^[a-z0-9-]+$/.test(p.id)||p.layout!=='longread')fail('Invalid project');
- choice(p.theme,['watercolor','yeye','rose','scent','void']);bi(p.title);bi(p.dek);if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date))fail('Invalid date');
+ choice(p.theme,['watercolor','yeye','rose','scent','void','notebook']);bi(p.title);bi(p.dek);if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date))fail('Invalid date');
  choice(p.cover?.kind,['art','collage']);validateBlock({...p.cover,type:p.cover.kind});if(p.paper)asset(p.paper);
  list(p.chapters);const ids=new Set<string>();for(const c of p.chapters){if(!/^[a-z0-9-]+$/.test(c.id)||ids.has(c.id))fail('Invalid chapter id');ids.add(c.id);bi(c.name);if(c.kicker)bi(c.kicker);list(c.blocks);c.blocks.forEach(validateBlock)}return p;
 }

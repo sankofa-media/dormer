@@ -56,3 +56,12 @@ describe('songs and playlists',()=>{
   expect(en).toContain('class="playlist-tracks"');expect(en).toContain('https://www.youtube.com/watch?v=m94_C8Z7wLk');expect(en).not.toContain('<iframe');expect(en).not.toContain('youtube-nocookie');
  });
 });
+describe('notebook tracks',()=>{
+ const army=parse(readFileSync('content/projects/army/project.yaml','utf8'));
+ it('accepts the army project',()=>expect(validateProject(army)).toBe(army));
+ it('requires a YouTube id for every track and a non-empty gloss',()=>{
+  expect(()=>validateBlock({type:'tracks',items:[{title:'X',video_id:'bad'}]})).toThrow('YouTube');
+  expect(()=>validateBlock({type:'tracks',items:[]})).toThrow();
+  expect(()=>validateBlock({type:'gloss',text:''})).toThrow('gloss');
+ });
+});

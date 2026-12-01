@@ -1,4 +1,15 @@
 projects:
+  - id: army
+    title:
+      ru: Музыка в армии
+      en: Music in the Army
+    dek:
+      ru: Саундтрек срочной службы
+      en: The soundtrack of a conscript's service
+    tags:
+      - music
+    tile:
+      type: art
   - id: bull-in-the-heather
     title:
       ru: Bull in the Heather
