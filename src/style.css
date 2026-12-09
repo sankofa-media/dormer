@@ -319,3 +319,4 @@ header .brand{white-space:nowrap}
 .header-search button{min-width:24px;min-height:24px}
 /* Between the phone layout and wide screens the tiles are narrow: smaller type keeps their text inside */
 @media(min-width:701px) and (max-width:900px){.wall .tile-0 h2{font-size:44px}.wall .tile .tile-inner{padding:22px 24px}.wall .tile.tile-id-ponadobilsya h2{font-size:19px}}
+.tour-live .tour-n{color:#34465a}
