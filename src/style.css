@@ -320,3 +320,102 @@ header .brand{white-space:nowrap}
 /* Between the phone layout and wide screens the tiles are narrow: smaller type keeps their text inside */
 @media(min-width:701px) and (max-width:900px){.wall .tile-0 h2{font-size:44px}.wall .tile .tile-inner{padding:22px 24px}.wall .tile.tile-id-ponadobilsya h2{font-size:19px}}
 .tour-live .tour-n{color:#34465a}
+
+/* ---------- Hall theme: an empty concert hall lit by one lamp (Arvo Pärt project) ---------- */
+@font-face{font-family:'EB Garamond';src:url('/fonts/part/eb-garamond-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url('/fonts/part/eb-garamond-500.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url('/fonts/part/eb-garamond-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+/* --hall runs from 0 (top of the page) to 1 (the end); registered so that colours glide, not jump. */
+@property --hall{syntax:'<number>';inherits:true;initial-value:0}
+body:has(.theme-hall){--hall:0;--paper-hall:#efe4c8;--ink-brown:#3a2819;--ochre:#a87a34;--copper:#7c4a2a;--ink-red:#a3493a;
+ --surround:color-mix(in oklab,#140e0a calc(min(1,var(--hall)*1.2)*100%),var(--paper-hall));
+ --sheet-paper:color-mix(in oklab,#b8a079 calc(var(--hall)*100%),var(--paper-hall));
+ background:var(--surround);transition:--hall 3.2s cubic-bezier(.3,0,.3,1)}
+body:has(.theme-hall) header{border-color:color-mix(in oklab,var(--ink-brown) 30%,transparent);color:var(--ink-brown);font-family:'EB Garamond',Georgia,serif}
+body:has(.theme-hall) footer{border-color:#7a654a55;color:color-mix(in oklab,#cdbb98 calc(var(--hall)*100%),#5a4632);font-family:'EB Garamond',Georgia,serif;font-size:14px}
+.theme-hall{--accent:var(--copper);--note:#6f5a40;background:transparent;color:var(--ink-brown);font:20px/1.75 'EB Garamond',Georgia,serif;font-variant-numeric:oldstyle-nums;padding-bottom:160px}
+.theme-hall h1,.theme-hall h2,.theme-hall h3,.theme-hall h4{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-variant-caps:all-small-caps;letter-spacing:.16em;color:var(--ink-brown)}
+.theme-hall .cover{max-width:44rem;padding-top:120px}
+.theme-hall .cover h1{font-size:clamp(44px,7vw,86px);line-height:1.05;margin:24px 0 0;letter-spacing:.2em}
+.theme-hall .cover-dek{font-style:italic;font-size:clamp(20px,2.2vw,26px);color:#5a4430}
+.theme-hall .eyebrow{font:500 13px/1.5 'EB Garamond',Georgia,serif;font-variant-caps:all-small-caps;letter-spacing:.3em;color:var(--note)}
+.theme-hall .hall-opening{max-width:340px;margin:40px auto 0;color:var(--ink-brown);opacity:.8}
+.theme-hall .reading-tools{font:16px/1.6 'EB Garamond',Georgia,serif;max-width:40rem}
+.theme-hall .reading-tools button{border-color:#8a7354;min-height:44px}
+/* Each chapter is a sheet of aged paper under the lamp; the hall around it goes dark. */
+.theme-hall .chapter{max-width:44rem;margin:0 auto 140px;padding:64px clamp(22px,6vw,72px) 56px;background-color:var(--sheet-paper);
+ background-image:radial-gradient(circle at 3% 4%,#9a6a2a22 0 3%,transparent 9%),radial-gradient(circle at 97% 96%,#8a5a2020 0 4%,transparent 11%),radial-gradient(circle at 94% 6%,#a0702e18 0 2%,transparent 7%),radial-gradient(ellipse at 50% 50%,transparent 58%,#7a5a3022 100%),url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+ box-shadow:0 1px 2px #3a281922,0 calc(10px + var(--hall)*30px) calc(30px + var(--hall)*90px) calc(var(--hall)*20px) rgba(8,5,3,calc(.15 + var(--hall)*.55))}
+.theme-hall .chapter-heading{text-align:center;margin-bottom:56px}
+.theme-hall .chapter-number{display:block;font:italic 18px/1 'EB Garamond',Georgia,serif;letter-spacing:.1em;color:var(--ochre);margin-bottom:10px}
+.theme-hall .chapter h2{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0}
+.theme-hall .text-block p{hyphens:auto;text-wrap:pretty}
+.theme-hall .chapter a{color:var(--copper)}
+.theme-hall .chapter-notes{font-size:15px;border-color:#7a5a3044}
+/* The lamp: a warm cone from the top that narrows and dims; a vignette that closes in. */
+.theme-hall::before{content:'';position:fixed;left:50%;top:-12vh;height:125vh;width:calc((1.5 - var(--hall)*1.05)*100vw);translate:-50% 0;pointer-events:none;z-index:3;mix-blend-mode:soft-light;
+ background:radial-gradient(ellipse 50% 80% at 50% 0,rgba(255,226,160,calc(.75 - var(--hall)*.45)) 0,rgba(255,214,140,calc(.3 - var(--hall)*.2)) 45%,transparent 75%)}
+.theme-hall::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(30,18,8,calc(.12 + var(--hall)*.3)) 100%)}
+body.calm:has(.theme-hall),body:has(.theme-hall.calm){transition:none}
+.hall-fade{opacity:0;translate:0 12px;transition:opacity 2.8s ease-out,translate 2.8s ease-out}
+.hall-fade.is-seen{opacity:1;translate:0 0}
+body.calm .hall-fade{opacity:1;translate:none;transition:none}
+/* Silence between chapters: an empty stave. */
+.stave{display:block;width:100%;height:auto;overflow:visible}
+.stave line{stroke:currentColor;stroke-width:1.1}
+.stave .stave-rest,.stave .stave-dot,.stave .stave-note{fill:currentColor}
+.stave .stave-hole{fill:var(--sheet-paper,#efe4c8)}
+.stave .stave-fermata{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rest-divider{max-width:320px;margin:110px auto 40px;color:var(--ink-brown);opacity:.78;text-align:center}
+.rest-divider p{font-style:italic;font-size:17px;margin-top:18px}
+/* Score sheets */
+.sheet{--paper-sheet:#f3e9cf;position:relative;max-width:48rem;margin:64px auto;padding:0;rotate:var(--tilt,0deg);color:var(--ink-brown,#3a2819)}
+.sheet-page{position:relative;background-color:var(--paper-sheet);padding:34px clamp(14px,4vw,44px) 54px;
+ background-image:radial-gradient(circle at 2% 3%,#9a6a2a26 0 3%,transparent 8%),radial-gradient(circle at 98% 97%,#8a5a2024 0 4%,transparent 10%),radial-gradient(ellipse at 50% 45%,transparent 60%,#7a5a3026 100%);
+ box-shadow:0 1px 2px #3a281926,0 22px 44px -20px #2a1a0c88}
+.sheet-title,.composer-key{text-align:center;font-variant-caps:all-small-caps;letter-spacing:.18em;font-size:19px;margin:0 0 10px}
+.sheet-music{min-height:120px;color:var(--ink-brown,#3a2819)}
+.sheet-music svg{display:block}
+.sheet-music .ink-T{color:var(--ink-red,#a3493a)}
+.sheet-music .ink-M,.sheet-music .ink-T,.sheet-music .ink-D{transition:opacity .6s}
+.sheet[data-mix=m] .ink-T,.sheet[data-mix=m] .ink-D,.sheet[data-mix=t] .ink-M{opacity:.28}
+.sheet[data-stemless] .abcjs-stem{display:none}
+.sheet-music .is-sounding{color:var(--ochre,#a87a34);filter:drop-shadow(0 0 3px #e8b86099)}
+.sheet-music text{font-family:'EB Garamond',Georgia,serif}
+.sheet-number{position:absolute;bottom:16px;left:50%;translate:-50% 0;font-style:italic;font-size:15px;color:#7a6346}
+.sheet figcaption{max-width:40rem;margin:18px auto 0;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.5;text-align:center;font-style:italic;color:#5a4430}
+.sheet figcaption .credit{display:block;font-style:normal;font-size:13px;margin-top:6px;color:#6f5a40}
+.sheet-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;margin-top:18px}
+.sheet-controls button,.composer-actions button,.composer-go{min-height:44px;min-width:44px;border:1px solid #8a7354;background:#f8f0dc;color:var(--ink-brown,#3a2819);font:17px/1 'EB Garamond',Georgia,serif;padding:10px 18px;border-radius:2px}
+.sheet-controls button:hover,.composer-actions button:hover,.composer-go:hover{background:#efdfba}
+.sheet-play{display:inline-flex;align-items:center;gap:10px}
+.sheet-play-icon{width:0;height:0;border-left:11px solid currentColor;border-block:7px solid transparent}
+.sheet-play[aria-pressed=true] .sheet-play-icon{width:11px;height:11px;border:0;background:currentColor}
+.sheet-voices{display:inline-flex}
+.sheet-voices button{border-radius:0;margin-left:-1px;font-variant-caps:all-small-caps;letter-spacing:.08em}
+.sheet-voices button[aria-pressed=true]{background:var(--ink-brown,#3a2819);color:#f3e9cf}
+.sheet.ringing::after{content:'';position:absolute;left:50%;bottom:-36px;width:48px;height:48px;border:1px solid var(--ochre,#a87a34);border-radius:50%;translate:-50% 0;pointer-events:none;animation:sheet-ring 5s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes sheet-ring{from{scale:.15;opacity:.9}to{scale:11;opacity:0}}
+/* The composer */
+.composer{margin:40px auto 0}
+.composer>h3{text-align:center;font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.composer-lede{max-width:36rem;margin:0 auto 28px;text-align:center;font-style:italic}
+.composer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;max-width:38rem;margin:0 auto}
+.composer-field{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.composer-field>span{font-variant-caps:all-small-caps;letter-spacing:.1em;color:#5a4430}
+.composer-wide{grid-column:1/-1}
+.composer-field input,.composer-field select{min-height:44px;padding:8px 10px;border:1px solid #8a7354;background:#fbf5e6;color:var(--ink-brown,#3a2819);font:18px 'EB Garamond',Georgia,serif;border-radius:2px;width:100%}
+.composer-go{grid-column:1/-1;justify-self:center;margin-top:8px;padding-inline:36px;font-size:19px;letter-spacing:.06em}
+.composer-status{min-height:1.6em;text-align:center;font-style:italic;margin:14px 0 0;overflow-wrap:anywhere}
+.composer-sheet{--paper-sheet:#f6eed8;margin-top:28px;rotate:0deg}
+.composer-sheet .sheet-page{box-shadow:0 1px 2px #3a281926,0 0 calc(30px + var(--hall,0)*80px) calc(var(--hall,0)*24px) rgba(255,226,170,calc(.15 + var(--hall,0)*.4)),0 22px 44px -20px #2a1a0c88}
+.composer-title{text-align:center;font-size:clamp(26px,3.6vw,38px);margin:4px 0 2px;outline:none}
+.composer-dedication{text-align:center;font-style:italic;margin:0 0 18px}
+.composer-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.composer-credits{max-width:38rem;margin:28px auto 0;font-size:14px;line-height:1.55;text-align:center;color:var(--ink-brown,#3a2819)}
+/* Score sheets reach out of the text column into the margins. */
+@media(min-width:901px){.theme-hall .chapter .sheet{margin-inline:calc(-1*clamp(22px,6vw,72px) - 48px)}}
+@media(max-width:900px){.theme-hall .chapter .sheet{margin-inline:-8px}}
+body:has(.theme-hall) .dock{background:#2c1f15;color:#efe4c8}
+@media(max-width:700px){.theme-hall{font-size:18px}.theme-hall .chapter{padding:44px 18px 40px;margin-bottom:90px}.theme-hall .cover{padding-top:60px}.composer-form{grid-template-columns:1fr}.sheet{rotate:0deg}.sheet-page{padding:24px 8px 50px}.sheet-voices button{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){body:has(.theme-hall){--hall:0!important}.hall-fade{opacity:1;translate:none}}

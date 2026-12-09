@@ -95,10 +95,12 @@ export function dock(){
    const current=a;
    player=new P(frame,{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{
     onReady:({target}:{target:Player})=>{if(queue[index]!==current)return;target.playVideo()},
-    onStateChange:({data}:{data:number})=>{if(data===1)setPaused(false);if(data===2)setPaused(true);if(data===0)go(index+1)},
+    onStateChange:({data}:{data:number})=>{if(data===1){setPaused(false);dispatchEvent(new CustomEvent('dormer:audio',{detail:{source:'dock'}}))}if(data===2)setPaused(true);if(data===0)go(index+1)},
     onError:({data}:{data:number})=>{if(queue[index]!==current||![2,5,100,101,150,152,153].includes(data))return;bar!.classList.add('dock-blocked');bar!.querySelector('.dock-meta')!.textContent=T('Эту запись можно послушать только на YouTube ↗','This recording plays on YouTube only ↗');setTimeout(()=>{if(queue[index]===current)go(index+1)},4000)}
    }}) as typeof player}).catch(()=>{location.href=watchUrl(id,0)});
  };
+ // A score sheet that starts to sound pauses the recording here, and the other way round (see engine/score.ts).
+ addEventListener('dormer:audio',e=>{if((e as CustomEvent).detail?.source!=='dock'&&player&&!paused)player.pauseVideo?.()});
  for(const a of links)a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
   const scope=a.closest('.playlist');queue=links.filter(x=>scope?scope.contains(x):!x.closest('.playlist'));
@@ -157,4 +159,29 @@ export function scentmaps(){
     find.addEventListener('input',()=>{q=find.value.trim().toLowerCase();apply()});
     find.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const hit=dots.find(d=>d.classList.contains('match'));if(hit){hit.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});show(hit.dataset.i!)}});
   }
+}
+
+/**
+ * Hall theme: the light of one lamp over an empty stage. As the reader goes down the page the
+ * cone of light narrows and dims and the paper drifts to sepia; near the end only the reader's
+ * own sheet stays light. Paragraphs come up slowly and never fade out. Calm mode keeps it still.
+ */
+export function hall(calm:()=>boolean){
+ const page=document.querySelector<HTMLElement>('.theme-hall');
+ if(!page)return ()=>{};
+ const targets=[...page.querySelectorAll<HTMLElement>('.chapter .text-block > p, .chapter-heading, .sheet, .rest-divider, .pullquote, .composer > h3')];
+ const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+ const arm=()=>{for(const el of targets){if(el.classList.contains('is-seen'))continue;if(calm()){el.classList.remove('hall-fade');continue}if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('hall-fade');io.observe(el)}}};
+ let frame=0;
+ const update=()=>{frame=0;
+  const rect=page.getBoundingClientRect();
+  const span=Math.max(1,rect.height-innerHeight);
+  const progress=calm()?0:Math.max(0,Math.min(1,-rect.top/span));
+  document.body.style.setProperty('--hall',progress.toFixed(3));
+ };
+ addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
+ addEventListener('resize',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
+ document.body.classList.add('hall-lit');
+ arm();update();
+ return ()=>{if(calm())for(const el of targets){el.classList.remove('hall-fade');el.classList.add('is-seen')}update()};
 }

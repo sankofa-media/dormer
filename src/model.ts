@@ -25,13 +25,23 @@ export type Block = Art | Photo | Collage
  | {type:'scorecard';popsa:number;zhest:number;facts:{label:Bi;value:Bi}[]}
  | {type:'door';label:Bi;lines:Bi[];credits:{text:Copy;url:string}[]}
  | {type:'shelf';title:Bi;items:{name:string;brand:string;year:string;image?:string;credit?:string;source_url?:string;popsa:number;zhest:number;who?:Bi;notes:Bi;text:Bi;teaser:Bi}[]}
+ /** Engraved excerpt. ABC voices: V:M (melody; M2, M3 for parallel melodies), V:T (tintinnabuli voice, red ink), V:D (drone or ground, ink), V:P (percussion, engraved but not played). */
+ | {type:'score';title:Bi;abc:string;credit:Copy;tempo?:number;instrument?:'piano'|'bells'|'strings'|'choir';caption?:Bi;stemless?:boolean;pedal?:'hold'|'phrase'}
+ /** The reader's own tintinnabuli melody: dedication and title write the music. */
+ | {type:'composer';title:Bi;lede?:Bi}
+ /** Silence between chapters: an empty stave with a fermata over a whole rest, or a single whole note. */
+ | {type:'rest';mark?:'fermata'|'whole';caption?:Bi}
  | {type:'scentmap';title:Bi;lede:Bi;x:Bi;y:Bi;families:{id:string;label:Bi;color:string}[];items:{id:string;name:string;brand:string;year:string;family:string;step:number;anchor?:string;image?:string;popsa:number;zhest:number;px:number;py:number;flip?:boolean;who?:Bi;notes:Bi;text:Bi;teaser:Bi;invented?:boolean}[]};
 export type Cover = (Omit<Art,'type'> & {kind:'art'}) | (Omit<Collage,'type'> & {kind:'collage'});
 export interface Chapter {id:string;name:Bi;kicker?:Bi;heat?:number;blocks:Block[]}
-export interface Project {id:string;layout:'longread';theme:'watercolor'|'yeye'|'rose'|'scent'|'void'|'notebook';title:Bi;dek:Bi;date:string;cover:Cover;paper?:string;chapters:Chapter[]}
-export interface Entry {id:string;title:Bi;dek?:Bi;tags:string[];upcoming?:boolean;href?:Bi;tile:{type:'art'|'collage'|'empty'|'type'|'image'|'video';src?:string;quote?:Bi}}
+export type Theme='watercolor'|'yeye'|'rose'|'scent'|'void'|'notebook'|'hall';
+export const THEMES:Theme[]=['watercolor','yeye','rose','scent','void','notebook','hall'];
+/** A project without a cover shows its theme's own opening (the hall theme: an empty stave with a fermata). */
+export interface Project {id:string;layout:'longread';theme:Theme;title:Bi;dek:Bi;date:string;cover?:Cover;paper?:string;chapters:Chapter[]}
+/** upcoming: a tile with no page yet. unlisted: the page is built and reachable by its address, but it is not on the home wall, in search, the sitemap or the feeds. */
+export interface Entry {id:string;title:Bi;dek?:Bi;tags:string[];upcoming?:boolean;unlisted?:boolean;href?:Bi;tile:{type:'art'|'collage'|'empty'|'type'|'image'|'video';src?:string;quote?:Bi}}
 export interface Media {src:string;widths:Record<string,string>;width:number;height:number}
-export interface Data {entries:Entry[];projects:Record<string,Project>;links:Record<string,Project>;media:Record<string,Media>}
+export interface Data {entries:Entry[];projects:Record<string,Project>;links:Record<string,Project>;media:Record<string,Media>;unlisted?:string[]}
 export const local=(v:Copy,l:Lang):string=>typeof v==='string'?v:typeof v[l]==='string'?v[l] as string:(v[l] as {text:string}).text;
 export const text=(b:Block,l:Lang):string=>'text' in b?local(b.text,l):b.type==='clipping'?local(b.body,l):'';
 const fail=(message:string):never=>{throw Error(message)};
@@ -85,6 +95,13 @@ export function validateBlock(b:any):asserts b is Block {
  case 'scentmap':bi(b.title);bi(b.lede);bi(b.x);bi(b.y);list(b.families);list(b.items);{const fam=new Set(b.families.map((f:{id:string;label:Bi;color:string})=>{if(!/^[a-z0-9-]+$/.test(f.id)||!/^#[0-9a-f]{6}$/i.test(f.color))fail('Invalid scentmap family');bi(f.label);return f.id}));const ids=new Set<string>();for(const it of b.items){finite(it.step,it.popsa,it.zhest,it.px,it.py);if(!/^[a-z0-9-]+$/.test(it.id)||ids.has(it.id)||!str(it.name)||!str(it.brand)||!fam.has(it.family)||(it.anchor&&!/^[a-z0-9-]+$/.test(it.anchor)))fail(`Invalid scentmap item ${it.id}`);ids.add(it.id);if(it.image)asset(it.image,'photos');if(it.who)bi(it.who);bi(it.notes);bi(it.text);bi(it.teaser)}}break;
  case 'ladder':bi(b.title);bi(b.left);bi(b.right);list(b.items);for(const it of b.items){finite(it.step,it.popsa,it.zhest);if(!str(it.name)||!str(it.brand)||!str(it.year)||!/^[a-z0-9-]+$/.test(it.anchor))fail('Invalid ladder item');if(it.image)asset(it.image,'photos');bi(it.teaser)}break;
  case 'scorecard':finite(b.popsa,b.zhest);list(b.facts);for(const f of b.facts){bi(f.label);bi(f.value)}break;
+ case 'score':bi(b.title);copy(b.credit);if(b.caption!==undefined)bi(b.caption);
+  if(typeof b.abc!=='string'||b.abc.length>20000||!/^K:/m.test(b.abc))fail('Score needs ABC with a K: line');
+  {const voices=[...b.abc.matchAll(/^V:\s*([A-Za-z0-9]+)/gm)].map(m=>m[1]);if(!voices.includes('M'))fail('Score needs a V:M melody voice');if(!voices.some(v=>v==='T'||v==='D'))fail('Score needs a V:T or V:D voice');if(voices.some(v=>!/^(M\d*|T|D|P)$/.test(v)))fail('Score voices must be M, M2…, T, D or P')}
+  if(b.tempo!==undefined){finite(b.tempo);if(b.tempo<20||b.tempo>200)fail('Invalid score tempo')}
+  if(b.instrument!==undefined)choice(b.instrument,['piano','bells','strings','choir']);if(b.pedal!==undefined)choice(b.pedal,['hold','phrase']);if(b.stemless!==undefined&&typeof b.stemless!=='boolean')fail('Invalid stemless flag');break;
+ case 'composer':bi(b.title);if(b.lede!==undefined)bi(b.lede);break;
+ case 'rest':if(b.mark!==undefined)choice(b.mark,['fermata','whole']);if(b.caption!==undefined)bi(b.caption);break;
  case 'door':bi(b.label);list(b.lines);b.lines.forEach(bi);list(b.credits);for(const c of b.credits){copy(c.text);if(!http(c.url))fail('Invalid door credit')}break;
  default:fail(`Unknown block type: ${b.type}`);
  }
@@ -93,12 +110,12 @@ export function validateBlock(b:any):asserts b is Block {
 export function validateLink(e:any,c:any):Project {
  bi(e.title);if(!e.href||!http(e.href.ru)||!http(e.href.en))fail('Invalid link: href.ru and href.en must be http(s) URLs');
  choice(c?.cover?.kind,['art','collage']);validateBlock({...c.cover,type:c.cover.kind});
- return {id:e.id,layout:'longread',theme:'watercolor',title:e.title,dek:e.dek??e.title,date:'1970-01-01',cover:c.cover,chapters:[]};
+ return {id:e.id,layout:'longread',theme:'watercolor' as Theme,title:e.title,dek:e.dek??e.title,date:'1970-01-01',cover:c.cover,chapters:[]};
 }
 export function validateProject(p:any):Project {
  if(!p||! /^[a-z0-9-]+$/.test(p.id)||p.layout!=='longread')fail('Invalid project');
- choice(p.theme,['watercolor','yeye','rose','scent','void','notebook']);bi(p.title);bi(p.dek);if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date))fail('Invalid date');
- choice(p.cover?.kind,['art','collage']);validateBlock({...p.cover,type:p.cover.kind});if(p.paper)asset(p.paper);
+ choice(p.theme,THEMES);bi(p.title);bi(p.dek);if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date))fail('Invalid date');
+ if(p.cover!==undefined||p.theme!=='hall'){choice(p.cover?.kind,['art','collage']);validateBlock({...p.cover,type:p.cover.kind})}if(p.paper)asset(p.paper);
  list(p.chapters);const ids=new Set<string>();for(const c of p.chapters){if(!/^[a-z0-9-]+$/.test(c.id)||ids.has(c.id))fail('Invalid chapter id');ids.add(c.id);bi(c.name);if(c.kicker)bi(c.kicker);list(c.blocks);c.blocks.forEach(validateBlock)}return p;
 }
 /** The only assets the compiler may emit. Nested galleries/collages are included. */
@@ -115,5 +132,5 @@ export function projectAssets(p:Project):string[] {
  case 'ladder':case 'scentmap':case 'shelf':for(const it of b.items)if(it.image)add(it.image,'photos');break;
  case 'collage':typeof b.background==='string'?add(b.background):visit(b.background);b.pieces.forEach(p=>add(p.src));break;
  }};
- visit({...p.cover,type:p.cover.kind} as Block);if(p.paper)add(p.paper);p.chapters.forEach(c=>c.blocks.forEach(visit));return [...files];
+ if(p.cover)visit({...p.cover,type:p.cover.kind} as Block);if(p.paper)add(p.paper);p.chapters.forEach(c=>c.blocks.forEach(visit));return [...files];
 }
