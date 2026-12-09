@@ -39,7 +39,7 @@ const refreshMotion=motion(()=>calm);
 q('#calm')?.addEventListener('click',()=>{const requested=read('dormer.calm')!=='true';write('dormer.calm',String(requested));calm=isCalm()||requested;applyCalm();refreshMotion()});
 onCalm(()=>refreshMotion());
 videos();dock();tours(()=>calm);heat();scentmaps();
-if(!p){
+if(!p&&document.querySelector(".wall")){
  const filter=(tag:string)=>{q('.wall').classList.toggle('filtered',tag!=='all');document.querySelectorAll<HTMLElement>('.tile').forEach(el=>el.hidden=tag!=='all'&&!el.dataset.tags!.split(' ').includes(tag));document.querySelectorAll<HTMLElement>('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tag===tag)))};
  filter(new URLSearchParams(location.search).get('tag')??'all');
  document.querySelectorAll<HTMLElement>('[data-tag]').forEach(b=>b.addEventListener('click',()=>{const tag=b.dataset.tag!;const u=new URL(location.href);if(tag==='all')u.searchParams.delete('tag');else u.searchParams.set('tag',tag);history.pushState({},'',u);filter(tag)}));

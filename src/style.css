@@ -302,3 +302,18 @@ body:has(.theme-void) header{display:none}
 @media(max-width:700px){.track{flex-basis:100%}.track-play{padding:8px 12px 8px 8px;grid-template-columns:36px 1fr;column-gap:10px}.track-icon{width:36px;height:36px;font-size:13px}.tracks-list{gap:10px}.theme-notebook{font-size:17px}.theme-notebook::before{left:10px}}
 /* Wall of nine: every tile tall enough for its own text, the ninth placed instead of auto-flowed into a 50px strip */
 @media(min-width:701px){.wall{min-height:2500px}.tile-1{grid-row:1/10}.tile-2{grid-row:10/20}.tile-3{grid-row:10/18}.tile-4{grid-row:20/28}.tile-5{grid-row:29/38}.tile-6{grid-row:30/39}.tile-7{grid-row:28/37}.tile-8{grid-column:4/10;grid-row:40/49;transform:rotate(-1.5deg) translate(0,-10px);z-index:9}}
+/* One search control: the button sits inside the field instead of beside it */
+.header-search{position:relative;gap:0;border-bottom:1px solid #a7aa9b}.header-search input{border:0;background:transparent;padding:6px 26px 6px 0;width:170px;font-size:12px}.header-search button{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;padding:4px 2px;font-size:16px;line-height:1;background:transparent}.header-search button:hover{background:transparent;color:var(--rust)}
+.home-search{display:flex;align-items:stretch;border:0;padding:0;font-size:14px}.home-search input{flex:1;min-width:0;border:0;border-bottom:1px solid #a7aa9b;background:transparent;padding:12px 0}.home-search button{border:0;border-bottom:1px solid #a7aa9b;padding:0 4px 0 14px;font-size:18px}.home-search button:hover{background:transparent;color:var(--rust)}
+header .brand{white-space:nowrap}
+@media(max-width:700px){header .brand{font-size:30px;letter-spacing:-1.5px}.brand-mark{font-size:18px;transform:translate(4px,-11px)}header{gap:12px}header nav{gap:10px}.header-search{border:0}.header-search button{position:static;transform:none;font-size:20px;padding:4px}.header-friends{max-width:78px}
+.wall .tile{display:flex;flex-direction:column}.wall .tile>.tile-inner{flex:1 1 auto}.wall .tile-id-francoise{min-height:460px}.wall .tile-id-girl-on-a-ball{min-height:340px}}
+/* Contrast: text colours that reach WCAG AA on their own backgrounds */
+.mast .eyebrow{color:#5f6458}
+.theme-yeye{--accent:#b81c24}.theme-yeye .chapter-number{color:#b3141c}
+.theme-rose{--accent:#9a4251;--note:#6b5a56;--ash:#4e6173}.tour-live .tour-card{opacity:.6}
+.theme-scent{--accent:#a82656}.smap-hint{color:#6a6461}
+/* Scent map labels: a 24px touch target without moving the labels */
+.smap-dot,.smap-card button[data-q],button[data-q]{padding-block:6px;margin-block:-6px}
+/* The scrolling tour cards must not block the picture credit under them */
+.tour-live .tour-stops{pointer-events:none}.tour-live .tour-card{pointer-events:auto}
