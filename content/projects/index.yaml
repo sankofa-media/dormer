@@ -45,6 +45,18 @@ projects:
       - art
     tile:
       type: art
+  - id: part
+    unlisted: true
+    title:
+      ru: Колокольчик
+      en: The Little Bell
+    dek:
+      ru: Арво Пярт и музыка tintinnabuli
+      en: Arvo Pärt and the music of tintinnabuli
+    tags:
+      - music
+    tile:
+      type: empty
   - id: perfume
     title:
       ru: Горче горького

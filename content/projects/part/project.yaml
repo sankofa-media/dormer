@@ -1,0 +1,115 @@
+# Draft of the Arvo Pärt special project. The prose below is a temporary placeholder (one
+# sentence per paragraph, facts from research/02); the real chapters come later.
+id: part
+layout: longread
+theme: hall
+title:
+  ru: Колокольчик
+  en: The Little Bell
+dek:
+  ru: Арво Пярт и музыка tintinnabuli
+  en: Arvo Pärt and the music of tintinnabuli
+date: 2026-12-09
+chapters:
+  - id: alina
+    kicker:
+      ru: '1976'
+      en: '1976'
+    name:
+      ru: Für Alina
+      en: Für Alina
+    blocks:
+      - type: text
+        text:
+          ru: |-
+            Черновой текст главы: «Für Alina» — фортепианная пьеса 1976 года, первая в стиле tintinnabuli.
+
+            Пярт написал её для Алины, дочери литовского театроведа Ирены Вейсайте, которую железный занавес разлучил с матерью.
+
+            Правая рука ведёт мелодию, левая отвечает ей звуком трезвучия си минор.
+          en: |-
+            Draft text: Für Alina is a piano piece of 1976, the first in the tintinnabuli style.
+
+            Pärt wrote it for Alina, the daughter of the Lithuanian theatre scholar Irena Veisaitė, who was separated from her mother by the Iron Curtain.
+
+            The right hand carries the melody and the left answers it with a note of the B minor triad.
+      - type: score
+        title:
+          ru: Für Alina, такты 1–7
+          en: Für Alina, bars 1–7
+        instrument: piano
+        tempo: 60
+        pedal: hold
+        stemless: true
+        # ABC from research/VERIFY-02-04.md, excerpt 1 (CONFIRMED); voices renamed M/T/D for the
+        # engine, the 8va of the top staff written as clef=treble+8 so that playback sounds it.
+        abc: |
+          X:1
+          M:none
+          L:1/4
+          Q:"Ruhig, erhaben, in sich hineinhorchend"
+          K:Bm
+          V:M clef=treble+8
+          V:T clef=treble
+          V:D clef=bass
+          [V:M] z4 | !p!c d4 | e f f4 | e d c B4 | f e f d e4 | d f b c' b d4 | e d B c f d e4 |
+          [V:T] z4 | B B4 | d d d4 | d B B F4 | d d d B d4 | B d f b f B4 | d B F B d B d4 |
+          [V:D] "_Ped."[B,,,,B,,]4- | x5 | x6 | x7 | x8 | x9 | x10 |
+        caption:
+          ru: Короткие звуки — чёрные головки без штилей, долгие — белые. Мелодия звучит октавой выше записанного, трезвучие отвечает ей ближайшим звуком снизу, а низкое си, взятое с педалью, держится до одиннадцатого такта.
+          en: Short notes are black stemless heads, long notes are white. The melody sounds an octave above the written notes, the triad voice answers with the nearest note below it, and the low B, struck with the pedal down, is held until bar 11.
+        credit:
+          ru: Арво Пярт, «Für Alina» (1976), такты 1–7. Universal Edition. Ноты сверены с автографом (Центр Арво Пярта), нотными примерами Корнелиссена (рис. 1) и UNT (пример 7); такты 4–5 — с факсимиле издания UE у ZOM.
+          en: Arvo Pärt, Für Alina (1976), bars 1–7. Universal Edition. Checked against the autograph (Arvo Pärt Centre), Cornelissen (Fig. 1) and UNT (Ex. 7); bars 4–5 also against the ZOM facsimile of the UE score.
+      - type: rest
+  - id: fratres
+    kicker:
+      ru: '1977'
+      en: '1977'
+    name:
+      ru: Fratres
+      en: Fratres
+    blocks:
+      - type: text
+        text:
+          ru: "Черновой текст главы: в Fratres две мелодии идут параллельными децимами по ре гармоническому минору над неподвижной квинтой ля — ми; на листе — верхняя из них."
+          en: 'Draft text: in Fratres two melodies move in parallel tenths along D harmonic minor over a constant open fifth on A and E; the sheet shows the upper one.'
+      - type: score
+        title:
+          ru: Fratres, вступление и тема первой вариации
+          en: Fratres, the interlude and the theme of the first variation
+        instrument: strings
+        tempo: 72
+        # ABC from research/VERIFY-02-04.md, excerpt 3 (pitches CONFIRMED, tempo single source).
+        # V:P (percussion) is engraved but not played by the sampler.
+        abc: |
+          X:3
+          L:1/4
+          Q:1/4=72
+          K:F
+          V:M clef=treble+8
+          V:D clef=bass
+          V:P clef=perc
+          [V:M] [M:6/4] z6 | z6 | [M:7/4] e2 d f e3 | [M:9/4] e2 d ^c g f e3 | [M:11/4] e2 d ^c B a g f e3 | [M:7/4] e2 f d e3 | [M:9/4] e2 f g ^c d e3 | [M:11/4] e2 f g a B ^c d e3 |]
+          [V:D] [M:6/4] [A,,E,]6- | [A,,E,]6- | [M:7/4] [A,,E,]7- | [M:9/4] [A,,E,]9- | [M:11/4] [A,,E,]11- | [M:7/4] [A,,E,]7- | [M:9/4] [A,,E,]9- | [M:11/4] [A,,E,]11 |]
+          [V:P] [M:6/4] B2 B B3 | B2 B B3 | [M:7/4] z7 | [M:9/4] z9 | [M:11/4] z11 | [M:7/4] z7 | [M:9/4] z9 | [M:11/4] z11 |]
+        caption:
+          ru: Два такта ударных открывают тему. Мелодия звучит октавой выше записанного; первая половина темы уходит вниз от ми и возвращается к нему сверху, вторая повторяет её в обратном движении, и каждый такт на шаг длиннее. Под мелодией всё время держится квинта ля — ми.
+          en: Two bars of percussion open the theme. The melody sounds an octave above the written notes; the first half of the theme moves down from E and returns to it from above, the second half repeats it in reverse, and each bar is one step longer. The open fifth on A and E holds underneath throughout.
+        credit:
+          ru: Арво Пярт, Fratres (1977). Universal Edition, UE 17802. Высоты по рис. 3 у Корнелиссена и автографу 1977 года (Центр Арво Пярта), размеры и ритм по ZOM и автографу, темп по ZOM.
+          en: Arvo Pärt, Fratres (1977). Universal Edition, UE 17802. Pitches after Cornelissen (Fig. 3) and the 1977 autograph (Arvo Pärt Centre); metres and rhythm after ZOM and the autograph; tempo after ZOM.
+      - type: rest
+        mark: whole
+  - id: melody
+    name:
+      ru: Своя мелодия
+      en: Your own melody
+    blocks:
+      - type: composer
+        title:
+          ru: Сочините мелодию в методе tintinnabuli
+          en: Compose a melody in the tintinnabuli method
+        lede:
+          ru: "Слова посвящения и названия станут музыкой, как текст у Пярта в «Страстях» и «Силлабической мессе»: каждое слово — фраза, каждый слог — звук, ударный слог длиннее, а знак препинания — долгая пауза."
+          en: The words of your dedication and title become music, as the text does in Pärt's Passio and Missa syllabica. Every word is a phrase, every syllable a note, the stressed syllable is longer, and punctuation becomes a long pause.
