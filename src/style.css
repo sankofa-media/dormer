@@ -311,9 +311,11 @@ header .brand{white-space:nowrap}
 /* Contrast: text colours that reach WCAG AA on their own backgrounds */
 .mast .eyebrow{color:#5f6458}
 .theme-yeye{--accent:#b81c24}.theme-yeye .chapter-number{color:#b3141c}
-.theme-rose{--accent:#9a4251;--note:#6b5a56;--ash:#4e6173}.tour-live .tour-card{opacity:.6}
+.theme-rose{--accent:#9a4251;--note:#6b5a56;--ash:#4e6173}.tour-live .tour-card{opacity:.85}
 .theme-scent{--accent:#a82656}.smap-hint{color:#6a6461}
-/* Scent map labels: a 24px touch target without moving the labels */
-.smap-dot,.smap-card button[data-q],button[data-q]{padding-block:6px;margin-block:-6px}
 /* The scrolling tour cards must not block the picture credit under them */
 .tour-live .tour-stops{pointer-events:none}.tour-live .tour-card{pointer-events:auto}
+/* Search button reaches the 24px touch target */
+.header-search button{min-width:24px;min-height:24px}
+/* Between the phone layout and wide screens the tiles are narrow: smaller type keeps their text inside */
+@media(min-width:701px) and (max-width:900px){.wall .tile-0 h2{font-size:44px}.wall .tile .tile-inner{padding:22px 24px}.wall .tile.tile-id-ponadobilsya h2{font-size:19px}}
