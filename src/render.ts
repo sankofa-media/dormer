@@ -16,7 +16,7 @@ const c=(v:Copy,l:Lang)=>esc(local(v,l));
 export const sources=(ss:Source[])=>`<ol class="sources">${ss.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol>`;
 export function markdown(value:string):string {
  const inline=(s:string)=>esc(s).replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label,href)=>http(href.replace(/&amp;/g,'&'))?`<a href="${href}">${label}</a>`:label).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
- return value.split(/\n\s*\n/).map(p=>`<p>${inline(p).replace(/\n/g,'<br>')}</p>`).join('');
+ return value.split(/\n\s*\n/).map(p=>p.startsWith('### ')?`<h3 class="text-subhead">${inline(p.slice(4))}</h3>`:`<p>${inline(p).replace(/\n/g,'<br>')}</p>`).join('');
 }
 function media(data:Data,p:Project,src:string,folder='art'){const m=data.media[`${p.id}/${assetPath(src,folder)}`];if(!m)throw Error(`Uncompiled asset: ${p.id}/${src}`);return m}
 function img(data:Data,p:Project,src:string,alt:string,folder='art',extra='') {const m=media(data,p,src,folder);return `<img src="${esc(m.src)}" srcset="${Object.entries(m.widths).map(([w,url])=>`${esc(url)} ${w}w`).join(', ')}" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1000px) 90vw, 960px" width="${m.width}" height="${m.height}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`}
