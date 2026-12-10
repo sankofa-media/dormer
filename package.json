@@ -25,5 +25,8 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "dependencies": {
+    "abcjs": "^6.7.3"
   }
 }
