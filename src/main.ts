@@ -42,6 +42,8 @@ onCalm(()=>{refreshMotion();refreshHall()});
 // Score sheets and the composer bring their own code (abcjs, the sampler) only where they appear.
 if(document.querySelector('[data-score],[data-composer]'))void import('./engine/score').then(m=>m.init());
 videos();dock();tours(()=>calm);heat();scentmaps();
+// ?review turns the page into a proofing sheet: click any element to comment on it.
+if(new URLSearchParams(location.search).has('review'))void import('./engine/review').then(m=>m.initReview());
 if(!p&&document.querySelector(".wall")){
  const filter=(tag:string)=>{q('.wall').classList.toggle('filtered',tag!=='all');document.querySelectorAll<HTMLElement>('.tile').forEach(el=>el.hidden=tag!=='all'&&!el.dataset.tags!.split(' ').includes(tag));document.querySelectorAll<HTMLElement>('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tag===tag)))};
  filter(new URLSearchParams(location.search).get('tag')??'all');
