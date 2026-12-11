@@ -1,0 +1,52 @@
+# Review comments store for Dormer drafts (see deploy/review/server.mjs). One replica: the store is a single file.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: dormer-review, namespace: dormer}
+spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dormer-review, namespace: dormer, labels: {app.kubernetes.io/name: dormer-review}}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app.kubernetes.io/name: dormer-review}}
+  template:
+    metadata: {labels: {app.kubernetes.io/name: dormer-review}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: review
+          image: REVIEW_IMAGE
+          command: [node, /app/server.mjs]
+          env:
+            - {name: DATA, value: /data}
+            - name: REVIEW_KEY
+              valueFrom: {secretKeyRef: {name: dormer-review, key: key}}
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: http}}
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {memory: 128Mi}}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes: [{name: data, persistentVolumeClaim: {claimName: dormer-review}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: dormer-review, namespace: dormer}
+spec:
+  selector: {app.kubernetes.io/name: dormer-review}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dormer-review
+  namespace: dormer
+spec:
+  ingressClassName: nginx
+  tls: [{hosts: [DORMER_HOST], secretName: dormer-tls}]
+  rules:
+    - host: DORMER_HOST
+      http:
+        paths:
+          - {path: /api/review, pathType: Prefix, backend: {service: {name: dormer-review, port: {name: http}}}}
