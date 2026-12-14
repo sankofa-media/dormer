@@ -61,15 +61,15 @@ test('part: an inline ▶ plays its track in the dock and turns into ❚❚ whil
  await page.goto('/ru/projects/part/');
  const button = page.locator('#credo .play-inline').first();
  await button.scrollIntoViewIfNeeded();
- await expect(button).toHaveText('▶');
+ await expect(button).toHaveText(/▶/);
  const id = await button.getAttribute('data-dock');
  await button.click();
  await expect.poll(() => playing(page)).toEqual([id]);
- await expect(button).toHaveText('❚❚');
+ await expect(button).toHaveText('');
  await expect(button).toHaveAttribute('aria-pressed', 'true');
  await expect(page.locator('.dock-title')).toHaveText((await button.getAttribute('data-title'))!);
  await button.click();
- await expect(button).toHaveText('▶');
+ await expect(button).toHaveText(/▶/);
  await expect.poll(async () => (await log(page)).at(-1)!.state).toBe(2);
 });
 
@@ -93,7 +93,7 @@ test('part: glossary and source cards open on hover, tap and focus, stay on scre
  await expect(card.locator('.play-inline')).toHaveCount(1);
  await card.locator('.play-inline').click();
  await expect.poll(() => playing(page)).toHaveLength(1);
- await expect(card.locator('.play-inline')).toHaveText('❚❚');
+ await expect(card.locator('.play-inline')).toHaveAttribute('aria-pressed', 'true');
  await page.keyboard.press('Escape');
  await expect(card).toBeHidden();
  // Only one card at a time; a tap outside closes it.

@@ -34,7 +34,7 @@ export function playlistItems(items:Track[],l:Lang,artist?:string){
 const trackOf=(p:Project,item:Track|{track:string}):Track=>'track' in item?p.tracks![item.track]:item;
 /** A small ▶ after a word that plays the track in the bottom player. */
 export function playButton(t:Track,l:Lang){
- return `<button type="button" class="play-inline" data-dock="${esc(t.video_id)}" data-title="${esc(t.title)}" data-year="${esc(t.year)}"${t.artist?` data-artist="${esc(t.artist)}"`:''} aria-pressed="false" aria-label="${esc(pick(l,'Слушать','Listen'))}: ${esc(t.title)}">▶</button>`;
+ return `<button type="button" class="play-inline" data-dock="${esc(t.video_id)}" data-title="${esc(t.title)}" data-year="${esc(t.year)}"${t.artist?` data-artist="${esc(t.artist)}"`:''} aria-pressed="false" aria-label="${esc(pick(l,'Слушать','Listen'))}: ${esc(t.title)}">▶\uFE0E</button>`;
 }
 function inline(s:string,rich=false):string {
  return esc(s).replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label:string,href:string)=>{

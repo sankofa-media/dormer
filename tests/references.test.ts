@@ -42,7 +42,7 @@ describe('references from the text into the project maps', () => {
 describe('rendering references', () => {
  it('a play: link renders the label and a ▶ button that the dock plays', () => {
   const html = render(project([text('Слушайте [«Für Alina»](play:alina) сейчас.')]));
-  expect(html).toContain('<span class="play-ref">«Für Alina»&nbsp;<button type="button" class="play-inline" data-dock="Zj0sd4i_2AE" data-title="Für Alina" data-year="1999" data-artist="Alexander Malter" aria-pressed="false" aria-label="Слушать: Für Alina">▶</button></span>');
+  expect(html).toContain('<span class="play-ref">«Für Alina»&nbsp;<button type="button" class="play-inline" data-dock="Zj0sd4i_2AE" data-title="Für Alina" data-year="1999" data-artist="Alexander Malter" aria-pressed="false" aria-label="Слушать: Für Alina">▶\uFE0E</button></span>');
  });
  it('a gloss: link renders a dotted term and its card with image, credit, definition and play button', () => {
   const html = render(project([text('Это [колокол](gloss:bell).')]));

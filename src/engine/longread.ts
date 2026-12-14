@@ -89,7 +89,7 @@ export function dock(){
  };
  const close=()=>{token++;player?.destroy?.();player=undefined;loaded=undefined;bar?.remove();bar=undefined;document.body.classList.remove('has-dock');mark()};
  const mark=()=>{for(const a of all()){const on=!!bar&&isLoaded(a);a.toggleAttribute('aria-current',on);a.closest('.song,li')?.classList.toggle('is-playing',on);a.classList.toggle('is-paused',on&&paused);const label=a.querySelector('.song-play-label');if(label)label.textContent=on?T('играет','playing'):T('слушать','listen');
-  if(a.classList.contains('play-inline')){const playing=on&&!paused;a.textContent=playing?'❚❚':'▶';a.setAttribute('aria-pressed',String(playing))}}};
+  if(a.classList.contains('play-inline')){const playing=on&&!paused;a.textContent=playing?'':'▶\uFE0E';a.setAttribute('aria-pressed',String(playing))}}};
  const setPaused=(p:boolean)=>{paused=p;const b=bar?.querySelector<HTMLButtonElement>('.dock-toggle');if(b){b.textContent=p?'▶':'⏸';b.setAttribute('aria-label',p?T('Играть','Play'):T('Пауза','Pause'))}mark()};
  const go=(i:number)=>{if(!queue.length)return;index=(i+queue.length)%queue.length;load()};
  const load=()=>{

@@ -405,13 +405,13 @@ export function clefFor(notes: Note[], instrument: Instrument): {clef: string; s
 
 /**
  * A rest as ABC, split into rests no longer than a whole note: abcjs has no glyph for a longer
- * rest and would print "pitch is undefined" in its place. A fermata goes over the last part.
+ * rest and would print "pitch is undefined" in its place. A fermata goes over the first, longest part.
  */
 export function restAbc(beats: number, fermata = false): string {
  let eighths = Math.round(beats * 2);
  const parts: number[] = [];
  while (eighths > 0) {const k = Math.min(8, eighths); parts.push(k); eighths -= k}
- return parts.map((k, i) => `${fermata && i === parts.length - 1 ? '!fermata!' : ''}z${k === 1 ? '' : k}`).join(' ');
+ return parts.map((k, i) => `${fermata && i === 0 ? '!fermata!' : ''}z${k === 1 ? '' : k}`).join(' ');
 }
 
 /** Engraving source: V:M and V:T, one bar per word or phrase, lyrics under the melody only when it is set to words, final silence as a held rest. */

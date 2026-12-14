@@ -32,10 +32,13 @@
 /* References in the text: a ▶ after a word, a dotted glossary term, a source numeral, and the card they open. */
 .play-ref{white-space:nowrap}
 .play-inline{display:inline-block;padding:.35em .3em;margin:-.35em -.2em -.35em 0;border:0;background:none;color:inherit;font:inherit;font-size:.8em;line-height:1;cursor:pointer;vertical-align:baseline}
+/* The pause sign is drawn so it matches the ink; ▶ carries a text-presentation selector so no font sets it as an emoji. */
+.play-inline[aria-pressed=true]{background:none;color:inherit;position:relative;width:1.2em;height:1.2em;vertical-align:-.15em}
+.play-inline[aria-pressed=true]::before{content:'';position:absolute;left:50%;top:36%;width:.62em;height:.78em;translate:-50% -50%;box-sizing:border-box;border-inline:.22em solid var(--ink-brown,#3a2819)}
 .play-inline:hover{opacity:.7}.play-inline:focus-visible{outline:1px dotted currentColor;outline-offset:2px}
 .gloss-ref{display:inline;padding:0;margin:0;border:0;border-bottom:1px dotted currentColor;background:none;color:inherit;font:inherit;line-height:inherit;text-align:inherit;cursor:help;text-decoration:none}
 .gloss-ref[aria-expanded=true]{border-bottom-style:solid}
-.cite-ref{line-height:0}.cite-ref button{padding:.4em .2em;margin:-.4em 0;border:0;background:none;color:var(--accent,currentColor);font:inherit;font-size:.72em;line-height:1;cursor:pointer;font-variant-numeric:lining-nums}
+.cite-ref{line-height:0}.cite-ref button{padding:.4em .2em .4em .04em;margin:-.4em 0;border:0;background:none;color:var(--accent,currentColor);font:inherit;font-size:.72em;line-height:1;cursor:pointer;font-variant-numeric:lining-nums}
 .pop-card{position:absolute;z-index:70;width:min(22rem,calc(100vw - 16px));padding:14px 16px 12px;background:#f6eed8;color:#3a2819;border:1px solid #8a735499;box-shadow:0 1px 3px #3a28191f;font:16px/1.5 'EB Garamond',Georgia,serif;text-align:left}
 .pop-card p{margin:0 0 .5em}.pop-card .pop-text p:last-child{margin-bottom:0}
 .pop-card .pop-image{margin:0 0 10px}.pop-card .pop-image img{display:block;max-height:96px;width:auto;max-width:100%;filter:sepia(.25) contrast(.95)}
@@ -44,7 +47,7 @@
 .pop-card .pop-link{margin:8px 0 0}.pop-card a{color:#7c4a2a}
 /* Figures in the text column */
 .text-figure{margin:2em 0}.text-figure img{display:block;width:100%;height:auto;border:1px solid #3a281955;filter:sepia(.25) contrast(.95)}
-.text-figure figcaption{margin-top:8px;font-size:.85em;line-height:1.45}.fig-caption{display:block;font-style:italic}.fig-credit{display:block;font-size:.8em;font-variant-caps:all-small-caps;letter-spacing:.06em;opacity:.8;margin-top:2px}
+.text-figure figcaption{margin-top:8px;font-family:inherit;font-size:.85em;line-height:1.45;text-align:left}.fig-caption{display:block;font-style:italic}.fig-credit{display:block;font-size:.8em;font-variant-caps:all-small-caps;letter-spacing:.06em;opacity:.8;margin-top:2px}
 .figure-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:18px;margin:2em 0;align-items:start}.figure-row .text-figure{margin:0}
 @media(max-width:700px){.figure-row{grid-template-columns:1fr}}
 .playlist-inline{margin-block:28px;padding:10px 0}

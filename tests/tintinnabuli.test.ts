@@ -305,7 +305,7 @@ describe('composer v2: two forms, title and dedication never sung', () => {
   expect(abc).toContain('!fermata!z');
   // No rest longer than a whole note: abcjs has no glyph for it.
   for (const m of abc.matchAll(/z(\d+)/g)) expect(Number(m[1])).toBeLessThanOrEqual(8);
-  expect(restAbc(9, true)).toBe('z8 z8 !fermata!z2');
+  expect(restAbc(9, true)).toBe('!fermata!z8 z8 z2');
  });
  it('round-trips the form, the length and the words through the share link', () => {
   for (const p of [free, {...free, length: 3 as const}, base, {...base, text: 'Свет над водой,\nтишина & 100% #1?'}]) expect(decode('#' + encode(p))).toEqual(normalize(p));
