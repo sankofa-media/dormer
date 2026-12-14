@@ -419,3 +419,4 @@ body.calm .hall-fade{opacity:1;translate:none;transition:none}
 body:has(.theme-hall) .dock{background:#2c1f15;color:#efe4c8}
 @media(max-width:700px){.theme-hall{font-size:18px}.theme-hall .chapter{padding:44px 18px 40px;margin-bottom:90px}.theme-hall .cover{padding-top:60px}.composer-form{grid-template-columns:1fr}.sheet{rotate:0deg}.sheet-page{padding:24px 8px 50px}.sheet-voices button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){body:has(.theme-hall){--hall:0!important}.hall-fade{opacity:1;translate:none}}
+.wall .tile.tile-id-francoise h2{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:clamp(30px,2.7vw,44px)}
