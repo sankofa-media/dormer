@@ -34,14 +34,14 @@ async function search(){const value=q<HTMLInputElement>('#search-input').value.t
  }catch{if(version===searchVersion)out.textContent=t('Поиск временно недоступен. Попробуйте позже.','Search is temporarily unavailable. Please try again later.')}}
 document.querySelectorAll<HTMLFormElement>('[data-inline-search]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();q<HTMLDialogElement>('#search-dialog').showModal();q<HTMLInputElement>('#search-input').value=form.querySelector('input')!.value;q<HTMLInputElement>('#search-input').focus();void search()}));
 q('#search-form').addEventListener('submit',e=>{e.preventDefault();void search()});let debounce:number;q('#search-input').addEventListener('input',()=>{clearTimeout(debounce);debounce=window.setTimeout(()=>void search(),180)});
-import {motion,videos,dock,tours,heat,scentmaps,hall} from './engine/longread';
+import {motion,videos,dock,popovers,tours,heat,scentmaps,hall} from './engine/longread';
 const refreshMotion=motion(()=>calm);
 const refreshHall=hall(()=>calm);
 q('#calm')?.addEventListener('click',()=>{const requested=read('dormer.calm')!=='true';write('dormer.calm',String(requested));calm=isCalm()||requested;applyCalm();refreshMotion();refreshHall()});
 onCalm(()=>{refreshMotion();refreshHall()});
 // Score sheets and the composer bring their own code (abcjs, the sampler) only where they appear.
 if(document.querySelector('[data-score],[data-composer]'))void import('./engine/score').then(m=>m.init());
-videos();dock();tours(()=>calm);heat();scentmaps();
+videos();dock();popovers();tours(()=>calm);heat();scentmaps();
 // ?review turns the page into a proofing sheet: click any element to comment on it.
 if(new URLSearchParams(location.search).has('review'))void import('./engine/review').then(m=>m.initReview());
 if(!p&&document.querySelector(".wall")){

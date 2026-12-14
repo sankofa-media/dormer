@@ -55,3 +55,61 @@ test('part: a click always plays the clicked recording, even when another one is
   await expect.poll(() => playing(page)).toEqual([a]);
  }
 });
+
+test('part: an inline ▶ plays its track in the dock and turns into ❚❚ while it plays', async ({page}) => {
+ await stubYouTube(page);
+ await page.goto('/ru/projects/part/');
+ const button = page.locator('#credo .play-inline').first();
+ await button.scrollIntoViewIfNeeded();
+ await expect(button).toHaveText('▶');
+ const id = await button.getAttribute('data-dock');
+ await button.click();
+ await expect.poll(() => playing(page)).toEqual([id]);
+ await expect(button).toHaveText('❚❚');
+ await expect(button).toHaveAttribute('aria-pressed', 'true');
+ await expect(page.locator('.dock-title')).toHaveText((await button.getAttribute('data-title'))!);
+ await button.click();
+ await expect(button).toHaveText('▶');
+ await expect.poll(async () => (await log(page)).at(-1)!.state).toBe(2);
+});
+
+test('part: glossary and source cards open on hover, tap and focus, stay on screen and close', async ({page}, info) => {
+ await stubYouTube(page);
+ await page.goto('/ru/projects/part/');
+ const term = page.locator('.gloss-ref[data-pop="gloss-tintinnabuli"]').first();
+ await term.scrollIntoViewIfNeeded();
+ const card = page.locator('.pop-card');
+ const inView = async () => {const b = (await card.boundingBox())!;const w = page.viewportSize()!.width;expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x + b.width).toBeLessThanOrEqual(w)};
+ if (info.project.name === '1440') {
+  await term.hover();
+  await expect(card).toBeVisible();
+  await expect(term).toHaveAttribute('aria-expanded', 'true');
+  await page.mouse.move(5, 5);
+  await expect(card).toBeHidden();
+ }
+ // Tap (click) opens it; it holds a play button for its track.
+ await term.click();
+ await expect(card).toBeVisible();await inView();
+ await expect(card.locator('.play-inline')).toHaveCount(1);
+ await card.locator('.play-inline').click();
+ await expect.poll(() => playing(page)).toHaveLength(1);
+ await expect(card.locator('.play-inline')).toHaveText('❚❚');
+ await page.keyboard.press('Escape');
+ await expect(card).toBeHidden();
+ // Only one card at a time; a tap outside closes it.
+ const other = page.locator('.gloss-ref[data-pop="gloss-dodecaphony"]').first();
+ await other.scrollIntoViewIfNeeded();
+ await other.click();await expect(card).toBeVisible();await inView();
+ const cite = page.locator('.cite-ref button').first();
+ await cite.scrollIntoViewIfNeeded();
+ await cite.click();
+ await expect(card).toBeVisible();await inView();
+ await expect(page.locator('[aria-expanded=true]')).toHaveCount(1);
+ await expect(card.locator('.pop-link a')).toHaveAttribute('target', '_blank');
+ await expect(card.locator('.pop-link a')).toHaveText(/Источник/);
+ await page.mouse.click(5, 300);
+ await expect(card).toBeHidden();
+ // Keyboard focus opens it as well.
+ await other.focus();
+ await expect(card).toBeVisible();
+});

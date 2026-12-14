@@ -69,8 +69,12 @@ export function videos(){
  * only a second click on the recording that is already loaded pauses or resumes it.
  */
 export function dock(){
- const links=[...document.querySelectorAll<HTMLElement>('[data-dock]')];
- if(!links.length)return;
+ // Live list: glossary cards add play buttons to the page while it is open.
+ const all=()=>[...document.querySelectorAll<HTMLElement>('[data-dock]')];
+ if(!all().length)return;
+ const inlineButton=(a:Element|undefined)=>!!a?.classList.contains('play-inline');
+ /** A playlist item is the one loaded only if it is that very element; an inline ▶ shows the state of its recording wherever it was started. */
+ const isLoaded=(a:HTMLElement)=>!!loaded&&(a===loaded||(inlineButton(a)&&inlineButton(loaded)&&a.dataset.dock===loaded.dataset.dock));
  type DockPlayer=Player&{pauseVideo?():void;getPlayerState?():number};
  let bar:HTMLElement|undefined,player:DockPlayer|undefined,queue:HTMLElement[]=[],index=0,paused=false,loaded:HTMLElement|undefined,token=0;
  const T=(ruText:string,en:string)=>ru()?ruText:en;
@@ -84,7 +88,7 @@ export function dock(){
   bar.querySelector('.dock-close')!.addEventListener('click',close);
  };
  const close=()=>{token++;player?.destroy?.();player=undefined;loaded=undefined;bar?.remove();bar=undefined;document.body.classList.remove('has-dock');mark()};
- const mark=()=>{for(const a of links){const on=!!bar&&loaded===a;a.toggleAttribute('aria-current',on);a.closest('.song,li')?.classList.toggle('is-playing',on);a.classList.toggle('is-paused',on&&paused);const label=a.querySelector('.song-play-label');if(label)label.textContent=on?T('играет','playing'):T('слушать','listen');
+ const mark=()=>{for(const a of all()){const on=!!bar&&isLoaded(a);a.toggleAttribute('aria-current',on);a.closest('.song,li')?.classList.toggle('is-playing',on);a.classList.toggle('is-paused',on&&paused);const label=a.querySelector('.song-play-label');if(label)label.textContent=on?T('играет','playing'):T('слушать','listen');
   if(a.classList.contains('play-inline')){const playing=on&&!paused;a.textContent=playing?'❚❚':'▶';a.setAttribute('aria-pressed',String(playing))}}};
  const setPaused=(p:boolean)=>{paused=p;const b=bar?.querySelector<HTMLButtonElement>('.dock-toggle');if(b){b.textContent=p?'▶':'⏸';b.setAttribute('aria-label',p?T('Играть','Play'):T('Пауза','Pause'))}mark()};
  const go=(i:number)=>{if(!queue.length)return;index=(i+queue.length)%queue.length;load()};
@@ -111,17 +115,59 @@ export function dock(){
    }});
   }).catch(()=>{if(mine===token)location.href=watchUrl(id,0)});
  };
+ document.addEventListener('dormer:cards',()=>mark());
  // A score sheet that starts to sound pauses the recording here, and the other way round (see engine/score.ts).
  addEventListener('dormer:audio',e=>{if((e as CustomEvent).detail?.source!=='dock'&&player&&!paused)player.pauseVideo?.()});
- for(const a of links)a.addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
+ document.addEventListener('click',e=>{
+  const a=(e.target as Element).closest?.<HTMLElement>('[data-dock]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
   // Pause and resume only when the clicked item is the very one loaded in the player. Comparing
   // positions in the queue is not enough: the first item of another playlist has the same index.
-  if(bar&&player&&loaded===a){if(paused)player.playVideo();else player.pauseVideo?.();return}
+  if(bar&&player&&isLoaded(a)){if(paused)player.playVideo();else player.pauseVideo?.();return}
   const scope=a.closest('.playlist');
-  queue=a.classList.contains('play-inline')?[a]:links.filter(x=>!x.classList.contains('play-inline')&&(scope?scope.contains(x):!x.closest('.playlist')));
+  queue=inlineButton(a)?[a]:all().filter(x=>!inlineButton(x)&&!x.closest('.pop-store')&&(scope?scope.contains(x):!x.closest('.playlist')));
   index=Math.max(0,queue.indexOf(a));load();
  });
+}
+
+/**
+ * Glossary and source cards: hover (mouse), tap or keyboard focus on a reference opens one small
+ * card next to it; Escape, a tap outside or moving away closes it. The card content is server
+ * rendered into a hidden store and cloned in, so it is also indexed and readable without script.
+ */
+export function popovers(){
+ const refs=()=>document.querySelectorAll<HTMLElement>('[data-pop]');
+ if(!refs().length)return;
+ const card=document.createElement('div');card.className='pop-card';card.setAttribute('role','dialog');card.hidden=true;document.body.append(card);
+ let owner:HTMLElement|undefined,timer=0;
+ const place=()=>{
+  if(!owner)return;
+  const r=owner.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,margin=8;
+  const left=Math.max(margin,Math.min(innerWidth-w-margin,r.left+r.width/2-w/2));
+  const below=r.bottom+6+h<=innerHeight-margin||r.top-6-h<margin;
+  card.style.left=`${left+scrollX}px`;card.style.top=`${(below?r.bottom+6:r.top-6-h)+scrollY}px`;
+  card.dataset.side=below?'below':'above';
+ };
+ const close=(focusBack=false)=>{clearTimeout(timer);if(!owner)return;owner.setAttribute('aria-expanded','false');if(focusBack)owner.focus();owner=undefined;card.hidden=true};
+ const open=(ref:HTMLElement)=>{
+  clearTimeout(timer);
+  if(owner===ref)return;
+  close();
+  const src=document.querySelector(`[data-pop-id="${CSS.escape(ref.dataset.pop!)}"]`);
+  if(!src)return;
+  owner=ref;card.replaceChildren(...[...src.childNodes].map(n=>n.cloneNode(true)));
+  card.setAttribute('aria-label',ref.textContent?.trim()??'');
+  card.hidden=false;ref.setAttribute('aria-expanded','true');place();
+  document.dispatchEvent(new CustomEvent('dormer:cards'));
+ };
+ const later=()=>{clearTimeout(timer);timer=window.setTimeout(()=>close(),260)};
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const ref=(e.target as Element).closest?.<HTMLElement>('[data-pop]');if(ref){clearTimeout(timer);timer=window.setTimeout(()=>open(ref),120)}else if(card.contains(e.target as Node))clearTimeout(timer)});
+ document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||!owner)return;const to=e.relatedTarget as Node|null;if(to&&(owner.contains(to)||card.contains(to)))return;const from=e.target as Element;if(owner.contains(from)||card.contains(from)||from.closest?.('[data-pop]'))later()});
+ document.addEventListener('click',e=>{const ref=(e.target as Element).closest?.<HTMLElement>('[data-pop]');if(ref){e.preventDefault();if(owner===ref&&(e as PointerEvent).pointerType!=='mouse')close();else open(ref);return}if(owner&&!card.contains(e.target as Node))close()});
+ document.addEventListener('focusin',e=>{const t=e.target as Element;const ref=t.closest?.<HTMLElement>('[data-pop]');if(ref)open(ref);else if(owner&&!card.contains(t))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&owner)close(card.contains(document.activeElement))});
+ addEventListener('resize',place,{passive:true});
+ for(const r of refs())r.setAttribute('aria-haspopup','dialog');
 }
 
 /** Sticky painting that zooms to each detail as its card scrolls through the middle of the screen. */

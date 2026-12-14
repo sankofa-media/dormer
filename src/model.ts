@@ -2,6 +2,12 @@ export type Lang = 'en' | 'ru';
 export type Bi = {ru:string; en:string | {text:string; draft?:boolean}};
 export type Copy = string | Bi;
 export interface Source {title:string; url:string}
+/** A recording, inline in a playlist or by key from the project's `tracks` map. */
+export interface Track {title:string; artist?:string; year:string; video_id:string; note?:Bi}
+/** A glossary entry opened from `[label](gloss:key)` in the text. Image paths are relative to public/projects/<id>/photos/. */
+export interface Gloss {ru:string; en:string; image?:string; credit?:string; track?:string}
+/** A citation opened from `[label](cite:key)`; numbered on the page in order of first appearance. */
+export interface Cite {ru:string; en:string; url?:string}
 export type Size = 'bleed'|'wide'|'column'|'left'|'right';
 export interface Art {type:'art'; src:string; alt:Bi; caption?:Bi; size?:Size; layers?:{src:string;depth:number}[]}
 export interface Photo {type:'photo'; src:string; alt:Bi; caption:Bi; credit:Copy; source_url:string; size?:Size; treatment?:'print'|'plain'|'halftone'|'cutout'}
@@ -12,7 +18,7 @@ export type Block = Art | Photo | Collage
  | {type:'clipping';masthead:Copy;date:string;headline:Copy;deck:Copy;body:Copy;cite:{publication:string;date:string;page:string;url:string};style:'broadsheet'|'tabloid'|'magazine'|'french-daily';paper?:string}
  | {type:'video';id:string;title:Bi;poster?:string;start?:number;caption:Bi;credit:Copy}
  | {type:'song';title:string;artist?:string;year:string;credits:Bi;label?:string;text:Bi;video_id?:string;video_note?:Bi;sleeve?:string;sources?:Source[]}
- | {type:'playlist';title:Bi;artist?:string;items:{title:string;artist?:string;year:string;video_id:string;note?:Bi}[]}
+ | {type:'playlist';title:Bi;artist?:string;items:(Track|{track:string})[]}
  | {type:'structure';video_id:string;sections:{label:Bi;start:number;end:number;note:Bi}[]}
  | {type:'quote';text:Bi;attribution:Copy;source:Source}
  | {type:'timeline';items:{date:string;text:Bi}[]}
@@ -37,11 +43,12 @@ export interface Chapter {id:string;name:Bi;kicker?:Bi;heat?:number;blocks:Block
 export type Theme='watercolor'|'yeye'|'rose'|'scent'|'void'|'notebook'|'hall';
 export const THEMES:Theme[]=['watercolor','yeye','rose','scent','void','notebook','hall'];
 /** A project without a cover shows its theme's own opening (the hall theme: an empty stave with a fermata). */
-export interface Project {id:string;layout:'longread';theme:Theme;title:Bi;dek:Bi;date:string;cover?:Cover;paper?:string;chapters:Chapter[]}
+export interface Project {id:string;layout:'longread';theme:Theme;title:Bi;dek:Bi;date:string;cover?:Cover;paper?:string;chapters:Chapter[];tracks?:Record<string,Track>;glossary?:Record<string,Gloss>;sources?:Record<string,Cite>}
 /** upcoming: a tile with no page yet. unlisted: the page is built and reachable by its address, but it is not on the home wall, in search, the sitemap or the feeds. */
 export interface Entry {id:string;title:Bi;dek?:Bi;tags:string[];upcoming?:boolean;unlisted?:boolean;href?:Bi;tile:{type:'art'|'collage'|'empty'|'type'|'image'|'video';src?:string;quote?:Bi}}
 export interface Media {src:string;widths:Record<string,string>;width:number;height:number}
-export interface Data {entries:Entry[];projects:Record<string,Project>;links:Record<string,Project>;media:Record<string,Media>;unlisted?:string[]}
+/** figures: pixel size of every image referenced from text (`img:`) or the glossary, keyed by "<project>/<path>". */
+export interface Data {entries:Entry[];projects:Record<string,Project>;links:Record<string,Project>;media:Record<string,Media>;unlisted?:string[];figures?:Record<string,{width:number;height:number}>}
 export const local=(v:Copy,l:Lang):string=>typeof v==='string'?v:typeof v[l]==='string'?v[l] as string:(v[l] as {text:string}).text;
 export const text=(b:Block,l:Lang):string=>'text' in b?local(b.text,l):b.type==='clipping'?local(b.body,l):'';
 const fail=(message:string):never=>{throw Error(message)};
@@ -61,6 +68,19 @@ const list=(v:any)=>{if(!Array.isArray(v)||!v.length)fail('Expected nonempty lis
 const choice=(v:any,values:string[])=>{if(!values.includes(v))fail(`Invalid value: ${v}`)};
 const finite=(...values:any[])=>{if(values.some(v=>typeof v!=='number'||!Number.isFinite(v)))fail('Expected finite number')};
 const video=(v:any)=>{if(typeof v!=='string'||!/^[\w-]{11}$/.test(v))fail('Invalid YouTube id')};
+const key=(v:unknown):v is string=>typeof v==='string'&&/^[a-z0-9][a-z0-9_-]*$/i.test(v);
+const track=(item:any)=>{if(!str(item?.title)||!str(item?.year))fail('Track title and year required');video(item.video_id);if(item.note!==undefined)bi(item.note)};
+/** Path of a page image under public/projects/<id>/photos/. */
+export const figurePath=(v:unknown):string=>{if(typeof v!=='string'||v.includes('..')||v.startsWith('/')||!/^[\w./-]+\.(png|jpe?g|webp|avif)$/i.test(v))fail(`Invalid image path: ${v}`);return v as string};
+/** Every reference the text makes into the project's maps: play:, gloss:, cite:, img: links and [[tracks: …]] lines. */
+export function references(p:Pick<Project,'chapters'|'glossary'|'sources'>){
+ const text=JSON.stringify([p.chapters,p.glossary??{},p.sources??{}]);
+ const out={play:[] as string[],gloss:[] as string[],cite:[] as string[],img:[] as string[],tracks:[] as string[]};
+ for(const m of text.matchAll(/\]\((play|gloss|cite|img):([^)]*)\)/g))out[m[1] as 'play'].push(m[1]==='img'?m[2].split('|')[0]:m[2]);
+ for(const m of text.matchAll(/\[\[tracks:([^\]]*)\]\]/g))out.tracks.push(...m[1].split(',').map(x=>x.trim()).filter(Boolean));
+ for(const g of Object.values(p.glossary??{}))if(g.image)out.img.push(g.image);
+ return out;
+}
 const color=(v:any)=>{if(!str(v)||! /^(#[\da-f]{3,8}|[a-z]+)$/i.test(v))fail('Invalid color')};
 export function validateBlock(b:any):asserts b is Block {
  if(!b||typeof b!=='object')fail('Invalid block');
@@ -81,7 +101,7 @@ export function validateBlock(b:any):asserts b is Block {
   if(!str(b.title)||!str(b.year))fail('Song title and year required');bi(b.credits);bi(b.text);
   if(b.label!==undefined&&!str(b.label))fail('Invalid song label');
   if(b.video_id!==undefined)video(b.video_id);if(b.video_note!==undefined)bi(b.video_note);if(b.sleeve!==undefined)asset(b.sleeve);break;
- case 'playlist':bi(b.title);list(b.items);for(const item of b.items){if(!str(item?.title)||!str(item?.year))fail('Track title and year required');video(item.video_id);if(item.note!==undefined)bi(item.note)}break;
+ case 'playlist':bi(b.title);list(b.items);for(const item of b.items){if(item&&typeof item==='object'&&'track' in item){if(!key(item.track))fail('Invalid track key');continue}track(item)}break;
  case 'structure':video(b.video_id);list(b.sections);let end=0;for(const s of b.sections){bi(s.label);bi(s.note);finite(s.start,s.end);if(s.start<end||s.end<=s.start)fail('Invalid section times');end=s.end}break;
  case 'quote':bi(b.text);copy(b.attribution);source(b.source);break;
  case 'timeline':list(b.items);for(const i of b.items){if(!str(i.date))fail('Missing date');bi(i.text)}break;
@@ -116,7 +136,19 @@ export function validateProject(p:any):Project {
  if(!p||! /^[a-z0-9-]+$/.test(p.id)||p.layout!=='longread')fail('Invalid project');
  choice(p.theme,THEMES);bi(p.title);bi(p.dek);if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date))fail('Invalid date');
  if(p.cover!==undefined||p.theme!=='hall'){choice(p.cover?.kind,['art','collage']);validateBlock({...p.cover,type:p.cover.kind})}if(p.paper)asset(p.paper);
- list(p.chapters);const ids=new Set<string>();for(const c of p.chapters){if(!/^[a-z0-9-]+$/.test(c.id)||ids.has(c.id))fail('Invalid chapter id');ids.add(c.id);bi(c.name);if(c.kicker)bi(c.kicker);list(c.blocks);c.blocks.forEach(validateBlock)}return p;
+ list(p.chapters);const ids=new Set<string>();for(const c of p.chapters){if(!/^[a-z0-9-]+$/.test(c.id)||ids.has(c.id))fail('Invalid chapter id');ids.add(c.id);bi(c.name);if(c.kicker)bi(c.kicker);list(c.blocks);c.blocks.forEach(validateBlock)}
+ const map=(v:any,name:string)=>{if(v===undefined)return {};if(!v||typeof v!=='object'||Array.isArray(v))fail(`Invalid ${name}`);for(const k of Object.keys(v))if(!key(k))fail(`Invalid ${name} key: ${k}`);return v};
+ const tracks=map(p.tracks,'tracks'),glossary=map(p.glossary,'glossary'),cites=map(p.sources,'sources');
+ for(const t of Object.values(tracks))track(t);
+ for(const [k,g] of Object.entries<any>(glossary)){bi(g);if(g.image!==undefined)figurePath(g.image);if(g.credit!==undefined&&!str(g.credit))fail(`Invalid glossary credit: ${k}`);if(g.track!==undefined&&!tracks[g.track])fail(`Unknown track in glossary ${k}: ${g.track}`)}
+ for(const [k,s] of Object.entries<any>(cites)){bi(s);if(s.url!==undefined&&!http(s.url))fail(`Invalid source URL: ${k}`)}
+ const refs=references(p);
+ for(const c of p.chapters)for(const b of c.blocks)if(b.type==='playlist')for(const i of b.items)if('track' in i)refs.tracks.push(i.track);
+ for(const k of [...refs.play,...refs.tracks])if(!tracks[k])fail(`Unknown track: ${k}`);
+ for(const k of refs.gloss)if(!glossary[k])fail(`Unknown glossary entry: ${k}`);
+ for(const k of refs.cite)if(!cites[k])fail(`Unknown source: ${k}`);
+ refs.img.forEach(figurePath);
+ return p;
 }
 /** The only assets the compiler may emit. Nested galleries/collages are included. */
 export function projectAssets(p:Project):string[] {

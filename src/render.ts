@@ -1,5 +1,5 @@
 import {FRIENDS} from './friends.ts';
-import {type Data,type Lang,type Project,type Block,type Copy,type Source,local,http,assetPath} from './model.ts';
+import {type Data,type Lang,type Project,type Block,type Copy,type Source,type Track,local,http,assetPath} from './model.ts';
 export const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 export const pick=(l:Lang,ru:string,en:string)=>l==='ru'?ru:en;
 export const home=(l:Lang)=>l==='ru'?'/ru/':'/';
@@ -14,10 +14,95 @@ export function homePage(data:Data,l:Lang){
 }
 const c=(v:Copy,l:Lang)=>esc(local(v,l));
 export const sources=(ss:Source[])=>`<ol class="sources">${ss.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol>`;
-export function markdown(value:string):string {
- const inline=(s:string)=>esc(s).replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label,href)=>http(href.replace(/&amp;/g,'&'))?`<a href="${href}">${label}</a>`:label).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
- return value.split(/\n\s*\n/).map(p=>p.startsWith('### ')?`<h3 class="text-subhead">${inline(p.slice(4))}</h3>`:`<p>${inline(p).replace(/\n/g,'<br>')}</p>`).join('');
+/**
+ * The page being rendered: lets text resolve play:, gloss:, cite: and img: references and number
+ * citations in order of first appearance. Outside a project page these links render as plain labels.
+ */
+interface Page {data:Data;p:Project;l:Lang;cites:string[];glosses:Set<string>}
+let page:Page|undefined;
+const photo=(p:Project,path:string)=>`/projects/${p.id}/photos/${path.split('/').map(encodeURIComponent).join('/')}`;
+const size=(pg:Page,path:string)=>{const f=pg.data.figures?.[`${pg.p.id}/${path}`];if(!f)throw Error(`Unknown image: ${pg.p.id}/${path}`);return f};
+const plain=(s:string)=>s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*]/g,'');
+/** Title first and prominent, then performer and year on a second, smaller line. */
+export function trackLabel(t:Track,l:Lang,artist=t.artist){
+ const work=l==='ru'?`«${esc(t.title)}»`:esc(t.title);
+ return `<span class="track-label"><span class="track-work">${work}</span><span class="track-by">${artist?`${esc(artist)}, `:''}<time>${esc(t.year)}</time></span></span>`;
 }
+export function playlistItems(items:Track[],l:Lang,artist?:string){
+ return `<ol class="playlist-tracks">${items.map(item=>{const by=item.artist??artist;return `<li><a href="${watch(item.video_id)}" data-dock="${esc(item.video_id)}" data-title="${esc(item.title)}" data-year="${esc(item.year)}"${by?` data-artist="${esc(by)}"`:''}>${trackLabel(item,l,by)}</a>${item.note?`<p class="track-note">${c(item.note,l)}</p>`:''}</li>`}).join('')}</ol>`;
+}
+const trackOf=(p:Project,item:Track|{track:string}):Track=>'track' in item?p.tracks![item.track]:item;
+/** A small ▶ after a word that plays the track in the bottom player. */
+export function playButton(t:Track,l:Lang){
+ return `<button type="button" class="play-inline" data-dock="${esc(t.video_id)}" data-title="${esc(t.title)}" data-year="${esc(t.year)}"${t.artist?` data-artist="${esc(t.artist)}"`:''} aria-pressed="false" aria-label="${esc(pick(l,'Слушать','Listen'))}: ${esc(t.title)}">▶</button>`;
+}
+function inline(s:string,rich=false):string {
+ return esc(s).replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(_,label:string,href:string)=>{
+  const raw=href.replace(/&amp;/g,'&');
+  if(http(raw))return `<a href="${href}">${label}</a>`;
+  const m=/^(play|gloss|cite):([\w-]+)$/.exec(raw);
+  if(!m||!rich||!page)return label;
+  const [,kind,key]=m,pg=page;
+  if(kind==='play'){const t=pg.p.tracks?.[key];if(!t)throw Error(`Unknown track: ${key}`);return `<span class="play-ref">${label}&nbsp;${playButton(t,pg.l)}</span>`}
+  if(kind==='gloss'){if(!pg.p.glossary?.[key])throw Error(`Unknown glossary entry: ${key}`);pg.glosses.add(key);return `<button type="button" class="gloss-ref" data-pop="gloss-${key}" aria-expanded="false">${label}</button>`}
+  if(!pg.p.sources?.[key])throw Error(`Unknown source: ${key}`);
+  if(!pg.cites.includes(key))pg.cites.push(key);
+  const n=pg.cites.indexOf(key)+1;
+  return `${label}<sup class="cite-ref"><button type="button" data-pop="cite-${key}" aria-expanded="false" aria-label="${pick(pg.l,'Источник','Source')} ${n}">${n}</button></sup>`;
+ }).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+}
+const IMAGE=/^!\[([^\]]*)\]\(img:([^|)]+)(?:\|([^)]*))?\)$/;
+const TRACKS=/^\[\[tracks:([^\]]*)\]\]$/;
+function figure(line:string){
+ const [,caption,path,credit]=IMAGE.exec(line)!;
+ const pg=page;
+ if(!pg)return '';
+ const f=size(pg,path.trim());
+ return `<figure class="text-figure"><img src="${esc(photo(pg.p,path.trim()))}" alt="${esc(plain(caption))}" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"><figcaption>${caption?`<span class="fig-caption">${inline(caption)}</span>`:''}${credit?`<span class="fig-credit">${esc(credit.trim())}</span>`:''}</figcaption></figure>`;
+}
+function inlinePlaylist(keys:string){
+ const pg=page;
+ if(!pg)return '';
+ const items=keys.split(',').map(k=>k.trim()).filter(Boolean).map(k=>{const t=pg.p.tracks?.[k];if(!t)throw Error(`Unknown track: ${k}`);return t});
+ return `<section class="playlist playlist-inline" aria-label="${esc(items.map(t=>t.title).join(', '))}">${playlistItems(items,pg.l)}</section>`;
+}
+/**
+ * Paragraphs, `### ` subheads and `- ` lists. Paragraphs and list items may link to tracks
+ * (play:), glossary entries (gloss:) and sources (cite:); a whole line `[[tracks: a, b]]` is an
+ * inline playlist, and lines `![caption](img:path|credit)` are figures, side by side when adjacent.
+ */
+export function markdown(value:string):string {
+ const blocks:{kind:'text'|'figs';lines:string[]}[]=[];
+ for(const para of value.split(/\n\s*\n/)){
+  let text:string[]=[],row:{kind:'figs';lines:string[]}|undefined;
+  const flush=()=>{if(text.length){blocks.push({kind:'text',lines:text});row=undefined}text=[]};
+  for(const line of para.split('\n')){
+   const t=line.trim();
+   if(IMAGE.test(t)){flush();if(row)row.lines.push(t);else blocks.push(row={kind:'figs',lines:[t]})}
+   else if(TRACKS.test(t)){flush();blocks.push({kind:'text',lines:[t]});row=undefined}
+   else text.push(line);
+  }
+  flush();
+ }
+ return blocks.map(b=>{
+  if(b.kind==='figs')return b.lines.length>1?`<div class="figure-row">${b.lines.map(figure).join('')}</div>`:figure(b.lines[0]);
+  const p=b.lines.join('\n');
+  const tracks=TRACKS.exec(p.trim());
+  if(tracks)return inlinePlaylist(tracks[1]);
+  if(p.startsWith('### '))return `<h3 class="text-subhead">${inline(p.slice(4))}</h3>`;
+  if(b.lines.every(x=>/^\s*- /.test(x)))return `<ul>${b.lines.map(x=>`<li>${inline(x.replace(/^\s*- /,''),true)}</li>`).join('')}</ul>`;
+  return `<p>${inline(p,true).replace(/\n/g,'<br>')}</p>`;
+ }).join('');
+}
+/** Cards for the glossary entries and sources the page refers to, cloned into a popover on demand. */
+function popStore(pg:Page){
+ const gl=[...pg.glosses].map(k=>{const g=pg.p.glossary![k];const f=g.image?size(pg,g.image):undefined;const t=g.track?pg.p.tracks![g.track]:undefined;
+  return `<div data-pop-id="gloss-${k}">${g.image&&f?`<figure class="pop-image"><img src="${esc(photo(pg.p,g.image))}" alt="" width="${f.width}" height="${f.height}" loading="lazy">${g.credit?`<figcaption>${esc(g.credit)}</figcaption>`:''}</figure>`:''}<div class="pop-text">${markdownPlain(pg.l==='ru'?g.ru:g.en)}</div>${t?`<p class="pop-play">${trackLabel(t,pg.l)}${playButton(t,pg.l)}</p>`:''}</div>`}).join('');
+ const ci=pg.cites.map((k,i)=>{const s=pg.p.sources![k];return `<div data-pop-id="cite-${k}"><p class="pop-number">${i+1}</p><div class="pop-text">${markdownPlain(pg.l==='ru'?s.ru:s.en)}</div>${s.url?`<p class="pop-link"><a href="${esc(s.url)}" target="_blank" rel="noopener">${pick(pg.l,'Источник','Source')} ↗</a></p>`:''}</div>`}).join('');
+ return gl||ci?`<div class="pop-store" hidden data-pagefind-ignore>${gl}${ci}</div>`:'';
+}
+/** Markdown inside a card: ordinary links only, no nested references. */
+const markdownPlain=(v:string)=>{const saved=page;page=undefined;try{return markdown(v)}finally{page=saved}};
 function media(data:Data,p:Project,src:string,folder='art'){const m=data.media[`${p.id}/${assetPath(src,folder)}`];if(!m)throw Error(`Uncompiled asset: ${p.id}/${src}`);return m}
 function img(data:Data,p:Project,src:string,alt:string,folder='art',extra='') {const m=media(data,p,src,folder);return `<img src="${esc(m.src)}" srcset="${Object.entries(m.widths).map(([w,url])=>`${esc(url)} ${w}w`).join(', ')}" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1000px) 90vw, 960px" width="${m.width}" height="${m.height}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`}
 const watch=(id:string,start=0)=>`https://www.youtube.com/watch?v=${esc(id)}&amp;t=${start}s`;
@@ -48,7 +133,7 @@ export function renderBlock(data:Data,p:Project,b:Block,l:Lang,staticCover=false
  case 'ladder':return `<section class="ladder" aria-label="${c(b.title,l)}"><h3>${c(b.title,l)}</h3><div class="ladder-axis"><span>${c(b.left,l)}</span><span>${c(b.right,l)}</span></div><ol class="ladder-track">${b.items.map(it=>{const im=it.image?media(data,p,assetPath(it.image,'photos')):undefined;return `<li style="--step:${it.step};--popsa:${it.popsa};--zhest:${it.zhest}"><a href="#${esc(it.anchor)}" class="ladder-dot"><span class="ladder-bottle" data-initial="${esc(it.name.slice(0,1))}">${im?`<img src="${esc(im.widths['480']??im.src)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="ladder-num">${String(it.step).padStart(2,'0')}</span><span class="ladder-name">${esc(it.name)}</span><span class="ladder-brand">${esc(it.brand)}${it.year&&it.year!=='—'?` · ${esc(it.year)}`:''}</span><span class="ladder-teaser">${c(it.teaser,l)}</span></a></li>`}).join('')}</ol></section>`;
  case 'scorecard':return `<div class="scorecard"><div class="meter"><span>${pick(l,'Попсовость','Mainstream')}</span><b style="--v:${b.popsa}"></b><em>${b.popsa}/10</em></div><div class="meter meter-zhest"><span>${pick(l,'Жесть','Extremity')}</span><b style="--v:${b.zhest}"></b><em>${b.zhest}/10</em></div><dl>${b.facts.map(f=>`<dt>${c(f.label,l)}</dt><dd>${c(f.value,l)}</dd>`).join('')}</dl></div>`;
  case 'song':return `<article class="song"><div class="song-sleeve" style="--sleeve-color:${sleeveColor(b.title)}">${b.sleeve?img(data,p,b.sleeve,b.title):`<div class="record-label"><span>45 RPM · ${esc(b.year)}</span><strong>${esc(b.title)}</strong></div>`}</div><div class="song-copy"><h3>${esc(b.title)}</h3><time>${esc(b.year)}</time><p class="song-credits">${c(b.credits,l)}</p>${b.label?`<p class="song-catalogue">${esc(b.label)}</p>`:''}${markdown(local(b.text,l))}${b.video_id?`<a class="song-play" data-dock="${esc(b.video_id)}" data-title="${esc(b.title)}" data-year="${esc(b.year)}"${b.artist?` data-artist="${esc(b.artist)}"`:''} href="${watch(b.video_id)}" aria-label="${esc(b.title)} — ${pick(l,'слушать','listen')}"><span class="song-play-icon" aria-hidden="true">▶</span> <span class="song-play-label">${pick(l,'слушать','listen')}</span></a>`:''}${b.video_note?`<p class="song-video-note">${c(b.video_note,l)}</p>`:''}</div></article>`;
- case 'playlist':return `<section class="playlist" aria-label="${c(b.title,l)}"><h3>${c(b.title,l)}</h3><ol class="playlist-tracks">${b.items.map(item=>`<li><a href="${watch(item.video_id)}" data-dock="${esc(item.video_id)}" data-title="${esc(item.title)}" data-year="${esc(item.year)}"${(item.artist??b.artist)?` data-artist="${esc((item.artist??b.artist)!)}"`:''}><span>${item.artist?`<b class="track-artist">${esc(item.artist)}</b> — `:''}${esc(item.title)}</span><time>${esc(item.year)}</time></a>${item.note?`<p class="track-note">${c(item.note,l)}</p>`:''}</li>`).join('')}</ol></section>`;
+ case 'playlist':return `<section class="playlist" aria-label="${c(b.title,l)}"><h3>${c(b.title,l)}</h3>${playlistItems(b.items.map(i=>trackOf(p,i)),l,b.artist)}</section>`;
  case 'structure':{const duration=b.sections.at(-1)!.end;const types:string[]=[];for(const s of b.sections){const k=c(s.label,l);if(!types.includes(k))types.push(k)}const letter=(k:string)=>String.fromCharCode(65+types.indexOf(k));const mmss=(t:number)=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;const ticks=Array.from({length:Math.floor(duration/60)+1},(_,m)=>`<span style="left:${100*m*60/duration}%">${m}:00</span>`).join('');return `<section class="structure" aria-label="${pick(l,'Структура песни','Song structure')}"><ol class="structure-bar">${b.sections.map((s,i)=>{const k=c(s.label,l);return `<li class="type-${types.indexOf(k)}" style="--gap:${100*(s.start-(b.sections[i-1]?.end??0))/duration}%;--length:${100*(s.end-s.start)/duration}%"><a href="${watch(b.video_id,s.start)}" data-section="${i}" data-start="${s.start}" data-video="${b.video_id}" aria-label="${esc(k)}, ${mmss(s.start)}–${mmss(s.end)}"><b aria-hidden="true">${letter(k)}</b><span class="section-label">${k}</span><small>${mmss(s.start)}–${mmss(s.end)}</small></a><p class="section-note">${c(s.note,l)}</p></li>`}).join('')}</ol><div class="structure-ruler" aria-hidden="true">${ticks}</div><ul class="structure-legend" aria-hidden="true">${types.map((k,i)=>`<li class="type-${i}"><i></i><b>${letter(k)}</b> ${k}</li>`).join('')}</ul><div class="structure-note" aria-live="polite" hidden></div><div data-player hidden></div></section>`}
  case 'quote':return `<figure class="pullquote"><blockquote>${c(b.text,l)}</blockquote><figcaption>${c(b.attribution,l)} · <a href="${esc(b.source.url)}">${esc(b.source.title)}</a></figcaption></figure>`;
  case 'timeline':return `<ol class="timeline">${b.items.map(i=>`<li><time>${esc(i.date)}</time><p>${c(i.text,l)}</p></li>`).join('')}</ol>`;
@@ -77,7 +162,10 @@ export function projectPage(data:Data,p:Project,l:Lang){
  if(p.theme==='void'){const blocks=p.chapters.flatMap(ch=>ch.blocks);const credits=blocks.flatMap(b=>b.type==='door'?b.credits:[]);return `${header(l,p.id)}<main id="main" data-pagefind-body class="longread theme-void"><h1 class="sr-only" data-pagefind-meta="title">${c(p.title,l)}</h1>${blocks.map(b=>renderBlock(data,p,b,l)).join('')}</main><footer class="void-foot"><a href="${home(l)}">← Dormer</a><span>${credits.map(x=>`<a href="${esc(x.url)}" rel="noopener noreferrer">${c(x.text,l)}</a>`).join(' · ')}</span></footer>${search(l)}`}
  const paper=p.paper?media(data,p,p.paper).src:undefined;
  const fonts=p.theme==='hall'?['400','500','400-italic'].map(f=>`<link rel="preload" href="/fonts/part/eb-garamond-${f}.woff2" as="font" type="font/woff2" crossorigin>`).join(''):'';
- return `${header(l,p.id)}${fonts}<main id="main" ${data.unlisted?.includes(p.id)?'':'data-pagefind-body '}class="longread theme-${p.theme}" ${paper?`style="--paper-image:url('${esc(paper)}')"`:''}><section class="cover"><p class="eyebrow">DORMER · <time>${esc(p.date)}</time></p><h1 data-pagefind-meta="title">${c(p.title,l)}</h1><p class="cover-dek">${c(p.dek,l)}</p>${p.cover?renderBlock(data,p,{...p.cover,type:p.cover.kind} as Block,l):p.theme==='hall'?`<div class="hall-opening">${stave('fermata',pick(l,'Тишина','Silence'))}</div>`:''}</section><nav class="reading-tools" aria-label="${pick(l,'Главы','Chapters')}"><details><summary>${pick(l,'Содержание','Contents')}</summary><ol>${p.chapters.map(ch=>`<li><a href="#${ch.id}">${c(ch.name,l)}</a></li>`).join('')}</ol></details>${moves(p)?`<button id="calm" aria-pressed="false">${pick(l,'Спокойный режим','Calm mode')}</button>`:''}</nav>${p.chapters.map((ch,i)=>{const notes=ch.blocks.flatMap(b=>'sources' in b?b.sources??[]:[]);return `<section class="chapter" id="${ch.id}" data-chapter="${ch.id}"${ch.heat!==undefined?` data-heat="${ch.heat}"`:''}><div class="chapter-heading"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${ch.kicker?`<p class="eyebrow">${c(ch.kicker,l)}</p>`:''}<h2>${c(ch.name,l)}</h2></div>${ch.blocks.map(b=>renderBlock(data,p,b,l)).join('')}${notes.length?`<aside class="chapter-notes" aria-label="${pick(l,'Источники','Sources')}">${sources([...new Map(notes.map(s=>[s.url,s])).values()])}</aside>`:''}</section>`}).join('')}</main><footer><a href="${home(l)}">← Dormer</a><a href="#main">↑ ${pick(l,'Наверх','Back to top')}</a></footer>${search(l)}`;
+ page={data,p,l,cites:[],glosses:new Set()};
+ try {
+ return `${header(l,p.id)}${fonts}<main id="main" ${data.unlisted?.includes(p.id)?'':'data-pagefind-body '}class="longread theme-${p.theme}" ${paper?`style="--paper-image:url('${esc(paper)}')"`:''}><section class="cover"><p class="eyebrow">DORMER · <time>${esc(p.date)}</time></p><h1 data-pagefind-meta="title">${c(p.title,l)}</h1><p class="cover-dek">${c(p.dek,l)}</p>${p.cover?renderBlock(data,p,{...p.cover,type:p.cover.kind} as Block,l):p.theme==='hall'?`<div class="hall-opening">${stave('fermata',pick(l,'Тишина','Silence'))}</div>`:''}</section><nav class="reading-tools" aria-label="${pick(l,'Главы','Chapters')}"><details><summary>${pick(l,'Содержание','Contents')}</summary><ol>${p.chapters.map(ch=>`<li><a href="#${ch.id}">${c(ch.name,l)}</a></li>`).join('')}</ol></details>${moves(p)?`<button id="calm" aria-pressed="false">${pick(l,'Спокойный режим','Calm mode')}</button>`:''}</nav>${p.chapters.map((ch,i)=>{const notes=ch.blocks.flatMap(b=>'sources' in b?b.sources??[]:[]);return `<section class="chapter" id="${ch.id}" data-chapter="${ch.id}"${ch.heat!==undefined?` data-heat="${ch.heat}"`:''}><div class="chapter-heading"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${ch.kicker?`<p class="eyebrow">${c(ch.kicker,l)}</p>`:''}<h2>${c(ch.name,l)}</h2></div>${ch.blocks.map(b=>renderBlock(data,p,b,l)).join('')}${notes.length?`<aside class="chapter-notes" aria-label="${pick(l,'Источники','Sources')}">${sources([...new Map(notes.map(s=>[s.url,s])).values()])}</aside>`:''}</section>`}).join('')}${popStore(page!)}</main><footer><a href="${home(l)}">← Dormer</a><a href="#main">↑ ${pick(l,'Наверх','Back to top')}</a></footer>${search(l)}`;
+ } finally {page=undefined}
 }
 
 export function friendsPage(l:Lang){return `${header(l)}<main id="main" class="home friends"><div class="mast"><p class="eyebrow">${pick(l,'Соседи','Neighbours')}</p><h1>${pick(l,'Другие наши проекты','Our other projects')}</h1><p class="home-dek">${pick(l,'Dormer делают люди, у которых есть и другие проекты: серьёзные, несерьёзные и чаще всего что-то посередине.','Dormer is made by people who also make other things: serious ones, silly ones, and mostly something in between.')}</p></div><ul class="friends-list">${FRIENDS.map(f=>`<li><a href="${esc(f.url)}"><h2>${esc(f.name)}</h2><p>${esc(l==='ru'?f.ru:f.en)}</p><span>${esc(f.url.replace('https://','').replace(/\/$/,''))} ↗</span></a></li>`).join('')}</ul></main><footer><span>Dormer © 2026</span><a href="${home(l)}">← Dormer</a></footer>${search(l)}`}
