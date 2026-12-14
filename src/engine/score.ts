@@ -227,7 +227,7 @@ function composer(root: HTMLElement) {
   e.preventDefault();
   const p = read();
   const missing = !p.name ? field('name') : !p.title ? field('title') : p.form === 'words' && !p.text ? field('text') : undefined;
-  if (missing) {status.textContent = missing === field('name') ? T('Напишите, кому посвящена мелодия.', 'Write who the melody is dedicated to.') : missing === field('title') ? T('Дайте мелодии название.', 'Give the melody a title.') : T('TODO-RU: ask for the words', 'Write the words the melody is to be composed from.');missing.focus();return}
+  if (missing) {status.textContent = missing === field('name') ? T('Напишите, кому посвящена мелодия.', 'Write who the melody is dedicated to.') : missing === field('title') ? T('Дайте мелодии название.', 'Give the melody a title.') : T('Напишите слова, из которых сложится мелодия.', 'Write the words the melody is to be composed from.');missing.focus();return}
   status.textContent = '';
   void compose(p, true);
  });

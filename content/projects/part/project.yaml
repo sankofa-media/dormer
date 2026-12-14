@@ -6,7 +6,7 @@ title:
   ru: Арво Пярт. Tintinnabuli
   en: Arvo Pärt. Tintinnabuli
 dek:
-  ru: Звук, который длится вечно
+  ru: Звук, который никогда не заканчивается
   en: A sound that never ends
 date: 2026-12-09
 tracks:
@@ -15,22 +15,37 @@ tracks:
     artist: Alexander Malter
     year: '1999'
     video_id: Zj0sd4i_2AE
+  alina-vv:
+    title: Für Alina
+    artist: Jeroen van Veen
+    year: '2022'
+    video_id: KMK_p2cRxOY
+  alina-vv20:
+    title: Für Alina
+    artist: Jeroen van Veen
+    year: '2014'
+    video_id: auD7AlDrHgI
+  alina-vv23:
+    title: Für Alina No. 3
+    artist: Jeroen van Veen
+    year: '2014'
+    video_id: j9HfRQlK7vM
   fratres:
     title: Fratres
     artist: Gidon Kremer, Keith Jarrett
     year: '1984'
     video_id: gmgM_HgZmNc
 glossary:
-  dodecaphony:
-    ru: 'TODO-RU: definition'
-    en: 'TODO-EN: definition'
   tintinnabuli:
-    ru: 'TODO-RU: definition'
-    en: 'TODO-EN: definition'
+    ru: 'Метод сочинения, который Пярт нашёл в 1976 году. Музыка складывается из двух голосов: один ведёт мелодию по ступеням гаммы, другой отвечает ему только звуками одного трезвучия, как колокол отвечает обертонами. Название происходит от латинского tintinnabulum, «колокольчик».'
+    en: 'The method of composition Pärt found in 1976. The music is built from two voices: one moves step by step along a scale, the other answers it only with the notes of a single triad, the way a bell answers with its overtones. The name comes from the Latin tintinnabulum, "little bell".'
     track: alina
+  dodecaphony:
+    ru: Двенадцатитоновая техника, или додекафония, — способ сочинять, который придумал в 1920-х годах Арнольд Шёнберг. Композитор выстраивает все двенадцать звуков октавы в ряд и строит из этого ряда всё сочинение, так что ни один звук не становится главным. В СССР эту технику долго считали чуждой и почти не преподавали.
+    en: The twelve-tone technique, devised by Arnold Schoenberg in the 1920s. The composer arranges all twelve notes of the octave in a row and builds the whole piece from it, so that no note becomes the centre. In the Soviet Union it was long treated as alien and was hardly taught.
 sources:
   hillier-1997:
-    ru: 'TODO-RU: source'
+    ru: Пол Хиллиер, «Arvo Pärt», Oxford University Press, 1997
     en: Paul Hillier, *Arvo Pärt*, Oxford University Press, 1997
     url: https://global.oup.com/academic/product/arvo-part-9780198165507
 chapters:
@@ -130,7 +145,7 @@ chapters:
     - title: Credo
       artist: Hélène Grimaud, Esa-Pekka Salonen
       year: '2003'
-      video_id: NNmHJGUnu1s
+      video_id: XbbMJKbe1Ek
   - type: rest
     mark: fermata
   kicker:
@@ -290,6 +305,14 @@ chapters:
       ru: Für Alina
       en: Für Alina
     items:
+    - title: Für Alina
+      artist: Jeroen van Veen
+      year: '2022'
+      video_id: KMK_p2cRxOY
+    - title: Für Alina
+      artist: Jeroen van Veen
+      year: '2014'
+      video_id: auD7AlDrHgI
     - title: Für Alina
       artist: Alexander Malter
       year: '1999'
@@ -1105,6 +1128,14 @@ chapters:
       artist: Alexander Malter
       year: '1999'
       video_id: Zj0sd4i_2AE
+    - title: Für Alina
+      artist: Jeroen van Veen
+      year: '2014'
+      video_id: auD7AlDrHgI
+    - title: Für Alina No. 3
+      artist: Jeroen van Veen
+      year: '2014'
+      video_id: j9HfRQlK7vM
   - type: text
     text:
       ru: '### Хоры
@@ -1166,7 +1197,7 @@ chapters:
     - title: Credo
       artist: Hélène Grimaud, Esa-Pekka Salonen
       year: '2003'
-      video_id: NNmHJGUnu1s
+      video_id: XbbMJKbe1Ek
   - type: rest
     mark: fermata
 - id: melody
@@ -1179,5 +1210,5 @@ chapters:
       ru: Сочините мелодию в методе tintinnabuli
       en: Compose a melody in the tintinnabuli method
     lede:
-      ru: 'Слова посвящения и названия станут музыкой, как текст у Пярта в «Страстях» и «Силлабической мессе»: каждое слово — фраза, каждый слог — звук, ударный слог длиннее, а знак препинания — долгая пауза.'
-      en: The words of your dedication and title become music, as the text does in Pärt's Passio and Missa syllabica. Every word is a phrase, every syllable a note, the stressed syllable is longer, and punctuation becomes a long pause.
+      ru: 'Мелодию можно сложить без слов, по тем же правилам, что «Fratres», или из ваших слов, как Пярт складывал музыку из текста в «Missa syllabica»: каждое слово становится фразой, каждый слог — звуком, ударный слог звучит дольше, а точка завершает фразу долгой паузой.'
+      en: 'You can build a melody without words, by the same rules as Fratres, or from your own words, the way Pärt built music from the text of Missa syllabica: each word becomes a phrase, each syllable a note, the stressed syllable lasts longer, and a full stop ends the phrase with a long pause.'
