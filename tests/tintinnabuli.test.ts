@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {parse} from 'yaml';
-import {generate, encode, decode, normalize, syllables, stress, words, toAbc, toMidi, abcPitch, tNote, contour, heldTimeline, DEFAULTS, MODES, SIDES, INSTRUMENTS, REGISTER, type Params} from '../src/engine/tintinnabuli';
+import {generate, encode, decode, normalize, syllables, stress, words, toAbc, toMidi, abcPitch, tNote, contour, heldTimeline, durationSeconds, stressStep, restAbc, DEFAULTS, MODES, SIDES, INSTRUMENTS, REGISTER, type Params} from '../src/engine/tintinnabuli';
 import {perform, noteShape, STYLE} from '../src/engine/performance';
 import {validateBlock, validateProject} from '../src/model';
 import {projectPage} from '../src/render';
@@ -9,12 +9,13 @@ import {fixtureData} from './fixtures';
 
 const SCALE = {minor: [0, 2, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11]};
 const TRIAD = {minor: [0, 3, 7], major: [0, 4, 7]};
-const base: Params = {...DEFAULTS, name: 'Алина', title: 'Свет над водой, тишина.'};
+/** From words: the text writes the music; the title and the name only head the sheet. */
+const base: Params = {...DEFAULTS, name: 'Нора', title: 'Вечер', form: 'words', text: 'Свет над водой, тишина. Алина'};
 const pc = (n: number) => ((n % 12) + 12) % 12;
 /** Every combination of the musical choices, for property checks. */
 function* all(): Generator<Params> {
  for (const tonic of [0, 4, 9, 11]) for (const tonality of ['minor', 'major'] as const) for (const mode of MODES) for (const position of [1, 2] as const) for (const side of SIDES) for (const instrument of INSTRUMENTS)
-  yield {...base, name: 'Anna Maria', title: 'Ludus, for the evening light', tonic, tonality, mode, position, side, instrument};
+  yield {...base, text: 'Ludus, for the evening light. Anna Maria', tonic, tonality, mode, position, side, instrument};
 }
 
 describe('syllables and stress', () => {
@@ -59,8 +60,9 @@ describe('tintinnabuli rules', () => {
     expect(piece.rests.some(r => r.phrase === k)).toBe(true);
    }
   });
-  // Punctuation is held: the comma after "водой" and the full stop of the title.
-  expect(piece.m.filter(n => n.fermata).length).toBe(3);
+  // The full stop and the end are held under fermatas; the comma after "водой" lengthens its last note.
+  expect(piece.m.filter(n => n.fermata).map(n => n.syllable)).toEqual(['на', 'на']);
+  expect(piece.m.find(n => n.syllable === 'дой')!.beats).toBe(2);
  });
  it('T-voice notes always belong to the tonic triad and keep the chosen position', () => {
   for (const p of all()) {
@@ -94,13 +96,14 @@ describe('tintinnabuli rules', () => {
    for (const n of piece.m) expect(scale).toContain(pc(n.midi));
   }
   const shapes = {
-   'up-from': (s: number[]) => s.every((x, i) => i === 0 || x > s[i - 1]),
-   'down-from': (s: number[]) => s.every((x, i) => i === 0 || x < s[i - 1]),
-   'down-to': (s: number[]) => s.every((x, i) => i === 0 || x < s[i - 1]),
-   'up-to': (s: number[]) => s.every((x, i) => i === 0 || x > s[i - 1]),
+   // Not strictly: a stressed syllable may move one step onto a triad note and repeat its neighbour.
+   'up-from': (s: number[]) => s.every((x, i) => i === 0 || x >= s[i - 1]),
+   'down-from': (s: number[]) => s.every((x, i) => i === 0 || x <= s[i - 1]),
+   'down-to': (s: number[]) => s.every((x, i) => i === 0 || x <= s[i - 1]),
+   'up-to': (s: number[]) => s.every((x, i) => i === 0 || x >= s[i - 1]),
   };
   for (const mode of ['up-from', 'down-from', 'down-to', 'up-to'] as const) {
-   const piece = generate({...base, mode, name: 'Мария Александровна', title: 'Тишина'});
+   const piece = generate({...base, mode, text: 'Тишина Мария Александровна'});
    for (let k = 0; k < piece.words.length; k++) {
     const line = piece.m.filter(n => n.phrase === k).map(n => n.midi);
     if (line.length > 1 && line.length <= 8) expect(shapes[mode](line), `${mode} ${line}`).toBe(true);
@@ -114,7 +117,7 @@ describe('tintinnabuli rules', () => {
   expect(contour('down-to', 3)).toEqual([2, 1, 0]);
  });
  it('alternating mode pairs 1 with 3 and 2 with 4 as in De profundis', () => {
-  const piece = generate({...base, mode: 'alternate', title: 'один девять три четыре', name: 'Анна'});
+  const piece = generate({...base, mode: 'alternate', text: 'один тишина три четыре'});
   const line = (k: number) => piece.m.filter(n => n.phrase === k).map(n => n.midi);
   expect(line(0)[0]).toBeLessThan(line(0)[1]); // up from
   expect(line(1)[0]).toBeGreaterThan(line(1)[1]); // down to
@@ -125,11 +128,11 @@ describe('tintinnabuli rules', () => {
    expect(toAbc(generate(p))).toBe(toAbc(generate(p)));
    expect([...toMidi(generate(p))]).toEqual([...toMidi(generate(p))]);
   }
-  expect(toAbc(generate(base))).not.toBe(toAbc(generate({...base, name: 'Нора'})));
+  expect(toAbc(generate(base))).not.toBe(toAbc(generate({...base, text: 'Нора'})));
  });
  it('round-trips every parameter through the URL fragment', () => {
   for (const p of [...all()].filter((_, i) => i % 37 === 0)) {
-   const q = {...p, breath: 2 as const, silence: 3 as const, name: 'Анна-Мария & Co', title: 'Свет? #1 / 100%'};
+   const q = {...p, breath: 2 as const, silence: 3 as const, name: 'Анна-Мария & Co', title: 'Свет? #1 / 100%', text: 'Свет над водой,\nтишина & 100%'};
    expect(decode('#' + encode(q))).toEqual(normalize(q));
   }
   expect(decode('#melody&n=&t=x')).toBeUndefined();
@@ -237,5 +240,76 @@ describe('score, composer and rest blocks', () => {
    expect(html).toContain(lang === 'ru' ? 'трезвучие' : 'triad');
    expect(html).toContain('/fonts/part/eb-garamond-400.woff2');
   }
+ });
+});
+
+describe('composer v2: two forms, title and dedication never sung', () => {
+ const free: Params = {...DEFAULTS, name: 'Алине', title: 'Свет над тихой водой', form: 'free'};
+ const triad = (p: Params) => TRIAD[p.tonality].map(x => (x + p.tonic) % 12);
+ it('is deterministic for a fixed seed in both forms', () => {
+  for (const p of [free, {...free, length: 3 as const}, base, {...base, mode: 'down-to' as const}]) {
+   expect(toAbc(generate(p))).toBe(toAbc(generate({...p})));
+   expect([...toMidi(generate(p))]).toEqual([...toMidi(generate({...p}))]);
+  }
+  expect(toAbc(generate(free))).not.toBe(toAbc(generate({...free, name: 'Норе'})));
+ });
+ it('from words: exactly one note per syllable, and the syllables are the lyrics', () => {
+  for (const text of ['Свет над водой, тишина. Алина', 'Господи, помилуй.', 'The light shines in the darkness, and the darkness has not overcome it.', 'Да будет воля Твоя́ на земле, как на небе']) {
+   const piece = generate({...base, text});
+   const syl = piece.words.flatMap(w => w.syllables);
+   expect(piece.m.map(n => n.syllable)).toEqual(syl);
+   expect(piece.t).toHaveLength(syl.length);
+  }
+ });
+ it('from words: the stressed syllable sounds on the central pitch or a triad note', () => {
+  for (const p of all()) {
+   const piece = generate(p);
+   piece.words.forEach((w, k) => expect(triad(p)).toContain(pc(piece.m.filter(n => n.phrase === k)[w.stress].midi)));
+  }
+  expect([0, 1, 2, 3, -1, -2, -3].map(stressStep)).toEqual([0, 0, 2, 2, 0, -3, -3]);
+ });
+ it('caps the words at 60', () => {
+  const piece = generate({...base, text: Array.from({length: 80}, (_, i) => `слово${i}`).join(' ')});
+  expect(piece.words).toHaveLength(60);
+ });
+ it('never writes the title or the dedication under the notes', () => {
+  for (const p of [free, base, {...base, title: 'Тишина', name: 'Алина', text: 'Свет'}]) {
+   const abc = toAbc(generate(p));
+   const lyrics = abc.split('\n').filter(l => l.startsWith('w:')).join(' ');
+   for (const word of [...p.title.split(/\s+/), ...p.name.split(/\s+/)]) expect(lyrics).not.toContain(word.slice(0, 3));
+  }
+  expect(toAbc(generate(free))).not.toMatch(/^w:/m);
+ });
+ it('without words: the length lands within 15 % of the chosen minutes at the default tempo', () => {
+  for (const length of [1, 2, 3] as const) for (const name of ['Алине', 'Norah', 'маме и папе', 'X']) for (const mode of MODES) {
+   const piece = generate({...free, name, length, mode});
+   expect(piece.bpm).toBe(52);
+   const seconds = durationSeconds(piece);
+   expect(Math.abs(seconds - length * 60) / (length * 60), `${length} ${name} ${mode}: ${seconds}`).toBeLessThan(.15);
+  }
+ });
+ it('without words: a phrase is answered by its mirror, the next phrase is one note longer, fermata rests between', () => {
+  const piece = generate({...free, length: 3});
+  const phrase = (k: number) => piece.m.filter(n => n.phrase === k);
+  const centre = phrase(0)[0];
+  // The answer mirrors the steps around the central pitch: same lengths, opposite direction.
+  const steps = (k: number) => phrase(k).map((n, i, a) => i ? Math.sign(n.midi - a[i - 1].midi) : 0);
+  expect(phrase(1).length).toBe(phrase(0).length);
+  expect(steps(1)).toEqual(steps(0).map(x => -x || 0));
+  expect(phrase(2).length).toBe(phrase(0).length + 1);
+  expect(phrase(4).length).toBe(phrase(0).length + 2);
+  expect(piece.rests.every(r => r.fermata)).toBe(true);
+  expect(piece.rests.length).toBe(Math.max(...piece.m.map(n => n.phrase)));
+  void centre;
+  const abc = toAbc(piece);
+  expect(abc).toContain('!fermata!z');
+  // No rest longer than a whole note: abcjs has no glyph for it.
+  for (const m of abc.matchAll(/z(\d+)/g)) expect(Number(m[1])).toBeLessThanOrEqual(8);
+  expect(restAbc(9, true)).toBe('z8 z8 !fermata!z2');
+ });
+ it('round-trips the form, the length and the words through the share link', () => {
+  for (const p of [free, {...free, length: 3 as const}, base, {...base, text: 'Свет над водой,\nтишина & 100% #1?'}]) expect(decode('#' + encode(p))).toEqual(normalize(p));
+  expect(decode('#' + encode({...base, text: ''}))).toBeUndefined();
+  expect(encode(free)).toContain('f=free');expect(encode(free)).toContain('x=&');
  });
 });

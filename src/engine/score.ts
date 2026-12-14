@@ -4,7 +4,7 @@
  */
 import {perform, type ScoreNote} from './performance';
 import {play, context, type Playback} from './sampler';
-import {generate, toAbc, toMidi, encode, decode, normalize, keyName, type Params, type Instrument} from './tintinnabuli';
+import {generate, toAbc, toMidi, encode, decode, normalize, keyName, type Params, type Instrument, type Form} from './tintinnabuli';
 
 interface Pitch {pitch: number; startTie?: object; endTie?: boolean}
 interface Elem {el_type: string; duration?: number; rest?: object; pitches?: Pitch[]; midiPitches?: {pitch: number}[]; decoration?: string[]; abselem?: {elemset?: SVGElement[]}}
@@ -142,6 +142,8 @@ export function keyLabel(p: Params): string {
  return `${k[0]}${k[1] === '#' ? '♯' : k[1] === 'b' ? '♭' : ''} ${p.tonality}`;
 }
 
+/** The line under the title: the dedication, never sung. */
+const dedication = (name: string) => T(`посвящается ${name}`, `for ${name}`);
 const slug = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 48) || 'melody';
 function download(blob: Blob, name: string) {
  const a = document.createElement('a');a.href = URL.createObjectURL(blob);a.download = name;document.body.append(a);a.click();
@@ -188,19 +190,27 @@ function composer(root: HTMLElement) {
  const out = root.querySelector<HTMLElement>('.composer-sheet')!;
  const music = out.querySelector<HTMLElement>('.sheet-music')!;
  const status = root.querySelector<HTMLElement>('.composer-status')!;
- const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+ const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+ const intro = root.querySelector<HTMLElement>('.composer-intro')!;
+ const formOf = (): Form => (form.querySelector<HTMLInputElement>('input[name=form]:checked')?.value ?? 'free') as Form;
+ /** Without words: a length to choose; from words: the text. */
+ const showForm = () => {const words = formOf() === 'words';form.dataset.form = formOf();root.querySelector<HTMLElement>('.composer-length')!.hidden = words;root.querySelector<HTMLElement>('.composer-text')!.hidden = !words};
+ form.querySelectorAll('input[name=form]').forEach(r => r.addEventListener('change', showForm));
+ showForm();
  let piece: ReturnType<typeof generate> | undefined, engraved: Awaited<ReturnType<typeof engrave>> | undefined;
- const read = (): Params => normalize({name: field('name').value, title: field('title').value, tonic: Number(field('tonic').value), tonality: field('tonality').value as Params['tonality'], mode: field('mode').value as Params['mode'], position: Number(field('position').value) as 1 | 2, side: field('side').value as Params['side'], instrument: field('instrument').value as Instrument, breath: Number(field('breath').value) as Params['breath'], silence: Number(field('silence').value) as Params['silence']});
+ const read = (): Params => normalize({name: field('name').value, title: field('title').value, form: formOf(), length: Number(field('length').value) as Params['length'], text: field('text').value, tonic: Number(field('tonic').value), tonality: field('tonality').value as Params['tonality'], mode: field('mode').value as Params['mode'], position: Number(field('position').value) as 1 | 2, side: field('side').value as Params['side'], instrument: field('instrument').value as Instrument, breath: Number(field('breath').value) as Params['breath'], silence: Number(field('silence').value) as Params['silence']});
  const fill = (p: Params) => {
-  field('name').value = p.name;field('title').value = p.title;field('tonic').value = String(p.tonic);field('tonality').value = p.tonality;field('mode').value = p.mode;
+  field('name').value = p.name;field('title').value = p.title;field('length').value = String(p.length);field('text').value = p.text;
+  form.querySelectorAll<HTMLInputElement>('input[name=form]').forEach(r => {r.checked = r.value === p.form});showForm();field('tonic').value = String(p.tonic);field('tonality').value = p.tonality;field('mode').value = p.mode;
   field('position').value = String(p.position);field('side').value = p.side;field('instrument').value = p.instrument;field('breath').value = String(p.breath);field('silence').value = String(p.silence);
  };
- const compose = async (p: Params, focus: boolean) => {
+ const compose = async (p: Params, focus: boolean, shared = false) => {
   p1.stop();
+  intro.hidden = !shared;
   piece = generate(p);
   out.hidden = false;out.dataset.instrument = p.instrument;
   out.querySelector('.composer-title')!.textContent = p.title;
-  out.querySelector('.composer-dedication')!.textContent = T(`посвящается ${p.name}`, `dedicated to ${p.name}`);
+  out.querySelector('.composer-dedication')!.textContent = dedication(p.name);
   out.querySelector('.composer-key')!.textContent = keyLabel(p);
   engraved = await engrave(music, toAbc(piece));
   out.classList.add('is-engraved');
@@ -216,8 +226,8 @@ function composer(root: HTMLElement) {
  form.addEventListener('submit', e => {
   e.preventDefault();
   const p = read();
-  const missing = !p.name ? field('name') : !p.title ? field('title') : undefined;
-  if (missing) {status.textContent = missing === field('name') ? T('Напишите, кому посвящена мелодия.', 'Write who the melody is dedicated to.') : T('Дайте мелодии название.', 'Give the melody a title.');missing.focus();return}
+  const missing = !p.name ? field('name') : !p.title ? field('title') : p.form === 'words' && !p.text ? field('text') : undefined;
+  if (missing) {status.textContent = missing === field('name') ? T('Напишите, кому посвящена мелодия.', 'Write who the melody is dedicated to.') : missing === field('title') ? T('Дайте мелодии название.', 'Give the melody a title.') : T('TODO-RU: ask for the words', 'Write the words the melody is to be composed from.');missing.focus();return}
   status.textContent = '';
   void compose(p, true);
  });
@@ -230,18 +240,19 @@ function composer(root: HTMLElement) {
  out.querySelector('[data-action=png]')!.addEventListener('click', async () => {
   if (!piece) return;
   const p = piece.params;
-  download(await sheetPng(out, p.title, T(`посвящается ${p.name}`, `dedicated to ${p.name}`)), `${slug(p.title)}.png`);
+  download(await sheetPng(out, p.title, dedication(p.name)), `${slug(p.title)}.png`);
  });
  out.querySelector('[data-action=midi]')!.addEventListener('click', () => {
   if (!piece) return;
   download(new Blob([toMidi(piece) as BlobPart], {type: 'audio/midi'}), `${slug(piece.params.title)}.mid`);
  });
- const fromHash = () => {const p = decode(location.hash);if (p) {fill(p);void compose(p, false)}};
+ const fromHash = () => {const p = decode(location.hash);if (p) {fill(p);void compose(p, false, true).then(() => intro.scrollIntoView({block: 'start'}))}};
  addEventListener('hashchange', fromHash);
  if (location.hash) {
   // Opening a shared link: bring the reader to the sheet that was shared.
   const p = decode(location.hash);
-  if (p) {fill(p);void compose(p, false).then(() => out.scrollIntoView({block: 'center'}))}
+  // An intro says what this is, then the heading and the sheet.
+  if (p) {fill(p);void compose(p, false, true).then(() => intro.scrollIntoView({block: 'start'}))}
  }
 }
 

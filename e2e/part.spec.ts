@@ -60,7 +60,8 @@ test('part: a score sheet plays with its voices, and the composer writes, shares
  const out = composer.locator('.composer-sheet');
  await expect(out).toHaveClass(/is-engraved/, {timeout: 20000});
  await expect(out.locator('.composer-title')).toHaveText('Light over still water');
- await expect(out.locator('.composer-dedication')).toHaveText('dedicated to Alina');
+ await expect(out.locator('.composer-dedication')).toHaveText('for Alina');
+ await expect(out.locator('.sheet-music svg')).not.toContainText('Alina');
  const hash = await page.evaluate(() => location.hash);
  expect(hash).toMatch(/^#melody&/);
  expect(hash).toContain('i=bells');
@@ -87,6 +88,12 @@ test('part: a score sheet plays with its voices, and the composer writes, shares
  await expect(second.locator('select[name=instrument]')).toHaveValue('bells');
  await expect(second.locator('select[name=mode]')).toHaveValue('down-to');
  expect(await again.locator('.sheet-music svg').innerHTML()).toBe(engraving);
+ // The shared link opens with an intro that says what this is and links to the chapter on the method.
+ const intro = second.locator('.composer-intro');
+ await expect(intro).toBeVisible();
+ await expect(intro).toContainText('This melody was composed on this page by the rules of tintinnabuli');
+ await expect(intro.locator('a[href="#alina"]')).toHaveText('tintinnabuli');
+ expect(await intro.evaluate(el => {const r = el.getBoundingClientRect();return r.top >= -2 && r.top < innerHeight})).toBe(true);
  await second.close();
  expect(errors).toEqual([]);
  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -130,4 +137,38 @@ test('part: engraved sheets carry no abcjs warnings such as "pitch is undefined"
   expect(await page.locator('svg text', {hasText: 'undefined'}).count()).toBe(0);
  }
  expect(debug).toEqual([]);
+});
+
+test('part: the composer sets the words of the reader one syllable per note, and a shared link reopens them', async ({page}) => {
+ test.setTimeout(90000);
+ await page.goto('/ru/projects/part/');
+ const composer = page.locator('[data-composer]');
+ await composer.scrollIntoViewIfNeeded();
+ await expect(composer.locator('.composer-switch')).toContainText('Без слов');
+ await expect(composer.locator('.composer-length')).toBeVisible();
+ await expect(composer.locator('.composer-text')).toBeHidden();
+ await composer.locator('.composer-switch label', {hasText: 'По словам'}).click();
+ await expect(composer.locator('.composer-text')).toBeVisible();
+ await expect(composer.locator('.composer-text > span')).toHaveText('Текст');
+ await expect(composer.locator('.composer-length')).toBeHidden();
+ await composer.locator('input[name=name]').fill('Алине');
+ await composer.locator('input[name=title]').fill('Вечер');
+ await composer.locator('textarea[name=text]').fill('Свет над водой, тишина.');
+ await composer.locator('button.composer-go').click();
+ const out = composer.locator('.composer-sheet');
+ await expect(out).toHaveClass(/is-engraved/, {timeout: 20000});
+ await expect(out.locator('.composer-title')).toHaveText('Вечер');
+ await expect(out.locator('.composer-dedication')).toHaveText('посвящается Алине');
+ const lyrics = await out.locator('.sheet-music svg .abcjs-lyric').allTextContents();
+ expect(lyrics.map(x => x.replace(/-$/, '')).join(' ')).toBe('Свет над во дой ти ши на');
+ await expect(composer.locator('.composer-intro')).toBeHidden();
+ const hash = await page.evaluate(() => location.hash);
+ expect(hash).toContain('f=words');
+ const second = await page.context().newPage();
+ await second.goto(`/ru/projects/part/${hash}`);
+ await expect(second.locator('.composer-sheet')).toHaveClass(/is-engraved/, {timeout: 20000});
+ await expect(second.locator('.composer-intro')).toContainText('Эту мелодию сочинили на этой странице по правилам tintinnabuli');
+ await expect(second.locator('textarea[name=text]')).toHaveValue('Свет над водой, тишина.');
+ await expect(second.locator('input[name=form][value=words]')).toBeChecked();
+ await second.close();
 });

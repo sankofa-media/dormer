@@ -439,3 +439,16 @@ body:has(.theme-hall) .dock{background:#2c1f15;color:#efe4c8}
 @media(max-width:700px){.theme-hall{font-size:18px}.theme-hall .chapter{padding:44px 18px 40px;margin-bottom:90px}.theme-hall .cover{padding-top:60px}.composer-form{grid-template-columns:1fr}.sheet{rotate:0deg}.sheet-page{padding:24px 8px 50px}.sheet-voices button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){body:has(.theme-hall){--hall:0!important}.hall-fade{opacity:1;translate:none}}
 .wall .tile.tile-id-francoise h2{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:clamp(30px,2.7vw,44px)}
+/* Composer v2: the two ways to compose, the words, and the intro of a shared melody. */
+.composer [hidden]{display:none!important}
+.composer-switch{display:flex;justify-content:center;border:0;padding:0;margin:0 0 6px}
+.composer-switch label{position:relative;cursor:pointer}
+.composer-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.composer-switch span{display:inline-block;min-height:44px;padding:10px 22px;border:1px solid #8a7354;margin-left:-1px;background:#f8f0dc;font:17px/1.3 'EB Garamond',Georgia,serif;font-variant-caps:all-small-caps;letter-spacing:.08em}
+.composer-switch input:checked+span{background:var(--ink-brown,#3a2819);color:#f3e9cf}
+.composer-switch input:focus-visible+span{outline:2px solid var(--ochre,#a87a34);outline-offset:2px}
+.composer-length .composer-field{max-width:calc(50% - 11px)}
+.composer-field textarea{min-height:110px;padding:8px 10px;border:1px solid #8a7354;background:#fbf5e6;color:var(--ink-brown,#3a2819);font:18px/1.5 'EB Garamond',Georgia,serif;border-radius:2px;width:100%;resize:vertical}
+.composer-intro{max-width:36rem;margin:28px auto 0;text-align:center;font-style:italic}
+.composer-intro a{color:var(--copper,#7c4a2a)}
+@media(max-width:700px){.composer-length .composer-field{max-width:none}}
