@@ -63,11 +63,16 @@ export function videos(){
  }));
 }
 
-/** One fixed player at the bottom of the screen for song cards and playlists. */
+/**
+ * One fixed player at the bottom of the screen for song cards, playlists and the inline play
+ * buttons in the text. A click always loads the clicked recording and plays it from the start;
+ * only a second click on the recording that is already loaded pauses or resumes it.
+ */
 export function dock(){
- const links=[...document.querySelectorAll<HTMLAnchorElement>('a[data-dock]')];
+ const links=[...document.querySelectorAll<HTMLElement>('[data-dock]')];
  if(!links.length)return;
- let bar:HTMLElement|undefined,player:Player&{pauseVideo?():void;getPlayerState?():number}|undefined,queue:HTMLAnchorElement[]=[],index=0,paused=false;
+ type DockPlayer=Player&{pauseVideo?():void;getPlayerState?():number};
+ let bar:HTMLElement|undefined,player:DockPlayer|undefined,queue:HTMLElement[]=[],index=0,paused=false,loaded:HTMLElement|undefined,token=0;
  const T=(ruText:string,en:string)=>ru()?ruText:en;
  const build=()=>{
   bar=document.createElement('section');bar.className='dock';bar.setAttribute('aria-label',T('Плеер','Player'));
@@ -78,35 +83,44 @@ export function dock(){
   bar.querySelector('.dock-toggle')!.addEventListener('click',()=>{if(!player)return;if(paused){player.playVideo();}else{player.pauseVideo?.()}});
   bar.querySelector('.dock-close')!.addEventListener('click',close);
  };
- const close=()=>{player?.destroy?.();player=undefined;bar?.remove();bar=undefined;document.body.classList.remove('has-dock');mark()};
- const mark=()=>{for(const a of links){const on=!!bar&&queue[index]===a;a.toggleAttribute('aria-current',on);a.closest('.song,li')?.classList.toggle('is-playing',on);const label=a.querySelector('.song-play-label');if(label)label.textContent=on?T('играет','playing'):T('слушать','listen')}};
- const setPaused=(p:boolean)=>{paused=p;const b=bar?.querySelector<HTMLButtonElement>('.dock-toggle');if(b){b.textContent=p?'▶':'⏸';b.setAttribute('aria-label',p?T('Играть','Play'):T('Пауза','Pause'))}};
+ const close=()=>{token++;player?.destroy?.();player=undefined;loaded=undefined;bar?.remove();bar=undefined;document.body.classList.remove('has-dock');mark()};
+ const mark=()=>{for(const a of links){const on=!!bar&&loaded===a;a.toggleAttribute('aria-current',on);a.closest('.song,li')?.classList.toggle('is-playing',on);a.classList.toggle('is-paused',on&&paused);const label=a.querySelector('.song-play-label');if(label)label.textContent=on?T('играет','playing'):T('слушать','listen');
+  if(a.classList.contains('play-inline')){const playing=on&&!paused;a.textContent=playing?'❚❚':'▶';a.setAttribute('aria-pressed',String(playing))}}};
+ const setPaused=(p:boolean)=>{paused=p;const b=bar?.querySelector<HTMLButtonElement>('.dock-toggle');if(b){b.textContent=p?'▶':'⏸';b.setAttribute('aria-label',p?T('Играть','Play'):T('Пауза','Pause'))}mark()};
  const go=(i:number)=>{if(!queue.length)return;index=(i+queue.length)%queue.length;load()};
  const load=()=>{
   if(!bar)build();
-  const a=queue[index],id=a.dataset.dock!;
+  const a=queue[index],id=a.dataset.dock!,mine=++token;
+  loaded=a;
   bar!.querySelector('.dock-title')!.textContent=a.dataset.title??'';
-  bar!.querySelector('.dock-meta')!.textContent=[a.dataset.artist,a.dataset.year].filter(Boolean).join(' · ');
+  bar!.querySelector('.dock-meta')!.textContent=[a.dataset.artist,a.dataset.year].filter(Boolean).join(', ');
   bar!.querySelector<HTMLAnchorElement>('.dock-out')!.href=watchUrl(id,0);
-  bar!.classList.remove('dock-blocked');mark();setPaused(false);
+  bar!.classList.remove('dock-blocked');setPaused(false);
+  // Never reuse the previous player: a fresh one is created for the clicked video, so a paused
+  // recording that is still loaded cannot resume in its place.
   player?.destroy?.();player=undefined;
   const frame=document.createElement('div');frame.className='dock-frame';bar!.querySelector('.dock-screen')!.replaceChildren(frame);
-  void youtube().then(YT=>{const P=YT.Player as unknown as new (el:HTMLElement,o:object)=>Player;
-   const current=a;
-   player=new P(frame,{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{
-    onReady:({target}:{target:Player})=>{if(queue[index]!==current)return;target.playVideo()},
-    onStateChange:({data}:{data:number})=>{if(data===1){setPaused(false);dispatchEvent(new CustomEvent('dormer:audio',{detail:{source:'dock'}}))}if(data===2)setPaused(true);if(data===0)go(index+1)},
-    onError:({data}:{data:number})=>{if(queue[index]!==current||![2,5,100,101,150,152,153].includes(data))return;bar!.classList.add('dock-blocked');bar!.querySelector('.dock-meta')!.textContent=T('Эту запись можно послушать только на YouTube ↗','This recording plays on YouTube only ↗');setTimeout(()=>{if(queue[index]===current)go(index+1)},4000)}
-   }}) as typeof player}).catch(()=>{location.href=watchUrl(id,0)});
+  void youtube().then(YT=>{
+   if(mine!==token)return; // another recording was clicked while the API was loading
+   const P=YT.Player as unknown as new (el:HTMLElement,o:object)=>DockPlayer;
+   const current=()=>mine===token;
+   player=new P(frame,{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,start:0,origin:location.origin},events:{
+    onReady:({target}:{target:Player})=>{if(!current())return;target.seekTo(0,true);target.playVideo()},
+    onStateChange:({data}:{data:number})=>{if(!current())return;if(data===1){setPaused(false);dispatchEvent(new CustomEvent('dormer:audio',{detail:{source:'dock'}}))}if(data===2)setPaused(true);if(data===0)go(index+1)},
+    onError:({data}:{data:number})=>{if(!current()||![2,5,100,101,150,152,153].includes(data))return;bar!.classList.add('dock-blocked');bar!.querySelector('.dock-meta')!.textContent=T('Эту запись можно послушать только на YouTube ↗','This recording plays on YouTube only ↗');setTimeout(()=>{if(current())go(index+1)},4000)}
+   }});
+  }).catch(()=>{if(mine===token)location.href=watchUrl(id,0)});
  };
  // A score sheet that starts to sound pauses the recording here, and the other way round (see engine/score.ts).
  addEventListener('dormer:audio',e=>{if((e as CustomEvent).detail?.source!=='dock'&&player&&!paused)player.pauseVideo?.()});
  for(const a of links)a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
-  const scope=a.closest('.playlist');queue=links.filter(x=>scope?scope.contains(x):!x.closest('.playlist'));
-  const i=queue.indexOf(a);
-  if(bar&&i===index&&queue[index]===a&&player){if(paused)player.playVideo();else player.pauseVideo?.();return}
-  index=i;load();
+  // Pause and resume only when the clicked item is the very one loaded in the player. Comparing
+  // positions in the queue is not enough: the first item of another playlist has the same index.
+  if(bar&&player&&loaded===a){if(paused)player.playVideo();else player.pauseVideo?.();return}
+  const scope=a.closest('.playlist');
+  queue=a.classList.contains('play-inline')?[a]:links.filter(x=>!x.classList.contains('play-inline')&&(scope?scope.contains(x):!x.closest('.playlist')));
+  index=Math.max(0,queue.indexOf(a));load();
  });
 }
 
