@@ -111,3 +111,23 @@ test('part: Russian interface strings and the bottom player pauses for a sheet',
  await page.evaluate(() => dispatchEvent(new CustomEvent('dormer:audio', {detail: {source: 'dock'}})));
  await expect(sheet.locator('.sheet-play')).toHaveAttribute('data-state', 'idle');
 });
+
+test('part: engraved sheets carry no abcjs warnings such as "pitch is undefined"', async ({page}) => {
+ test.setTimeout(90000);
+ const debug: string[] = [];page.on('console', m => {if (/Debug msg/.test(m.text())) debug.push(m.text())});
+ for (const prefix of ['', '/ru']) {
+  await page.goto(`${prefix}/projects/part/`);
+  for (const sheet of await page.locator('[data-score]').all()) {await sheet.scrollIntoViewIfNeeded();await expect(sheet).toHaveClass(/is-engraved/, {timeout: 20000})}
+  // A long composed piece with the slowest breath writes the longest rests.
+  const composer = page.locator('[data-composer]');
+  await composer.scrollIntoViewIfNeeded();
+  await composer.locator('input[name=name]').fill('Alina');
+  await composer.locator('input[name=title]').fill('Light over still water');
+  await composer.locator('select[name=breath]').selectOption('3');
+  await composer.locator('button.composer-go').click();
+  await expect(composer.locator('.composer-sheet')).toHaveClass(/is-engraved/, {timeout: 20000});
+  expect(await page.locator('main').innerText()).not.toContain('undefined');
+  expect(await page.locator('svg text', {hasText: 'undefined'}).count()).toBe(0);
+ }
+ expect(debug).toEqual([]);
+});

@@ -70,8 +70,10 @@ export function perform(notes: ScoreNote[], bpm: number, instrument: Instrument,
  const sounds: Sound[] = [];
  for (const voice of voices) {
   const line = timeline.filter(n => n.voice === voice);
-  line.forEach((n, i) => {
-   const next = line[i + 1];
+  line.forEach(n => {
+   // The next onset in this voice: notes of a chord written in one voice (a drone fifth) start
+   // together and must not be read as a legato step from one to the other.
+   const next = line.find(x => x.at > n.at + 1e-6);
    const phase = phaseOf(n.phrase, n.at);
    // Agogic motion: zero at phrase boundaries, a few milliseconds inside, equal for equal onsets.
    const jitter = STYLE.timing * Math.sin(n.at * 2.39996323) * Math.sin(Math.PI * phase);
@@ -79,9 +81,11 @@ export function perform(notes: ScoreNote[], bpm: number, instrument: Instrument,
    const end = seconds(n.phrase, n.at + n.held);
    const lastInPhrase = !next || next.phrase !== n.phrase || next.at > n.at + n.held + 1e-6;
    let hold: number;
-   if (lastInPhrase) hold = (end - time) * STYLE.hold; // three quarters sound, the rest is a breath
+   // Three quarters sound, the rest is a breath; a long held tone (a drone under a whole
+   // excerpt) breathes for at most one beat instead of falling silent for a quarter of its length.
+   if (lastInPhrase) hold = (end - time) - Math.min((end - time) * (1 - STYLE.hold), beat);
    else hold = Math.max(.05, seconds(next.phrase, next.at) + STYLE.legato - time); // legato join
-   const gain = (1 + STYLE.dynamics * Math.sin(Math.PI * phase)) / (1 + STYLE.dynamics) * (voice === 'T' ? .82 : voice === 'D' ? .7 : 1);
+   const gain = (1 + STYLE.dynamics * Math.sin(Math.PI * phase)) / (1 + STYLE.dynamics) * (voice === 'T' ? .82 : voice === 'D' ? .85 : 1);
    let release = spec.release;
    if (spec.pedal) {
     // The key lets go, the pedal keeps the string sounding until it changes.

@@ -189,6 +189,18 @@ describe('performance model', () => {
   for (const s of last) expect(s.hold).toBeLessThan(4 * 1.75);
   expect(STYLE.hold).toBe(.75);
  });
+ it('holds both notes of a drone fifth written as a chord in one voice through the whole excerpt', () => {
+  // Fratres: the A-E fifth is one tied chord in V:D under a melody that runs for many bars.
+  const drone = [{voice: 'D', midi: 45, start: 0, beats: 66, phrase: 0, fermata: false}, {voice: 'D', midi: 52, start: 0, beats: 66, phrase: 0, fermata: false}];
+  const melody = Array.from({length: 40}, (_, i) => ({voice: 'M', midi: 64 + (i % 3), start: 12 + i * 1.35, beats: 1, phrase: 2 + Math.floor(i / 8), fermata: false}));
+  const {sounds, seconds} = perform([...drone, ...melody], 72, 'strings');
+  const d = sounds.filter(s => s.voice === 'D');
+  expect(d).toHaveLength(2);
+  const beat = 60 / 72;
+  for (const s of d) expect(s.time + s.hold).toBeGreaterThan(seconds - beat - .01);
+  const m = sounds.find(s => s.voice === 'M')!;
+  expect(d[0].gain / m.gain).toBeGreaterThan(.8);
+ });
  it('swells held tones of bowed and sung instruments', () => {
   expect(noteShape(0, 4, .35)).toBeLessThan(1);
   expect(noteShape(2, 4, .35)).toBe(1);
