@@ -1,4 +1,15 @@
 projects:
+  - id: part
+    title:
+      ru: Арво Пярт. Tintinnabuli
+      en: Arvo Pärt. Tintinnabuli
+    dek:
+      ru: Звук, который никогда не заканчивается
+      en: A sound that never ends
+    tags:
+      - music
+    tile:
+      type: empty
   - id: army
     title:
       ru: Саундтрек срочной службы
@@ -45,18 +56,6 @@ projects:
       - art
     tile:
       type: art
-  - id: part
-    unlisted: true
-    title:
-      ru: Колокольчик
-      en: The Little Bell
-    dek:
-      ru: Арво Пярт и музыка tintinnabuli
-      en: Arvo Pärt and the music of tintinnabuli
-    tags:
-      - music
-    tile:
-      type: empty
   - id: perfume
     title:
       ru: Горче горького
