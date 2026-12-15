@@ -97,7 +97,7 @@ export function markdown(value:string):string {
 /** Cards for the glossary entries and sources the page refers to, cloned into a popover on demand. */
 function popStore(pg:Page){
  const gl=[...pg.glosses].map(k=>{const g=pg.p.glossary![k];const f=g.image?size(pg,g.image):undefined;const t=g.track?pg.p.tracks![g.track]:undefined;
-  return `<div data-pop-id="gloss-${k}">${g.image&&f?`<figure class="pop-image"><img src="${esc(photo(pg.p,g.image))}" alt="" width="${f.width}" height="${f.height}" loading="lazy">${g.credit?`<figcaption>${esc(g.credit)}</figcaption>`:''}</figure>`:''}<div class="pop-text">${markdownPlain(pg.l==='ru'?g.ru:g.en)}</div>${t?`<p class="pop-play">${trackLabel(t,pg.l)}${playButton(t,pg.l)}</p>`:''}</div>`}).join('');
+  return `<div data-pop-id="gloss-${k}">${g.image&&f?`<figure class="pop-image"><img src="${esc(photo(pg.p,g.image))}" alt="" width="${f.width}" height="${f.height}" loading="lazy">${g.credit?`<figcaption>${esc(pg.l==='en'&&g.credit_en?g.credit_en:g.credit)}</figcaption>`:''}</figure>`:''}<div class="pop-text">${markdownPlain(pg.l==='ru'?g.ru:g.en)}</div>${t?`<p class="pop-play">${trackLabel(t,pg.l)}${playButton(t,pg.l)}</p>`:''}</div>`}).join('');
  const ci=pg.cites.map((k,i)=>{const s=pg.p.sources![k];return `<div data-pop-id="cite-${k}"><p class="pop-number">${i+1}</p><div class="pop-text">${markdownPlain(pg.l==='ru'?s.ru:s.en)}</div>${s.url?`<p class="pop-link"><a href="${esc(s.url)}" target="_blank" rel="noopener">${pick(pg.l,'Источник','Source')} ↗</a></p>`:''}</div>`}).join('');
  return gl||ci?`<div class="pop-store" hidden data-pagefind-ignore>${gl}${ci}</div>`:'';
 }

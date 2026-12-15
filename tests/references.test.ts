@@ -55,6 +55,13 @@ describe('rendering references', () => {
   expect(store).toContain('class="play-inline" data-dock="Zj0sd4i_2AE"');
   expect(render(project([text('Это [bell](gloss:bell).')]), 'en')).toContain('A bell <em>rings</em>');
  });
+
+ it('a glossary card shows credit_en on the English page and credit on the Russian one', () => {
+  const p = project([text('Это [колокол](gloss:bell).')], {glossary: {bell: {...glossary.bell, credit: 'Фото: Архив', credit_en: 'Photo: Archive'}}});
+  expect(render(p)).toContain('<figcaption>Фото: Архив</figcaption>');
+  expect(render(p, 'en')).toContain('<figcaption>Photo: Archive</figcaption>');
+  expect(() => validateProject(project([], {glossary: {bell: {...glossary.bell, credit_en: 5}}}))).toThrow();
+ });
  it('numbers citations by first appearance and links the source when it has a URL', () => {
   const html = render(project([text('Один[.](cite:brauneiss) Два[.](cite:hillier)'), text('Три[.](cite:brauneiss)')]));
   const nums = [...html.matchAll(/data-pop="cite-(\w+)"[^>]*>(\d)</g)].map(m => `${m[1]}${m[2]}`);

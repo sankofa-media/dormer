@@ -5,7 +5,7 @@ export interface Source {title:string; url:string}
 /** A recording, inline in a playlist or by key from the project's `tracks` map. */
 export interface Track {title:string; artist?:string; year:string; video_id:string; note?:Bi}
 /** A glossary entry opened from `[label](gloss:key)` in the text. Image paths are relative to public/projects/<id>/photos/. */
-export interface Gloss {ru:string; en:string; image?:string; credit?:string; track?:string}
+export interface Gloss {ru:string; en:string; image?:string; credit?:string; credit_en?:string; track?:string}
 /** A citation opened from `[label](cite:key)`; numbered on the page in order of first appearance. */
 export interface Cite {ru:string; en:string; url?:string}
 export type Size = 'bleed'|'wide'|'column'|'left'|'right';
@@ -140,7 +140,7 @@ export function validateProject(p:any):Project {
  const map=(v:any,name:string)=>{if(v===undefined)return {};if(!v||typeof v!=='object'||Array.isArray(v))fail(`Invalid ${name}`);for(const k of Object.keys(v))if(!key(k))fail(`Invalid ${name} key: ${k}`);return v};
  const tracks=map(p.tracks,'tracks'),glossary=map(p.glossary,'glossary'),cites=map(p.sources,'sources');
  for(const t of Object.values(tracks))track(t);
- for(const [k,g] of Object.entries<any>(glossary)){bi(g);if(g.image!==undefined)figurePath(g.image);if(g.credit!==undefined&&!str(g.credit))fail(`Invalid glossary credit: ${k}`);if(g.track!==undefined&&!tracks[g.track])fail(`Unknown track in glossary ${k}: ${g.track}`)}
+ for(const [k,g] of Object.entries<any>(glossary)){bi(g);if(g.image!==undefined)figurePath(g.image);if(g.credit!==undefined&&!str(g.credit))fail(`Invalid glossary credit: ${k}`);if(g.credit_en!==undefined&&!str(g.credit_en))fail(`Invalid glossary credit_en: ${k}`);if(g.track!==undefined&&!tracks[g.track])fail(`Unknown track in glossary ${k}: ${g.track}`)}
  for(const [k,s] of Object.entries<any>(cites)){bi(s);if(s.url!==undefined&&!http(s.url))fail(`Invalid source URL: ${k}`)}
  const refs=references(p);
  for(const c of p.chapters)for(const b of c.blocks)if(b.type==='playlist')for(const i of b.items)if('track' in i)refs.tracks.push(i.track);

@@ -380,11 +380,13 @@ glossary:
     en: Paide is the small Estonian town where Arvo Pärt was born on 11 September 1935, the only child of Linda Anette and August Pärt. In 1938 his mother moved with him to Rakvere, so he grew up there. The photo shows a queue outside a Paide bookshop in 1987.
     image: paide-1987-book-queue-abilon.jpg
     credit: 'Фото: Aivo Abilon / Wikimedia Commons, CC0'
+    credit_en: 'Photo: Aivo Abilon / Wikimedia Commons, CC0'
   rakvere:
     ru: Раквере — эстонский город, куда мать Пярта переехала с ним в 1938 году. Там он учился игре на фортепиано в детской музыкальной школе у Илле Мартин, играл на флейте, гобое, фортепиано и ударных в школьных ансамблях и предпринял первые попытки сочинять, которые не сохранились.
     en: Rakvere is the Estonian town where Pärt's mother moved with him in 1938. There he learned the piano at the children's music school with Ille Martin, played flute, oboe, piano and percussion in school bands, and made his first attempts at composing, now lost.
     image: rakvere-1939-sarap.jpg
     credit: 'Фото: Carl Sarap / Wikimedia Commons, общественное достояние'
+    credit_en: 'Photo: Carl Sarap / Wikimedia Commons, public domain'
   tallinn-conservatory:
     ru: Таллинская консерватория, сегодня Эстонская академия музыки и театра, — главная музыкальная школа Эстонии. Пярт учился там композиции у Хейно Эллера с 1957 года и окончил её в 1963 году.
     en: The Tallinn Conservatory, now the Estonian Academy of Music and Theatre, is Estonia's main music school. Pärt studied composition there with Heino Eller from 1957 and graduated in 1963.
@@ -396,6 +398,7 @@ glossary:
     en: The Arvo Pärt Centre is the foundation Arvo and Nora Pärt set up in 2010 at Laulasmaa near Tallinn to hold the composer's archive. Its building, designed by Nieto Sobejano Arquitectos, opened on 17 October 2018. Its timeline, catalogue of works and articles are the main source on Pärt.
     image: apc-laulasmaa-tonu-tunnel-008.jpg
     credit: 'Фото: Tõnu Tunnel / Центр Арво Пярта'
+    credit_en: 'Photo: Tõnu Tunnel / Arvo Pärt Centre'
   kops:
     ru: 'Оператор Кыпс — герой серии мультфильмов Хейно Парса, которые студия «Таллинфильм» выпускала с 1964 по 1968 год: «Оператор Кыпс в стране грибов», «…в ягодном лесу», «…на необитаемом острове», «…в каменном царстве». Музыку к ним писал Пярт, и в Эстонии эти мультфильмы помнят лучше других фильмов с его музыкой.'
     en: 'Cameraman Kõps is the hero of Heino Pars''s animated series made at Tallinnfilm from 1964 to 1968: Kõps in Mushroomland, in Berryland, on a Deserted Island and in Stoneland. Pärt wrote the music, and these are the films with his scores that Estonians remember best.'
@@ -412,6 +415,7 @@ glossary:
     en: The Estonia Concert Hall is in the Estonia Theatre building in central Tallinn, home of the Estonian National Symphony Orchestra. Perpetuum mobile, Credo, the Third Symphony, Für Alina (played by Rein Rannap) and the tintinnabuli concert of 27 October 1976 were all first heard there. The photo shows the theatre in the 1930s.
     image: estonia-theatre-1930s-purve.jpg
     credit: 'Фото: Adolf Purve / Wikimedia Commons, общественное достояние'
+    credit_en: 'Photo: Adolf Purve / Wikimedia Commons, public domain'
     track: perpetuum
   ukuaru:
     ru: '«Укуару» — художественный фильм Лейды Лайус 1973 года по роману Веэры Саар, музыку к которому написал Пярт, а дирижировал Эри Клас. Самой известной его мелодией стал «Вальс Укуару»: в фильме герой Аксель играет его, чтобы покорить Минну, а потом простой напев разошёлся по Эстонии, и люди подбирали его на слух.'
@@ -463,6 +467,7 @@ glossary:
     en: Hortus Musicus is the Estonian early-music ensemble founded by Andres Mustonen. At the time it was a group of young long-haired students who played early music with the drive of a rock band. It gave the first tintinnabuli programme in Tartu on 25 October and in Tallinn on 27 October 1976, and Pärt's new pieces in Riga in 1977.
     image: hortus-musicus-1985-kunnap.jpg
     credit: 'Фото: Jaan Künnap / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Jaan Künnap / Wikimedia Commons, CC BY-SA 4.0'
     track: fratres-hm
   tallinn-chamber-choir:
     ru: Таллинский камерный хор пел вместе с ансамблем Hortus Musicus на концерте 27 октября 1976 года в зале «Эстония», где впервые прозвучала программа из новых пьес Пярта «Tintinnabuli».
@@ -550,6 +555,7 @@ glossary:
     en: Laulasmaa is a seaside village about 35 km from Tallinn. Pärt settled back here for good in 2010, and the Arvo Pärt Centre, which keeps his archive, was built here too.
     image: laulasmaa-beach-2021-kruusamagi.jpg
     credit: 'Фото: Ivo Kruusamägi / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Ivo Kruusamägi / Wikimedia Commons, CC BY-SA 4.0'
   holy-minimalism:
     ru: «Священным минимализмом», а также «мистическим» или «духовным», критики называют общую полку для Пярта, Гурецкого и Тавенера, иногда добавляя Канчели и Сильвестрова. Сами композиторы этот ярлык не любят и школы никогда не составляли. К 1997 году выражение уже было в ходу, а кто его придумал, не установлено.
     en: '"Holy minimalism", also called mystic or spiritual minimalism, is the critics'' shelf for Pärt, Górecki and Tavener, sometimes with Kancheli and Silvestrov. The composers dislike the label and never formed a school. The phrase was current by 1997; who coined it is not known.'
@@ -587,6 +593,7 @@ glossary:
     en: Hagia Irene is a church in Istanbul. Adam's Lament, commissioned from Pärt by the European Capitals of Culture Istanbul 2010 and Tallinn 2011, was first sung there on 7 June 2010.
     image: hagia-irene-2020-volcanicaaa.jpg
     credit: 'Фото: Volcanicaaa / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Volcanicaaa / Wikimedia Commons, CC BY-SA 4.0'
     track: adam
   jesus-prayer:
     ru: Иисусова молитва — короткая молитва «Господи Иисусе Христе, Сыне Божий, помилуй мя», которую в православной практике исихазма повторяют непрерывно. В тетрадях Пярта 1976 и 1991 годов есть его распевы этой молитвы.
@@ -654,17 +661,20 @@ glossary:
     en: Estonian composer, born on 11 September 1935 in Paide. In the 1960s he wrote avant-garde twelve-tone music; in 1976 he found his own method, tintinnabuli, which defines his later work. He emigrated with his family in 1980, first to Vienna and then to West Berlin, and returned to Estonia for good in 2010.
     image: part-2014-birgit-puve-apc.jpg
     credit: 'Фото: Birgit Püve / Центр Арво Пярта'
+    credit_en: 'Photo: Birgit Püve / Arvo Pärt Centre'
   tormis:
     ru: Вельо Тормис (1930–2017) — эстонский композитор, который прославился хоровой музыкой на основе старинных эстонских рунических песен. Он был одним из первых учителей Пярта и остался его другом на всю жизнь; в 1963 году они вместе ездили на фестиваль «Варшавская осень».
     en: Veljo Tormis (1930–2017) was an Estonian composer known for choral music built on old Estonian runic folk song. He was one of Pärt's first teachers and a lifelong friend; in 1963 the two went to the Warsaw Autumn festival together.
     image: veljo-tormis-2004-aloel.jpg
     credit: 'Фото: Valju Aloel / Wikimedia Commons, CC BY 3.0'
+    credit_en: 'Photo: Valju Aloel / Wikimedia Commons, CC BY 3.0'
     track: tormis
   eller:
     ru: Хейно Эллер (1887–1970) — эстонский композитор и педагог, которого считают основателем эстонской композиторской школы. С 1957 года Пярт учился у него в Таллинской консерватории и посвятил ему свою Первую симфонию.
     en: Heino Eller (1887–1970) was an Estonian composer and teacher, regarded as the founder of the Estonian school of composition. Pärt studied with him at the Tallinn Conservatory from 1957 and dedicated his First Symphony to him.
     image: heino-eller-tubin-group-1930.jpg
     credit: 'Фото: автор неизвестен / Wikimedia Commons, общественное достояние'
+    credit_en: 'Photo: unknown author / Wikimedia Commons, public domain'
   eimert:
     ru: Герберт Эймерт (1897–1972) — немецкий композитор и теоретик музыки. Он написал первый учебник двенадцатитоновой техники, «Atonale Musiklehre» (1924), позже выпустил «Lehrbuch der Zwölftontechnik» (1950) и основал студию электронной музыки при Западногерманском радио в Кёльне.
     en: Herbert Eimert (1897–1972) was a German composer and theorist. He wrote the first textbook of twelve-tone technique, Atonale Musiklehre (1924), later the Lehrbuch der Zwölftontechnik (1950), and founded the electronic music studio of West German Radio in Cologne.
@@ -679,11 +689,13 @@ glossary:
     en: Tikhon Khrennikov (1913–2007) was a Soviet composer who headed the USSR Composers' Union from 1948 to 1991. At the Third Congress of Composers in March 1962 he cited Pärt's Nekrolog as proof that the twelve-tone experiment had failed.
     image: khrennikov-1982-glavarchiv.jpg
     credit: 'Фото: Главархив Москвы / Wikimedia Commons, CC BY 4.0'
+    credit_en: 'Photo: Moscow Main Archive / Wikimedia Commons, CC BY 4.0'
   nono:
     ru: Луиджи Ноно (1924–1990) — итальянский композитор-авангардист и коммунист. Он познакомился с Пяртом на «Варшавской осени» 1963 года и стал первым западным композитором авангарда, которого Пярт знал лично; с его помощью «Perpetuum mobile», посвящённый Ноно, прозвучал на Венецианской биеннале и на летних курсах в Дармштадте.
     en: Luigi Nono (1924–1990) was an Italian avant-garde composer and a Communist. He met Pärt at the 1963 Warsaw Autumn and was the first Western avant-garde composer Pärt knew personally; with his help Perpetuum mobile, dedicated to him, was played at the Venice Biennale and the Darmstadt Summer Courses.
     image: luigi-nono-1979-anefo.jpg
     credit: 'Фото: Fernando Pereira / Anefo / Wikimedia Commons, CC0'
+    credit_en: 'Photo: Fernando Pereira / Anefo / Wikimedia Commons, CC0'
     track: perpetuum
   berio:
     ru: Берио — композитор, коллега Луиджи Ноно. Его музыку Ноно вместе со своими сочинениями и музыкой Донатони показал Пярту, когда в октябре 1963 года приехал в Таллин, и для Пярта это было одно из первых близких знакомств с западным авангардом.
@@ -696,6 +708,7 @@ glossary:
     en: Nora Pärt is the composer's second wife; they married in 1972. A trained choral conductor and musicologist, she became his first archivist, wrote the first explanation of tintinnabuli for the 1976 concert programme, coined the formula "1 + 1 = 1" and co-founded the Arvo Pärt Centre.
     image: part-and-nora-2012-riisalu.jpg
     credit: 'Фото: Rene Riisalu / Wikimedia Commons, CC BY-SA 3.0'
+    credit_en: 'Photo: Rene Riisalu / Wikimedia Commons, CC BY-SA 3.0'
   lille:
     ru: Март Лилле — эстонский пианист. Он исполнял партию фортепиано на премьере «Credo» 16 ноября 1968 года, когда вместе с ним выступали хор и симфонический оркестр Эстонского радио под управлением Неэме Ярви.
     en: Mart Lille is an Estonian pianist. He played the piano part at the premiere of Credo on 16 November 1968, with the Estonian Radio choir and symphony orchestra under Neeme Järvi.
@@ -704,6 +717,7 @@ glossary:
     en: Neeme Järvi (b. 1937) is an Estonian conductor who premiered Perpetuum mobile (1963), Credo (1968) and the Third Symphony (1972), which is dedicated to him. He emigrated to the United States in 1980; his son Paavo Järvi is also a conductor and a leading Pärt interpreter.
     image: neeme-jarvi-2009-jurvetson.jpg
     credit: 'Фото: Steve Jurvetson / Wikimedia Commons, CC BY 2.0'
+    credit_en: 'Photo: Steve Jurvetson / Wikimedia Commons, CC BY 2.0'
     track: credo-j
   tuganov:
     ru: Элберт Туганов — режиссёр эстонских мультфильмов. Пярт написал музыку к его мультфильмам «Aatomik» (1970) и «Õed» (1974); Центр Арво Пярта относит «Aatomik» к самым известным фильмам с музыкой Пярта.
@@ -719,6 +733,7 @@ glossary:
     en: Paul Hillier (b. 1949) is a British conductor and singer, founder of the Hilliard Ensemble and Theatre of Voices and later chief conductor of the Estonian Philharmonic Chamber Choir. His Arvo Pärt (Oxford University Press, 1997) was the first full-length study of the composer, and his Hilliard recording of Passio is the benchmark.
     image: paul-hillier-2005-mawster.jpg
     credit: 'Фото: mawster / Wikimedia Commons, CC BY-SA 2.0'
+    credit_en: 'Photo: mawster / Wikimedia Commons, CC BY-SA 2.0'
     track: passio
   alina-boom:
     ru: Алина Бум родилась 12 сентября 1955 года в семье литовского литературоведа Ирены Вейсайте и её первого мужа Якоба Бума. Подростком она уехала с отцом в Англию, а мать осталась в СССР; эта разлука стала поводом для фортепианной пьесы Пярта «Für Alina».
@@ -729,18 +744,21 @@ glossary:
     en: Irena Veisaitė (1928–2020) was a Lithuanian theatre and literary scholar and a Holocaust survivor. She was a close friend of Arvo and Nora Pärt and the wife of the director Grigori Kromanov; Für Alina was written for her daughter, who left the Soviet Union with her father.
     image: irena-veisaite-2009-alma-pater.jpg
     credit: 'Фото: Alma Pater / Wikimedia Commons, CC BY-SA 3.0'
+    credit_en: 'Photo: Alma Pater / Wikimedia Commons, CC BY-SA 3.0'
     track: alina-vv
   rannap:
     ru: Рейн Раннап (род. 1953) — эстонский пианист и композитор, основатель группы прогрессивного рока Ruja. Он первым сыграл не только «Für Alina» в марте 1976 года, но и «Variationen zur Gesundung von Arinuschka» в ноябре 1977 года.
     en: Rein Rannap (b. 1953) is an Estonian pianist and composer and the founder of the progressive rock band Ruja. He gave the first performances of both Für Alina (March 1976) and Variationen zur Gesundung von Arinuschka (November 1977).
     image: rein-rannap-2006-kaljundi.jpg
     credit: 'Фото: Jüri Kaljundi / Wikimedia Commons, CC BY-SA'
+    credit_en: 'Photo: Jüri Kaljundi / Wikimedia Commons, CC BY-SA'
     track: alina-vv
   mustonen:
     ru: Андрес Мустонен (род. 1953) — эстонский скрипач и дирижёр, основатель ансамбля старинной музыки Hortus Musicus. Его ансамбль первым исполнил пьесы tintinnabuli в 1976 и 1977 годах, а Пярт посвятил Мустонену пьесу «Arbos».
     en: Andres Mustonen (b. 1953) is an Estonian violinist and conductor who founded the early-music ensemble Hortus Musicus. His ensemble gave the first tintinnabuli premieres in 1976 and 1977, and Pärt dedicated Arbos to him.
     image: mustonen-hortus-musicus-1984-kunnap.jpg
     credit: 'Фото: Jaan Künnap / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Jaan Künnap / Wikimedia Commons, CC BY-SA 4.0'
     track: fratres-hm
   malter:
     ru: Александр Мальтер — пианист, который записал «Für Alina» для альбома ECM «Alina» в июле 1995 года. По просьбе Пярта и продюсера Манфреда Айхера он искал новые способы интонировать мелодию, и два почти одиннадцатиминутных трека на диске взяты из его долгой импровизации на основе устройства пьесы.
@@ -762,6 +780,7 @@ glossary:
     en: Gidon Kremer (b. 1947) is a Latvian-born violinist and one of Pärt's central performers. He premiered Tabula rasa with Tatiana Grindenko in 1977 and Fratres for violin and piano with the pianist Elena Kremer in 1980, and in 1983 he recorded Fratres with Keith Jarrett for ECM.
     image: gidon-kremer-2008-guus-krol.jpg
     credit: 'Фото: Guus Krol / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Guus Krol / Wikimedia Commons, CC BY-SA 4.0'
     track: fratres
   tubin:
     ru: Эдуард Тубин (1905–1982) — эстонский композитор, который жил в эмиграции в Швеции. Версию «Fratres» для струнного оркестра и ударных Пярт посвятил его памяти.
@@ -771,12 +790,14 @@ glossary:
     en: Keith Jarrett (b. 1945) is an American jazz pianist. On 31 October 1983 in Basel he recorded Fratres for violin and piano with Gidon Kremer; the two met there for the first time, and ECM used the first take.
     image: keith-jarrett-2003-bruchez.jpg
     credit: 'Фото: Olivier Bruchez / Wikimedia Commons, CC BY-SA 2.0'
+    credit_en: 'Photo: Olivier Bruchez / Wikimedia Commons, CC BY-SA 2.0'
     track: fratres
   britten:
     ru: Бенджамин Бриттен (1913–1976) — английский композитор, умерший 4 декабря 1976 года. Его памяти Пярт посвятил «Cantus», пьесу для струнного оркестра, которую тогда заканчивал.
     en: Benjamin Britten (1913–1976) was an English composer who died on 4 December 1976. Pärt dedicated Cantus, a string piece he was then finishing, to his memory.
     image: britten-1968-london-records.jpg
     credit: 'Фото: Hans Wild / Wikimedia Commons, общественное достояние'
+    credit_en: 'Photo: Hans Wild / Wikimedia Commons, public domain'
     track: cantus
   zombola:
     ru: Петер Зомбола — венгерский музыковед. В 2009 году он защитил в Будапештской музыкальной академии имени Листа диссертацию о происхождении метода tintinnabuli, где разбирает с нотными примерами «Cantus», «Arbos», «Passio» и «Spiegel im Spiegel».
@@ -790,6 +811,7 @@ glossary:
     en: Eri Klas (1939–2016) was an Estonian conductor who premiered Pärt's Collage über B-A-C-H, Second Symphony and Tabula rasa. He also conducted Pärt's score for the film Ukuaru (1973).
     image: eri-klas-2012-moistlik.jpg
     credit: 'Фото: Ave Maria Mõistlik / Wikimedia Commons, CC BY-SA 3.0'
+    credit_en: 'Photo: Ave Maria Mõistlik / Wikimedia Commons, CC BY-SA 3.0'
     track: silencio
   tauk:
     ru: Хелью Таук — эстонская пианистка. По данным Центра Арво Пярта, она играла партию препарированного фортепиано, то есть рояля, в струны которого вложены посторонние предметы, на премьере «Tabula rasa» в Таллине в 1977 году; сохранилась фотография Арво и Норы Пярт рядом с ней на репетиции.
@@ -813,6 +835,7 @@ glossary:
     en: Dennis Russell Davies (b. 1944) is an American conductor. With the Staatsorchester Stuttgart he recorded Cantus for the ECM album Tabula rasa, and he conducted on later Pärt albums such as the recording of Arbos.
     image: dennis-russell-davies-2013-hunziker.jpg
     credit: 'Фото: Benno Hunziker / Wikimedia Commons, CC BY-SA 3.0'
+    credit_en: 'Photo: Benno Hunziker / Wikimedia Commons, CC BY-SA 3.0'
     track: cantus
   schnittke:
     ru: Альфред Шнитке (1934–1998) — советский композитор. Он играл партию препарированного фортепиано в концертной записи «Tabula rasa» из Бонна 1977 года, а его Реквием послужил Пярту образцом для пьесы «Calix».
@@ -837,6 +860,7 @@ glossary:
     en: Tõnu Kaljuste (b. 1953) is an Estonian conductor who founded the Estonian Philharmonic Chamber Choir and the Tallinn Chamber Orchestra. Pärt dedicated Kanon pokajanen to him, and his recording of Adam's Lament won a Grammy in 2014.
     image: tonu-kaljuste-1993-kunnap.jpg
     credit: 'Фото: Jaan Künnap / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Jaan Künnap / Wikimedia Commons, CC BY-SA 4.0'
     track: kanon
   savall:
     ru: Жорди Саваль (род. 1941) — каталонский дирижёр и исполнитель на виоле да гамба, старинном смычковом инструменте. Он заказал Пярту «Da pacem Domine», и 1 июля 2004 года пьеса впервые прозвучала под его управлением в Барселоне.
@@ -956,18 +980,21 @@ glossary:
     en: Steve Reich is an American composer usually grouped with Terry Riley and Philip Glass as a minimalist. In 2006 he said Pärt was exploring common territory in Europe but called the habit of lumping them all together "absurd"; in 2016 Pärt greeted him on his 80th birthday as "dear colleague and friend".
     image: steve-reich-1976-anefo.jpg
     credit: 'Фото: Hans Peters / Anefo, CC0'
+    credit_en: 'Photo: Hans Peters / Anefo, CC0'
     track: reich
   guillem:
     ru: Сильви Гиллем — французская балерина, которая в 19 лет стала этуалью, то есть ведущей солисткой, Парижской оперы, а позже танцевала как приглашённая солистка Королевского балета в Лондоне. Она задумала фильм «Evidentia», где Матс Эк снял «Дым» на музыку Пярта, и ещё двадцать лет танцевала его постановки, вплоть до соло «Bye», которым 30 декабря 2015 года в Иокогаме закончилось её последнее выступление.
     en: Sylvie Guillem is a French ballerina who became an étoile of the Paris Opera at 19 and later danced as principal guest artist of the Royal Ballet. She conceived the film «Evidentia», in which Mats Ek made «Smoke» to Pärt's music, and kept dancing his work for twenty years, up to the solo «Bye» that closed her last performance in Yokohama on 30 December 2015.
     image: sylvie-guillem-2010-iordache.jpg
     credit: 'Фото: Catalina Iordache / Wikimedia Commons, CC BY-SA 2.0'
+    credit_en: 'Photo: Catalina Iordache / Wikimedia Commons, CC BY-SA 2.0'
     track: alina-vv
   mats-ek:
     ru: 'Матс Эк — шведский хореограф. «Дым» (1995) стал его первой работой как кинорежиссёра: три части фильма идут под три сочинения Пярта, «Für Alina», «Sarah Was Ninety Years Old» и «Spiegel im Spiegel», а в 1996 году Эк перенёс его на сцену Балета Кульберга под названием «Solo for Two». Позже Гиллем танцевала его «Кармен», а для неё самой он поставил сольные номера «Wet Woman» и «Bye».'
     en: 'Mats Ek is a Swedish choreographer. «Smoke» (1995) was his debut as a film director: its three parts are set to three Pärt pieces, «Für Alina», «Sarah Was Ninety Years Old» and «Spiegel im Spiegel», and in 1996 he reworked it for the Cullberg Ballet stage as «Solo for Two». Guillem later danced his «Carmen», and he made the solos «Wet Woman» and «Bye» for her.'
     image: mats-ek-2024-fouganthin.jpg
     credit: 'Фото: Frankie Fouganthin / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Frankie Fouganthin / Wikimedia Commons, CC BY-SA 4.0'
     track: spiegel
   forsythe:
     ru: Уильям Форсайт — хореограф, который поставил для Сильви Гиллем один из самостоятельных фрагментов телевизионного фильма «Evidentia» (1995). Вместе с Гиллем и Матсом Эком он значится в титрах фильма среди его художественных руководителей.
@@ -983,6 +1010,7 @@ glossary:
     en: Niklas Ek is a Swedish dancer of the Cullberg Ballet and the elder brother of the choreographer Mats Ek. In «Smoke» he partners Sylvie Guillem, dancing in suit, waistcoat and hat the story of a couple coming together and falling apart, and in the final shot smoke rises from his head.
     image: niklas-ek-2015-fouganthin.jpg
     credit: 'Фото: Frankie Fouganthin / Wikimedia Commons, CC BY-SA 4.0'
+    credit_en: 'Photo: Frankie Fouganthin / Wikimedia Commons, CC BY-SA 4.0'
   magritte:
     ru: Рене Магритт — художник-сюрреалист, у которого есть серия картин с мужчинами в шляпах. В статье 2013 года о «Дыме» Матса Эка преподаватель танцевального факультета сеульского университета Сонгюнгван сравнил с ними финальный кадр фильма, где у танцовщика над головой на фоне чёрной стены поднимается дым.
     en: René Magritte was a Surrealist painter known for a series of pictures of men in hats. In a 2013 article on Mats Ek's «Smoke», a lecturer in dance at Sungkyunkwan University in Seoul compared them with the film's last shot, where smoke rises from the dancer's head against a black wall.
