@@ -230,11 +230,14 @@ describe('score, composer and rest blocks', () => {
   expect(() => validateBlock({type: 'rest', mark: 'breve'})).toThrow();
  });
  it('accepts the Pärt draft, which has no cover, and renders it bilingually', () => {
-  const part = parse(readFileSync('content/projects/part/project.yaml', 'utf8'));
+  const src = readFileSync('content/projects/part/project.yaml', 'utf8');
+  const part = parse(src);
   expect(validateProject(part)).toBe(part);
+  // Every photo referenced from the text or a glossary card gets a size, as build-content measures them.
+  const figures = Object.fromEntries([...src.matchAll(/img:([^|)\s]+)|image: '?([^'\s]+)'?/g)].map(m => [`part/${m[1] ?? m[2]}`, {width: 1200, height: 800}]));
   expect(() => validateProject({...part, theme: 'watercolor'})).toThrow();
   for (const lang of ['ru', 'en'] as const) {
-   const html = projectPage({...fixtureData(part), unlisted: ['part']}, part, lang);
+   const html = projectPage({...fixtureData(part), unlisted: ['part'], figures}, part, lang);
    expect(html).toContain('theme-hall');expect(html).toContain('data-score');expect(html).toContain('data-composer');expect(html).toContain('class="stave"');
    expect(html).not.toContain('data-pagefind-body');
    expect(html).toContain(lang === 'ru' ? 'трезвучие' : 'triad');
