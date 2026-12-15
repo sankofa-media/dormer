@@ -20,13 +20,15 @@ cp -R dist/media "$work/media/usr/share/nginx/html/"
 rsync -a --exclude /media dist/ "$work/site/usr/share/nginx/html/"
 cp deploy/nginx.conf "$work/site/etc/nginx/conf.d/default.conf"
 tars=()
+# GNU tar (Linux) and bsdtar (macOS) spell the root-owner flags differently.
+if tar --version | grep -q GNU; then owner=(--owner=0 --group=0 --numeric-owner); else owner=(--uid 0 --gid 0 --uname root --gname root); fi
 for layer in media site; do
   (
     cd "$work/$layer"
     find . -type d -exec chmod 755 {} +
     find . -type f -exec chmod 644 {} +
     TZ=UTC find . -exec touch -h -t 202601010000 {} +
-    find . -mindepth 1 | LC_ALL=C sort | COPYFILE_DISABLE=1 tar --uid 0 --gid 0 --uname root --gname root --no-recursion -cf "$work/$layer.tar" -T -
+    find . -mindepth 1 | LC_ALL=C sort | COPYFILE_DISABLE=1 tar "${owner[@]}" --no-recursion -cf "$work/$layer.tar" -T -
   )
   tars+=(-f "$work/$layer.tar")
 done
