@@ -9,9 +9,11 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 # Move media out of dist/ so art and site land in separate layers.
-RUN npm run build && mv dist/media /media
+# The base image has an empty /media, and mv would put the directory inside it.
+RUN npm run build && mv dist/media /site-media
 
 FROM nginxinc/nginx-unprivileged:1.29-alpine
-COPY --from=build /media /usr/share/nginx/html/media
+COPY --from=build /site-media /usr/share/nginx/html/media
 COPY --from=build /src/dist /usr/share/nginx/html
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY LICENSE NOTICE /usr/share/doc/dormer/

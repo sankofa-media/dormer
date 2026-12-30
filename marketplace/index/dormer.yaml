@@ -1,0 +1,15 @@
+# Entry of the community index. cozypkg accepts these eight fields and no
+# others.
+name: dormer
+ociRef: oci://ghcr.io/sankofa-media/dormer/catalog
+version: v0.1.0
+description: A site of long multimedia stories about music and art, on your own host
+homepage: https://github.com/sankofa-media/dormer
+maintainer: sankofa-media
+tags:
+  - art
+  - music
+  - website
+signing:
+  identity: https://github.com/sankofa-media/dormer/.github/workflows/publish.yml@refs/heads/main
+  issuer: https://token.actions.githubusercontent.com
