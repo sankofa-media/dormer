@@ -145,7 +145,7 @@ helm upgrade dormer oci://ghcr.io/sankofa-media/dormer/charts/dormer --version 0
 
 Without cert-manager, add `--set tls=false`, and the site is served over HTTP. The settings are the same as in Cozystack.
 
-`helm uninstall dormer --namespace dormer` removes it.
+`helm uninstall dormer --namespace dormer` removes it. Only the Secret `dormer-tls` with the certificate stays.
 
 ## On your own computer
 
