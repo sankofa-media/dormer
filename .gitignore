@@ -8,3 +8,4 @@ public/media/
 *.log
 *-TASK.md
 FIX-*.md
+/_output/
