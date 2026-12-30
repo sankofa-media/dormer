@@ -1,5 +1,8 @@
 # Dormer
 
+To run your own Dormer in Cozystack or in any Kubernetes cluster, read
+[INSTALL.md](INSTALL.md).
+
 A bilingual, static multimedia publication. Vite + TypeScript, without a framework.
 Requires Node 24+ (the build uses native TypeScript stripping).
 
