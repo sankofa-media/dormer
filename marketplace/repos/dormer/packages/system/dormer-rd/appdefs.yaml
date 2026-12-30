@@ -1,0 +1,18 @@
+# What the catalog shows about the application. The schema is not here:
+# gen-appdefs.py takes it from the values.schema.json of the chart.
+packageSource: dormer.apps
+variant: default
+artifactNamespace: cozy-system
+
+apps:
+  - component: dormer
+    kind: Dormer
+    plural: dormers
+    singular: dormer
+    dashboard:
+      singular: Dormer
+      plural: Dormers
+      category: Art and Culture
+      description: A site of long multimedia stories, in English and Russian, on your own host
+      tags: [dormer, music, art, website]
+      keysOrder: [["apiVersion"], ["kind"], ["metadata"], ["metadata", "name"], ["spec", "host"], ["spec", "tls"], ["spec", "ingressClassName"], ["spec", "clusterIssuer"], ["spec", "replicas"]]

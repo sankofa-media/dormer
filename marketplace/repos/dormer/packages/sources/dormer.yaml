@@ -1,0 +1,31 @@
+# The catalog of Dormer. The unit of installation is this repository: one OCI
+# artifact, whose tag is its version.
+#
+# An artifact is called <source>-<variant>-<component>, and the reference in
+# the ApplicationDefinition is made of these names.
+apiVersion: cozystack.io/v1alpha1
+kind: PackageSource
+metadata:
+  name: dormer.apps
+spec:
+  sourceRef:
+    kind: OCIRepository
+    name: dormer
+    namespace: cozy-system
+    path: /
+  variants:
+    - name: default
+      dependsOn:
+        # Has the CRD of the ApplicationDefinition in dormer-rd.
+        - cozystack.cozystack-engine
+      components:
+        # Without an install block a component is published and not installed:
+        # tenants order the application from the catalog.
+        - name: dormer
+          path: apps/dormer
+        # The catalog entry itself is installed once.
+        - name: dormer-rd
+          path: system/dormer-rd
+          install:
+            namespace: cozy-system
+            releaseName: dormer-rd

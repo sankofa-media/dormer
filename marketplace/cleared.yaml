@@ -1,0 +1,9 @@
+# The stories whose material may be redistributed in the public image, and why.
+# tools/check.py stops a release when the site has a story that is not here, or
+# a picture, recording or font that no manifest in this list accounts for.
+bull-in-the-heather:
+  manifest: content/projects/bull-in-the-heather/art/manifest.json
+  why: >-
+    All pictures are drawings made for the story and are under the licence of
+    this repository. It has no photographs, recordings, covers or lyrics of
+    others. The song is played by YouTube, in YouTube's own player.
