@@ -52,6 +52,8 @@ jobs:
         run: |
           grep -qx "version: ${VERSION}" marketplace/index/dormer.yaml
       - name: Checks, the cleared material among them
+        env:
+          SITE_IMAGE: "" # stage.sh would put the bare name into the charts
         run: make -C marketplace check
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
