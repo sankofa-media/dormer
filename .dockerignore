@@ -13,3 +13,5 @@ Dockerfile
 .dockerignore
 .github
 hack
+marketplace
+INSTALL*.md
